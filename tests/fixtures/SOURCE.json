@@ -32,12 +32,7 @@
       "USOAK"
     ]
   },
-  "iptvFetchedAt": "2026-11-28T17:34:44Z",
-  "iptvSource": "csv",
+  "iptvDatabaseSha": "53ecc4b8ebd5e19a7d5a51585ef212071d8d676d",
   "lineuparrListingSource": "git-ls-tree",
-  "lineuparrSha": "e747053211255019612e31b5393bac243de27b60",
-  "networkChannelsAbsent": [
-    "CW.us",
-    "MyNetworkTV.us"
-  ]
+  "lineuparrSha": "e747053211255019612e31b5393bac243de27b60"
 }
