@@ -42,7 +42,8 @@ disappears: pin the Census ZCTA→county file and the county→DMA list, and add
 
 City codes (1,464 US `ct/` codes) resolve by: city name + state → zips → DMA, taking the majority DMA
 of the city's zips. Unresolved: **3 of 1,464 = 0.20 %** (threshold 5 %). Twelve more cities have zips in
-more than one DMA and need a human look (below).
+more than one DMA and need a human look (below); four of them are exact ties.
+Output is deterministic (verified byte-identical with `PYTHONHASHSEED=1` and `=2`).
 
 ## Evidence
 
@@ -58,14 +59,14 @@ All of this is the output of `uv run docs/decisions/spike/spike.py` (saved in
 iptv-org: US cities=13815, US city codes with ct/ feeds=1464
 DMA 501: 51 city codes, required USNYC USEWR USNBJ USUYK USLDJ all present
 DMA 807: 23 city codes, required USSFO USSJC both present
-DMA 751: 44 city codes
+DMA 751: 45 city codes
 Unresolved 3 / 1464 = 0.20 %
   USDEW DeWitt, NY   USFPK Forest Park, OH   USP43 Priceville, AL
 Split across DMAs (majority vote used): 12
-  USBIH Bishop CA {803:2, 811:1}   USCPR Casper WY {751:1, 767:8}   USDSI Destin FL {686:2, 656:1}
-  USFAI Fairbanks AK {745:14, 0:1}  USGWK Girdwood AK {743:1, 0:1}   USHR6 Harlan KY {531:1, 557:1}
-  USLRM Laurel MD {511:5, 512:2}   USLXX Los Gatos CA {807:3, 828:1}  USRWL Rawlins WY {767:1, 751:1}
-  USSZG Sebastian FL {548:2, 534:1}  USTCC Tucumcari NM {634:1, 790:1}  USVLO Vallejo CA {862:4, 807:1}
+  USBIH Bishop CA {803:2, 811:1}   USCPR Casper WY {751:1, 767:8}   USDSI Destin FL {656:1, 686:2}
+  USFAI Fairbanks AK {0:1, 745:14}  USGWK Girdwood AK {0:1, 743:1} tie   USHR6 Harlan KY {531:1, 557:1} tie
+  USLRM Laurel MD {511:5, 512:2}   USLXX Los Gatos CA {807:3, 828:1}  USRWL Rawlins WY {751:1, 767:1} tie
+  USSZG Sebastian FL {534:1, 548:2}  USTCC Tucumcari NM {634:1, 790:1} tie  USVLO Vallejo CA {807:1, 862:4}
 acceptance checks: PASS
 ```
 
@@ -78,7 +79,7 @@ Substitutes used because the card's sources were blocked, and why they are accep
 - Census gazetteer place files have no county column anyway, so a place→county step would have needed
   another relationship file; the zip route avoids that.
 
-Caveats the numbers hide: a 1:1 tie (Harlan, Rawlins, Tucumcari) is arbitrary, and a majority can be
+Caveats the numbers hide: a 1:1 tie (Girdwood, Harlan, Rawlins, Tucumcari) is resolved by the rule below, not by evidence, and a majority can be
 wrong (Vallejo CA votes 862 Sacramento because its zips sit in Solano County; the Bay Area stations
 may serve it, so confirm before trusting). Alaska zips in non-DMA counties come back as DMA `0`.
 
@@ -94,7 +95,10 @@ LB-10 (`tools/build_markets.py`) must:
   spec if reachable in CI (GitHub Actions can reach census.gov and wikidata.org); otherwise keep the
   zip-city route with `zipcodes` pinned. Either way write unresolved and split cities to `build-meta.json`.
 - Treat a split city (zips in more than one DMA) as needing review: take the majority DMA but let
-  `cityDma` override it.
+  `cityDma` override it. Use this exact, deterministic rule: sort the city's zips, count DMA votes,
+  ignore DMA 0 (non-DMA) unless it is the only vote, pick the DMA with the most votes, break ties by
+  the **lowest DMA code**, and record the city as a "tie" in `build-meta.json`. Never depend on set or
+  dict iteration order.
 - Fail the build, or warn loudly, if unresolved exceeds 5 % of cities with `ct/` feeds.
 
 Expected `cityDma` manual entries in `corrections.json` (about 15, roughly 1 % of 1,464):
@@ -103,7 +107,7 @@ Expected `cityDma` manual entries in `corrections.json` (about 15, roughly 1 % o
   DMA 515), `USP43` (Priceville AL, Huntsville area, DMA 691). DMA numbers here are my reading of the
   geography, to be checked against the table.
 - Split cities to confirm: Vallejo, Laurel, Los Gatos, Harlan, Rawlins, Tucumcari, Sebastian, Destin,
-  Bishop, Girdwood. Casper and Fairbanks are already right on the majority.
+  Bishop, Girdwood; the four ties (Girdwood, Harlan, Rawlins, Tucumcari) are the priority. Casper and Fairbanks are already right on the majority.
 
 Risks to carry into the licence conversation: neither BritCrit nor the county list has a licence, and
 DMA assignments are Nielsen's. We publish only derived zip→integer facts and credit the source in
