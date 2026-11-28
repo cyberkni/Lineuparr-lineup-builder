@@ -39,8 +39,9 @@ journeys against real upstream).
    lists that op.
    Also: reload the page → autosaved state restored; `?recipe=<fixture URL served by the route helper>`
    loads in one step.
-3. **Regions (Stage 5).** Add 07036, apply No Spanish, choose WNET for PBS → board's region category
-   shows exactly WCBS-TV, WNBC, WNYW, WABC-TV, WPIX, WNET, WWOR-TV (display names per fixture). Add
+3. **Regions (Stage 5).** Add 07036, apply No Spanish, choose WNET for PBS, uncheck WTBY and WRNN in the
+   drawer → board's region category shows exactly WCBS-TV, WNBC, WNYW, WABC-TV, WPIX, WNET, WWOR-TV,
+   WPXN-TV (display names per fixture; WPXN is NYC by owner decision, see plan README *Wave 0 findings*). Add
    80205 and 94040 → three region categories at the end, no overlap warnings, every excluded station
    in the drawer shows a reason.
 

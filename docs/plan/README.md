@@ -188,14 +188,16 @@ Checked against live data on 2026-11-28. Where these contradict the spec's *Data
   (`ct/USUXO`) and WTBY-TV (`ct/USJEC`, TBN), plus low-power stations. WRNN's four feeds are an exact copy
   of WWOR's (`MNT.us`, Buzzr, Heroes & Icons, Roar), and WXTV's are an exact copy of WFUT's — likely
   iptv-org data errors. Without a correction, MNT dedupe picks WRNN (A→Z) and **excludes WWOR**. LB-21
-  corrects the copies; LB-30's 07036 test excludes the stations outside the spec's target by hand.
-  Owner decision pending: whether WPXN (ION) belongs in the default NYC result.
+  corrects the copies. **Owner decision (2026-11-28): WPXN is part of NYC** — it is kept by default and
+  belongs in the 07036 target set. LB-30's 07036 test excludes only WTBY and WRNN by hand.
 - **Lineuparr at the pinned SHA has 29 lineup files, 9 of them `US_*`** (not 10).
 - **zip→DMA source** is decided in [`docs/decisions/0001-zip-dma-source.md`](../decisions/0001-zip-dma-source.md):
   the pinned BritCrit CSV, city→DMA via city+state → zips → majority DMA. The spec's Census
   place/county-subdivision join is **not** used; Wikidata P131 is the fallback; `cityDma` is last resort.
-  Unresolved at decision time: 3 / 1,464 (0.20 %). Licence: neither zip→DMA source carries a licence
-  and DMA assignments are Nielsen's — **owner decision pending before LB-10 publishes `public/data/`**.
+  Unresolved at decision time: 3 / 1,464 (0.20 %). **Owner decision (2026-11-28): use the BritCrit CSV
+  as-is** ("find a working source"); the missing licence is noted in `build-meta.json` with attribution
+  and does not block LB-10 or deploy. Re-verified the same day: URL reachable, sha256 matches,
+  07036/80205/94040 → 501/751/807.
 - **Real DMA city sets are far larger than the fixture lists** (NYC 51 codes vs 8 in
   `tests/fixtures/markets/dmas.json`). Fixture-based exact-set tests are exact *with respect to the
   fixtures*, not the live market.

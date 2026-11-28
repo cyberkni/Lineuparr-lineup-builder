@@ -1,6 +1,8 @@
 # 0001 · zip→DMA source and city-code→DMA resolution
 
 Status: accepted (LB-03 Stage 0 spike), 2026-11-28. **Decision: GO.**
+Licence question closed by the owner on 2026-11-28: use BritCrit as-is, with attribution in
+`build-meta.json`. Source re-verified that day (reachable, sha256 unchanged).
 
 ## Context
 

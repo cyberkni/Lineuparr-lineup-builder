@@ -72,9 +72,8 @@ uv run tools/build_markets.py --out public/data --cache-dir tools/.cache --corre
   "citiesWithFeeds": n, "unresolvedCities": m, "unresolved": [sorted codes],
   "split": [{"code", "votes": {"<dma>": n}, "chosen", "tie": bool}] (sorted by code),
   "resolvedBy": {"cityDma": n, "zip": n, "wikidata": n}}`. **No run timestamp** (determinism).
-- **Licence gate:** neither zip→DMA source has a licence (decision record). Build and commit the outputs,
-  but put the licence note verbatim in `build-meta.json` and flag it in your report; the plan owner
-  decides before deploy (LB-53).
+- **Licence:** the owner accepted the BritCrit source as-is. Put the decision record's licence note
+  and an attribution (repo URL + commit) in `build-meta.json`'s `sources[].licence`. Not a blocker.
 
 ## Tests (`uv run --project tools pytest`)
 
