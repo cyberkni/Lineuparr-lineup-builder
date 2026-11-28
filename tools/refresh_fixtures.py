@@ -6,12 +6,16 @@
 
 Run with: uv run tools/refresh_fixtures.py
 
-Sources, and which one was actually used, are recorded in tests/fixtures/SOURCE.json:
+Sources are recorded in tests/fixtures/SOURCE.json:
 - Lineuparr base lineups: raw.githubusercontent.com at a pinned commit, saved byte-for-byte.
 - Lineuparr file listing: GitHub contents API. If api.github.com is unreachable, the same listing is
   rebuilt from a git clone of the plugin repo at the pinned commit (git ls-tree -l).
-- iptv-org channels/feeds: iptv-org.github.io JSON API. If that host is unreachable, the database
-  CSVs on raw.githubusercontent.com are converted to the API shape.
+- iptv-org channels/feeds/cities: the database CSVs on raw.githubusercontent.com at a pinned
+  iptv-org/database commit, converted to the API shape the app consumes. This is the only iptv-org
+  source, because the iptv-org API cannot be pinned.
+
+No timestamps are written, so a re-run with unchanged pins is a zero-byte diff. Bumping a pin is a
+reviewed change: edit the constant, re-run, review the diff.
 """
 
 from __future__ import annotations
@@ -23,7 +27,6 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,9 +39,12 @@ LINEUPARR_LINEUPS = [
     "US_Verizon-FIOS_lineup.json",
     "US_Verizon-FIOS-All-11743_lineup.json",
 ]
+# Counts at the pinned commit (the spec's "29 bundled files", of which 9 are US_ lineups).
+LINEUPARR_LINEUP_COUNT = 29
+US_LINEUP_COUNT = 9
 
-IPTV_API = "https://iptv-org.github.io/api/{name}.json"
-IPTV_CSV = "https://raw.githubusercontent.com/iptv-org/database/master/data/{name}.csv"
+IPTV_DATABASE_SHA = "53ecc4b8ebd5e19a7d5a51585ef212071d8d676d"
+IPTV_CSV = "https://raw.githubusercontent.com/iptv-org/database/" + IPTV_DATABASE_SHA + "/data/{name}.csv"
 
 # iptv-org city codes per DMA. A feed is kept if its broadcast_area is ct/<code> for any of these.
 DMA_CITY_CODES: dict[int, list[str]] = {
@@ -50,10 +56,10 @@ DMA_CITY_CODES: dict[int, list[str]] = {
 # Added to a DMA only when the code exists in iptv-org cities.csv.
 OPTIONAL_CITY_CODES: dict[str, int] = {"USOAK": 807}
 
-# Channels kept regardless of feeds, so network-based rules and corrections have their targets.
-NETWORK_CHANNELS = [
-    "CBS.us", "ABC.us", "NBC.us", "Fox.us", "PBS.us", "CW.us",
-    "MyNetworkTV.us", "Telemundo.us", "Univision.us", "UniMas.us",
+# Channels kept regardless of feeds. Each must exist in iptv-org channels.csv or the script fails.
+MUST_KEEP_CHANNELS = [
+    "CBS.us", "ABC.us", "NBC.us", "Fox.us", "PBS.us", "TheCW.us", "MNT.us",
+    "Telemundo.us", "Univision.us", "UniMas.us",
 ]
 
 SPLIT_LIST_FIELDS = {"alt_names", "broadcast_area", "timezones", "languages", "owners", "categories"}
@@ -70,6 +76,11 @@ DMA_NAMES: dict[int, dict] = {
     751: {"name": "Denver", "states": ["US-CO", "US-NE", "US-WY"]},
     807: {"name": "San Francisco-Oakland-San Jose", "states": ["US-CA"]},
 }
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise SystemExit(f"refresh_fixtures: {message}")
 
 
 def fetch_bytes(url: str) -> bytes:
@@ -146,7 +157,7 @@ def load_lineuparr_listing() -> tuple[list[dict], str]:
     return lineups, source
 
 
-# --- iptv-org channels and feeds --------------------------------------------------------------
+# --- iptv-org channels, feeds and cities (pinned database CSVs) -------------------------------
 
 def convert_csv_row(row: dict[str, str]) -> dict:
     out: dict[str, object] = {}
@@ -163,16 +174,6 @@ def convert_csv_row(row: dict[str, str]) -> dict:
 def read_csv(name: str) -> list[dict]:
     text = fetch_text(IPTV_CSV.format(name=name))
     return [convert_csv_row(row) for row in csv.DictReader(io.StringIO(text))]
-
-
-def load_iptv() -> tuple[str, list[dict], list[dict]]:
-    try:
-        channels = json.loads(fetch_text(IPTV_API.format(name="channels")))
-        feeds = json.loads(fetch_text(IPTV_API.format(name="feeds")))
-        return "api", channels, feeds
-    except (OSError, ValueError) as exc:
-        print(f"iptv-org API unavailable ({exc}); converting database CSVs", file=sys.stderr)
-    return "csv", read_csv("channels"), read_csv("feeds")
 
 
 def known_city_codes() -> set[str]:
@@ -192,16 +193,38 @@ def in_markets(feed: dict, codes: set[str]) -> bool:
     return any(area.startswith("ct/") and area[3:] in codes for area in feed["broadcast_area"])
 
 
+# --- sanity assertions ------------------------------------------------------------------------
+
+def check_sanity(feeds_all: list[dict], kept_feeds: list[dict]) -> None:
+    kept_names = {f["name"] for f in kept_feeds}
+    for name in ("WCBS-TV", "WNYW", "WNET", "WNJU", "WWOR-TV", "WPIX", "WABC-TV",
+                 "WRNN-TV", "WPXN-TV", "WTBY-TV", "WFUT-DT"):
+        require(name in kept_names, f"feeds subset is missing {name}")
+
+    # LB-21 corrects WXTV; if these fail, LB-21's correction must be re-checked.
+    wxtv = [f for f in feeds_all if f["name"] == "WXTV-DT"]
+    require(wxtv, "no WXTV-DT feeds in iptv-org")
+    require(all(f["broadcast_area"] == ["ct/USPAT"] for f in wxtv),
+            f"unexpected WXTV-DT broadcast areas: {[f['broadcast_area'] for f in wxtv]}")
+    require(not any(f["channel"] == "Univision.us" for f in wxtv),
+            "a WXTV-DT feed now lists Univision.us; re-check the LB-21 WXTV correction")
+
+    # LB-21 adds the NBC.us feed for WNBC.
+    require(not any(f["name"] == "WNBC" and f["channel"] == "NBC.us" for f in feeds_all),
+            "WNBC now has an NBC.us feed; re-check the LB-21 correction")
+
+
 # --- main -------------------------------------------------------------------------------------
 
 def main() -> int:
     lineups, listing_source = load_lineuparr_listing()
+    require(len(lineups) == LINEUPARR_LINEUP_COUNT,
+            f"expected {LINEUPARR_LINEUP_COUNT} lineup files at the pinned commit, found {len(lineups)}")
     lineup_names = {e["name"] for e in lineups}
-    assert set(LINEUPARR_LINEUPS) <= lineup_names, "pinned lineup missing from listing"
+    require(set(LINEUPARR_LINEUPS) <= lineup_names, "pinned lineup missing from listing")
     us_lineups = [e for e in lineups if e["name"].startswith("US_")]
-    # The card says 10; at the pinned commit the plugin has 9 US_ lineups (29 lineups in total,
-    # matching the spec's "29 bundled files"). The pin stays; this count is what the tree contains.
-    assert len(us_lineups) == 9, f"expected 9 US_ lineups at the pinned commit, found {len(us_lineups)}"
+    require(len(us_lineups) == US_LINEUP_COUNT,
+            f"expected {US_LINEUP_COUNT} US_ lineups at the pinned commit, found {len(us_lineups)}")
 
     for name in LINEUPARR_LINEUPS:
         raw_url = f"https://raw.githubusercontent.com/{LINEUPARR_REPO}/{LINEUPARR_SHA}/{LINEUPARR_DIR}/{name}"
@@ -213,37 +236,24 @@ def main() -> int:
         [{k: e[k] for k in ("name", "path", "sha", "size", "download_url", "type")} for e in lineups],
     )
 
-    known = known_city_codes()
-    city_lists = resolve_city_lists(known)
+    city_lists = resolve_city_lists(known_city_codes())
     all_codes = {code for codes in city_lists.values() for code in codes}
 
-    iptv_source, channels, feeds = load_iptv()
+    channels = read_csv("channels")
+    feeds = read_csv("feeds")
     kept_feeds = sorted(
         (f for f in feeds if in_markets(f, all_codes)),
         key=lambda f: (f["channel"], f["id"]),
     )
     channel_ids = {c["id"] for c in channels}
-    # Network channels the card lists but iptv-org no longer has are recorded, not invented.
-    networks_absent = sorted(set(NETWORK_CHANNELS) - channel_ids)
-    if networks_absent:
-        print(f"warning: network channels absent from iptv-org: {networks_absent}", file=sys.stderr)
-    wanted_channels = {f["channel"] for f in kept_feeds} | (set(NETWORK_CHANNELS) & channel_ids)
+    missing_must_keep = [c for c in MUST_KEEP_CHANNELS if c not in channel_ids]
+    require(not missing_must_keep, f"must-keep channels absent from iptv-org: {missing_must_keep}")
+    wanted_channels = {f["channel"] for f in kept_feeds} | set(MUST_KEEP_CHANNELS)
     kept_channels = sorted((c for c in channels if c["id"] in wanted_channels), key=lambda c: c["id"])
+    missing = wanted_channels - {c["id"] for c in kept_channels}
+    require(not missing, f"channels referenced but absent from source: {sorted(missing)}")
 
-    # Sanity assertions from the card.
-    feed_names = {f["name"] for f in kept_feeds}
-    for required in ("WCBS-TV", "WNYW", "WNET", "WNJU"):
-        assert required in feed_names, f"feeds subset is missing {required}"
-    # The card and spec say no WXTV* feed exists. The data has WXTV-DT feeds under ct/USPAT
-    # (Paterson, NJ, DMA 501), which the market filter keeps. Fixtures stay faithful to the source;
-    # assert the observed state instead: they exist only under that city code, none under NYC codes.
-    wxtv = [f for f in kept_feeds if f["name"].startswith("WXTV")]
-    assert wxtv and all(f["broadcast_area"] == ["ct/USPAT"] for f in wxtv), (
-        f"unexpected WXTV feeds: {[(f['channel'], f['broadcast_area']) for f in wxtv]}"
-    )
-    kept_ids = {c["id"] for c in kept_channels}
-    missing = wanted_channels - kept_ids
-    assert not missing, f"channels referenced but absent from source: {sorted(missing)}"
+    check_sanity(feeds, kept_feeds)
 
     write_json(FIXTURES / "iptv" / "channels.json", kept_channels)
     write_json(FIXTURES / "iptv" / "feeds.json", kept_feeds)
@@ -261,20 +271,19 @@ def main() -> int:
         FIXTURES / "SOURCE.json",
         {
             "cityLists": {str(dma): codes for dma, codes in city_lists.items()},
-            "iptvFetchedAt": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "iptvSource": iptv_source,
+            "iptvDatabaseSha": IPTV_DATABASE_SHA,
             "lineuparrListingSource": listing_source,
             "lineuparrSha": LINEUPARR_SHA,
-            "networkChannelsAbsent": networks_absent,
         },
     )
 
     total = sum(p.stat().st_size for p in FIXTURES.rglob("*") if p.is_file())
-    assert total < 3_000_000, f"fixtures total {total} bytes, must be under 3 MB"
+    require(total < 3_000_000, f"fixtures total {total} bytes, must be under 3 MB")
 
-    print(f"iptv source: {iptv_source}; lineuparr listing: {listing_source}")
+    print(f"iptv-org database: {IPTV_DATABASE_SHA}; lineuparr listing: {listing_source}")
     print(f"feeds kept: {len(kept_feeds)}; channels kept: {len(kept_channels)}")
-    print(f"US_ lineups listed: {len(us_lineups)}; fixtures total: {total} bytes")
+    print(f"lineup files listed: {len(lineups)}; US_ lineups listed: {len(us_lineups)}")
+    print(f"fixtures total: {total} bytes")
     print("sanity assertions: ok")
     return 0
 
