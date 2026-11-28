@@ -69,4 +69,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo "LB-22 wires this"
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/cache@v4
+        with:
+          path: tools/.cache
+          key: lineuparr-${{ env.LINEUPARR_REF || 'pinned' }}-${{ hashFiles('tools/tests/contract/conftest.py') }}
+      - run: uv run --project tools pytest -m contract
