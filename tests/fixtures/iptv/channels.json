@@ -1,0 +1,3008 @@
+[
+  {
+    "alt_names": [
+      "THE 365"
+    ],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "365BLK.us",
+    "is_nsfw": false,
+    "launched": "2024-01-01",
+    "name": "365BLK",
+    "network": null,
+    "owners": [
+      "Free TV Networks"
+    ],
+    "replaced_by": null,
+    "website": "https://www.365blk.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "ABC.us",
+    "is_nsfw": false,
+    "launched": "1948-04-19",
+    "name": "ABC",
+    "network": "ABC",
+    "owners": [
+      "The Walt Disney Company"
+    ],
+    "replaced_by": null,
+    "website": "https://abc.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "AWEPlus.us",
+    "is_nsfw": false,
+    "launched": "2021-04-09",
+    "name": "AWE Plus",
+    "network": null,
+    "owners": [
+      "Herring Networks"
+    ],
+    "replaced_by": null,
+    "website": "https://www.awe.plus/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "AceTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Ace TV",
+    "network": null,
+    "owners": [
+      "Aspen Hill Media Group"
+    ],
+    "replaced_by": null,
+    "website": "http://www.acetelevisionnetwork.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "AntennaTV.us",
+    "is_nsfw": false,
+    "launched": "2010-08-30",
+    "name": "Antenna TV",
+    "network": null,
+    "owners": [
+      "Nexstar Media Group"
+    ],
+    "replaced_by": null,
+    "website": "https://antennatv.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "AuroraTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "AuroraTV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.auroratv.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": "2022-12-31",
+    "country": "US",
+    "id": "AztecaUS.us",
+    "is_nsfw": false,
+    "launched": "2000-02-08",
+    "name": "Azteca US",
+    "network": null,
+    "owners": [
+      "INNOVATE"
+    ],
+    "replaced_by": null,
+    "website": "http://us.azteca.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "BT2.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "BT2",
+    "network": null,
+    "owners": [
+      "TelevisaUnivision"
+    ],
+    "replaced_by": null,
+    "website": null
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "culture"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "BXArts.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "BX Arts",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.bronxnet.org/watch/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "culture"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "BXCulture.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "BX Culture",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.bronxnet.org/watch/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general",
+      "news"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "BXInform.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "BX Inform",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.bronxnet.org/watch/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious",
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "BXInspire.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "BX Inspire",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.bronxnet.org/watch/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "BXOmni.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "BX Omni",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.bronxnet.org/watch/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "BayVoiceTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Bay Voice TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://midpenmedia.org/local-tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "documentary",
+      "business"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "BloombergOriginals.us",
+    "is_nsfw": false,
+    "launched": "2023-02-01",
+    "name": "Bloomberg Originals",
+    "network": "Bloomberg",
+    "owners": [
+      "Bloomberg L.P.",
+      "Michael Bloomberg",
+      "Bank of America"
+    ],
+    "replaced_by": null,
+    "website": "https://www.bloomberg.com/originals/live"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "Bounce.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Bounce",
+    "network": "Scripps Networks",
+    "owners": [
+      "The E.W. Scripps Company"
+    ],
+    "replaced_by": null,
+    "website": "http://www.bouncetv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "documentary"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "BustedTV.us",
+    "is_nsfw": false,
+    "launched": "2025-03-01",
+    "name": "Busted TV",
+    "network": null,
+    "owners": [
+      "Free TV Networks"
+    ],
+    "replaced_by": null,
+    "website": "https://www.tvbusted.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Buzzr.us",
+    "is_nsfw": false,
+    "launched": "2015-06-01",
+    "name": "Buzzr",
+    "network": null,
+    "owners": [
+      "RTL Group"
+    ],
+    "replaced_by": null,
+    "website": "https://buzzrtv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CBS.us",
+    "is_nsfw": false,
+    "launched": "1941-07-01",
+    "name": "CBS",
+    "network": "CBS Entertainment",
+    "owners": [
+      "CBS Broadcasting Inc.",
+      "Paramount Skydance Corporation"
+    ],
+    "replaced_by": null,
+    "website": "https://www.cbs.com/"
+  },
+  {
+    "alt_names": [
+      "CCTV-4 中文国际美洲"
+    ],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "CN",
+    "id": "CCTV4America.cn",
+    "is_nsfw": false,
+    "launched": "2017-02-20",
+    "name": "CCTV-4 America",
+    "network": null,
+    "owners": [
+      "China Central Television"
+    ],
+    "replaced_by": null,
+    "website": "http://tv.cctv.com/cctv4america/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "news"
+    ],
+    "closed": null,
+    "country": "CN",
+    "id": "CGTN.cn",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "CGTN",
+    "network": "China Global Television Network",
+    "owners": [
+      "China Media Group"
+    ],
+    "replaced_by": null,
+    "website": "https://www.cgtn.com/tv"
+  },
+  {
+    "alt_names": [
+      "CGTN Español"
+    ],
+    "categories": [
+      "news"
+    ],
+    "closed": null,
+    "country": "CN",
+    "id": "CGTNSpanish.cn",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "CGTN Spanish",
+    "network": "China Global Television Network",
+    "owners": [
+      "China Media Group"
+    ],
+    "replaced_by": null,
+    "website": "https://espanol.cgtn.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "music"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CMCUSACountryMusicChannel.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "CMC-USA Country Music Channel",
+    "network": null,
+    "owners": [
+      "CMC Broadcasting Company Incorporated"
+    ],
+    "replaced_by": null,
+    "website": "https://cmctv.com/cmc-usa/index.html"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "CRTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "CRTV",
+    "network": null,
+    "owners": [
+      "CRTV LLC"
+    ],
+    "replaced_by": null,
+    "website": "https://www.crtv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CTN.us",
+    "is_nsfw": false,
+    "launched": "1979-01-01",
+    "name": "CTN",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.ctnonline.com/"
+  },
+  {
+    "alt_names": [
+      "CTNi"
+    ],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CTNInternational.us",
+    "is_nsfw": false,
+    "launched": "2013-01-01",
+    "name": "CTN International",
+    "network": null,
+    "owners": [
+      "Christian Television Network Inc."
+    ],
+    "replaced_by": null,
+    "website": "https://www.ctnonline.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "lifestyle"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CTNLifestyle.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "CTN Lifestyle",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "http://www.ctnlifestyle.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "music"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CaliforniaMusicChannel.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "California Music Channel",
+    "network": null,
+    "owners": [
+      "CMC Broadcasting Company Incorporated"
+    ],
+    "replaced_by": null,
+    "website": "https://cmctv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CatchyComedy.us",
+    "is_nsfw": false,
+    "launched": "2023-03-27",
+    "name": "Catchy Comedy",
+    "network": null,
+    "owners": [
+      "Weigel Broadcasting"
+    ],
+    "replaced_by": null,
+    "website": "http://catchycomedy.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "movies"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Charge.us",
+    "is_nsfw": false,
+    "launched": "2017-02-28",
+    "name": "Charge!",
+    "network": null,
+    "owners": [
+      "Sinclair Broadcast Group"
+    ],
+    "replaced_by": null,
+    "website": "https://watchcharge.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "legislative"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CityofEnglewood.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "City of Englewood",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://englewoodgov.civicweb.net/Portal/Video.aspx"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CityofLouisville.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "City of Louisville",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.louisvilleco.gov/local-government/meeting-videos"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CityofLovelandTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "City of Loveland TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://reflect-cityofloveland-co.cablecast.tv/CablecastPublicSite/watch/1?channel=1"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Comet.us",
+    "is_nsfw": false,
+    "launched": "2015-10-31",
+    "name": "Comet",
+    "network": null,
+    "owners": [
+      "Sinclair Broadcasting Group"
+    ],
+    "replaced_by": null,
+    "website": "http://www.comettv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "ComfyTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Comfy TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.maybackstv.com/comfy"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "documentary"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CourtTV.us",
+    "is_nsfw": false,
+    "launched": "1990-12-14",
+    "name": "Court TV",
+    "network": "Scripps Networks",
+    "owners": [
+      "The E.W. Scripps Company"
+    ],
+    "replaced_by": null,
+    "website": "https://www.courttv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CoziTV.us",
+    "is_nsfw": false,
+    "launched": "2009-03-09",
+    "name": "Cozi TV",
+    "network": null,
+    "owners": [
+      "NBCUniversal Television"
+    ],
+    "replaced_by": null,
+    "website": "https://www.cozitv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CreaTVChannel15.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "CreaTV Channel 15",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.creatvsj.org/community-channel-15"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CreaTVChannel27.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "CreaTV Channel 27",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.creatvsj.org/bay-voice-tv-channel-27"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "education"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CreaTVChannel28.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "CreaTV Channel 28",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.creatvsj.org/classrooms-channel-28"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CreaTVChannel30.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "CreaTV Channel 30",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.creatvsj.org/outlet-channel-30"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "education"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Create.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Create",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://createtv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "legislative"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "CruzTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Cruz TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://communitytv.org/"
+  },
+  {
+    "alt_names": [
+      "Deutsche Welle"
+    ],
+    "categories": [
+      "news"
+    ],
+    "closed": null,
+    "country": "DE",
+    "id": "DW.de",
+    "is_nsfw": false,
+    "launched": "1953-05-03",
+    "name": "DW",
+    "network": null,
+    "owners": [
+      "Federal Government of Germany"
+    ],
+    "replaced_by": null,
+    "website": "https://www.dw.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "lifestyle"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Dabl.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Dabl",
+    "network": null,
+    "owners": [
+      "Weigel Broadcasting",
+      "Paramount Skydance Corporation"
+    ],
+    "replaced_by": null,
+    "website": "https://dabltvnetwork.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "DaystarReflections.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Daystar Reflections",
+    "network": null,
+    "owners": [
+      "Word of God Fellowship Inc."
+    ],
+    "replaced_by": null,
+    "website": "https://daystar.com/reflections"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "DaystarTV.us",
+    "is_nsfw": false,
+    "launched": "1997-12-31",
+    "name": "Daystar TV",
+    "network": null,
+    "owners": [
+      "Word of God Fellowship"
+    ],
+    "replaced_by": null,
+    "website": "https://www.daystar.com/"
+  },
+  {
+    "alt_names": [
+      "Daystar TV Español"
+    ],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "DaystarTVEspanol.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Daystar TV Espanol",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://espanol.daystar.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Defy.us",
+    "is_nsfw": false,
+    "launched": "2021-07-01",
+    "name": "Defy",
+    "network": null,
+    "owners": [
+      "Free TV Networks"
+    ],
+    "replaced_by": null,
+    "website": "http://defytvnet.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "legislative"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Denver8TV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Denver 8 TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Marketing-Services/Denver-8-TV"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "news"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "EstrellaNews.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Estrella News",
+    "network": null,
+    "owners": [
+      "Estrella Media"
+    ],
+    "replaced_by": null,
+    "website": "https://estrellatv.com/live/estrella-news/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "EstrellaTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Estrella TV",
+    "network": null,
+    "owners": [
+      "Estrella Media"
+    ],
+    "replaced_by": null,
+    "website": "https://estrellatv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "FCPublicMedia.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "FC Public Media",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.fcpublicmedia.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "FCTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "FCTV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.fcgov.com/fctv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "culture"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "FNX.us",
+    "is_nsfw": false,
+    "launched": "2011-09-25",
+    "name": "FNX",
+    "network": null,
+    "owners": [
+      "San Bernardino Community College District"
+    ],
+    "replaced_by": null,
+    "website": "http://fnx.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "FaithTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Faith TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://myfaith.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Fox.us",
+    "is_nsfw": false,
+    "launched": "1986-10-09",
+    "name": "Fox",
+    "network": null,
+    "owners": [
+      "Fox Entertainment"
+    ],
+    "replaced_by": null,
+    "website": "https://www.fox.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "weather"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "FoxWeather.us",
+    "is_nsfw": false,
+    "launched": "2021-10-25",
+    "name": "Fox Weather",
+    "network": null,
+    "owners": [
+      "Fox Corporation"
+    ],
+    "replaced_by": null,
+    "website": "https://www.foxweather.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "sports"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "FuboSportsNetwork.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Fubo Sports Network",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.fubo.tv/news/uncategorized/contact-us/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "travel",
+      "auto"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "FunRoads.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Fun Roads",
+    "network": null,
+    "owners": [
+      "Fun Roads Media"
+    ],
+    "replaced_by": null,
+    "website": "https://funroads.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "GameShowCentral.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Game Show Central",
+    "network": "Pluto TV",
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://pluto.tv/en/live-tv/game-show-central"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "GoldenTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "GoldenTV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://getgolden.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "GreatEntertainmentTelevision.us",
+    "is_nsfw": false,
+    "launched": "2014-02-03",
+    "name": "Great Entertainment Television",
+    "network": null,
+    "owners": [
+      "Sony Pictures Television Networks"
+    ],
+    "replaced_by": null,
+    "website": "https://www.get.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Grit.us",
+    "is_nsfw": false,
+    "launched": "2014-08-18",
+    "name": "Grit",
+    "network": "Scripps Networks",
+    "owners": [
+      "The E.W. Scripps Company"
+    ],
+    "replaced_by": null,
+    "website": "https://www.grittv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "shop"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "HSN.us",
+    "is_nsfw": false,
+    "launched": "1982-09-20",
+    "name": "HSN",
+    "network": null,
+    "owners": [
+      "Qurate Retail Group"
+    ],
+    "replaced_by": null,
+    "website": "https://www.hsn.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "shop"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "HSN2.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "HSN2",
+    "network": null,
+    "owners": [
+      "Qurate Retail Group"
+    ],
+    "replaced_by": null,
+    "website": "https://plus.qvc.com/channels/hsn2"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "documentary"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "HeroesIcons.us",
+    "is_nsfw": false,
+    "launched": "2014-09-28",
+    "name": "Heroes & Icons",
+    "network": null,
+    "owners": [
+      "Weigel Broadcasting"
+    ],
+    "replaced_by": null,
+    "website": "https://www.handitv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "HopeChannelNorthAmerica.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Hope Channel North America",
+    "network": null,
+    "owners": [
+      "Seventh-day Adventist Church"
+    ],
+    "replaced_by": null,
+    "website": "https://www.hopetv.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "IONMystery.us",
+    "is_nsfw": false,
+    "launched": "2022-02-24",
+    "name": "ION Mystery",
+    "network": "Scripps Networks",
+    "owners": [
+      "ION Media Networks Inc.",
+      "The E.W. Scripps Company"
+    ],
+    "replaced_by": null,
+    "website": "https://ionmystery.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "IONPlus.us",
+    "is_nsfw": false,
+    "launched": "1998-08-31",
+    "name": "ION Plus",
+    "network": "Scripps Networks",
+    "owners": [
+      "ION Media Networks Inc.",
+      "The E.W. Scripps Company"
+    ],
+    "replaced_by": null,
+    "website": "https://iontelevision.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "IONTV.us",
+    "is_nsfw": false,
+    "launched": "1998-08-31",
+    "name": "ION TV",
+    "network": "Scripps Networks",
+    "owners": [
+      "ION Media Networks Inc.",
+      "The E.W. Scripps Company"
+    ],
+    "replaced_by": null,
+    "website": "https://iontelevision.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "music"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "IndiMusicTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "IndiMusic TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://indimusic.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "shop"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "JewelryTV.us",
+    "is_nsfw": false,
+    "launched": "1993-10-15",
+    "name": "Jewelry TV",
+    "network": null,
+    "owners": [
+      "Multimedia Commerce Group Inc"
+    ],
+    "replaced_by": null,
+    "website": "https://www.jtv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "culture"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "KAAPLD305.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "KAAP-LD 30.5",
+    "network": "VietBay",
+    "owners": [
+      "Diya TV Inc"
+    ],
+    "replaced_by": null,
+    "website": null
+  },
+  {
+    "alt_names": [
+      "KBS 아메리카"
+    ],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "KBSAmerica.us",
+    "is_nsfw": false,
+    "launched": "2005-10-06",
+    "name": "KBS America",
+    "network": "KBS World",
+    "owners": [
+      "Korean Broadcasting System"
+    ],
+    "replaced_by": null,
+    "website": "https://www.kbs-america.com/"
+  },
+  {
+    "alt_names": [
+      "KTSF 26",
+      "KTSF-DT"
+    ],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "KDTVDT261.us",
+    "is_nsfw": false,
+    "launched": "1975-08-13",
+    "name": "KDTV-DT 26.1",
+    "network": "Asian Multilingual",
+    "owners": [
+      "KDTV License Partnership G.P."
+    ],
+    "replaced_by": null,
+    "website": "https://www.univision.com/local/san-francisco-kdtv"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "shop"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "KETD533.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "KETD 53.3",
+    "network": "Confess",
+    "owners": [
+      "Estrella Television License LLC"
+    ],
+    "replaced_by": null,
+    "website": "https://www.jtv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "news"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "KGODT1247News.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "KGO-DT1 24/7 News",
+    "network": "ABC",
+    "owners": [
+      "ABC Owned Television Stations"
+    ],
+    "replaced_by": null,
+    "website": "https://abc7news.com/"
+  },
+  {
+    "alt_names": [
+      "KPIX+",
+      "KPYX-DT"
+    ],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "KPYX441.us",
+    "is_nsfw": false,
+    "launched": "1968-01-02",
+    "name": "KPYX 44.1",
+    "network": "Independent",
+    "owners": [
+      "San Francisco Television Station Kbcw Inc"
+    ],
+    "replaced_by": null,
+    "website": "https://www.cbsnews.com/sanfrancisco/kpixplus/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "sports"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "KRDHLD54.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "KRDH-LD 5.4",
+    "network": "beIN Sports Xtra en Espanol",
+    "owners": [
+      "HC2 Holdings"
+    ],
+    "replaced_by": null,
+    "website": "https://www.koin.com/portlands-cw/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "legislative"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "KTOP.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "KTOP",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://oakland.granicus.com/player/camera/2"
+  },
+  {
+    "alt_names": [
+      "KTSF 26",
+      "KTSF-DT"
+    ],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "KTSF261.us",
+    "is_nsfw": false,
+    "launched": "1976-09-04",
+    "name": "KTSF 26.1",
+    "network": "Asian Multilingual",
+    "owners": [
+      "Lincoln Broadcasting Company a California Lp"
+    ],
+    "replaced_by": null,
+    "website": "https://www.ktsf.com/"
+  },
+  {
+    "alt_names": [
+      "Vietoday",
+      "Vietday"
+    ],
+    "categories": [
+      "news",
+      "culture"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "KTSF265.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "KTSF 26.5",
+    "network": "Vietnamese",
+    "owners": [
+      "Lincoln Broadcasting Company a California Lp"
+    ],
+    "replaced_by": null,
+    "website": null
+  },
+  {
+    "alt_names": [
+      "VSTV"
+    ],
+    "categories": [
+      "shop"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "KTSF266.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "KTSF 26.6",
+    "network": "Viet Shopping TV",
+    "owners": [
+      "Lincoln Broadcasting Company"
+    ],
+    "replaced_by": null,
+    "website": "https://www.ktsf.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "LATV.us",
+    "is_nsfw": false,
+    "launched": "2007-04-23",
+    "name": "LATV",
+    "network": null,
+    "owners": [
+      "LATV Networks LLC"
+    ],
+    "replaced_by": null,
+    "website": "https://latv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "comedy"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Laff.us",
+    "is_nsfw": false,
+    "launched": "2015-04-15",
+    "name": "Laff",
+    "network": "Scripps Networks",
+    "owners": [
+      "The E.W. Scripps Company"
+    ],
+    "replaced_by": null,
+    "website": "https://www.laff.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "documentary"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "LawCrime.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Law & Crime",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://lawandcrime.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "lifestyle"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Localish.us",
+    "is_nsfw": false,
+    "launched": "2009-04-27",
+    "name": "Localish",
+    "network": null,
+    "owners": [
+      "ABC Owned Television Stations"
+    ],
+    "replaced_by": null,
+    "website": null
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "education"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "LongmontPublicMediaChannel14.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Longmont Public Media Channel 14",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://longmontpublicmedia.org/watch/channel8/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "legislative"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "LongmontPublicMediaChannel16.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Longmont Public Media Channel 16",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://longmontpublicmedia.org/watch/channel8/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "LongmontPublicMediaChannel8880.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Longmont Public Media Channel 8/880",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://longmontpublicmedia.org/watch/channel8/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MNNCommunity.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "MNN Community",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.mnn.org/watch/channels/community-channel-1"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "culture"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MNNCulture.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "MNN Culture",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.mnn.org/watch/channels/culture-channel"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "news"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MNNFSTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "MNN-FSTV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.mnn.org/watch/channels/free-speech"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MNNHD.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "MNN HD",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.mnn.org/watch/channels/hd-channel"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "lifestyle",
+      "culture"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MNNLifestyle.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "MNN Lifestyle",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.mnn.org/watch/channels/lifestyle-channel"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious",
+      "culture",
+      "lifestyle"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MNNSpirit.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "MNN Spirit",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.mnn.org/watch/channels/spirit-channel"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MNT.us",
+    "is_nsfw": false,
+    "launched": "2006-09-05",
+    "name": "MNT",
+    "network": null,
+    "owners": [
+      "Fox Corporation"
+    ],
+    "replaced_by": null,
+    "website": "https://www.mynetworktv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MariaVisionUSA.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Maria Vision USA",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.mariavision.us/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MeTV.us",
+    "is_nsfw": false,
+    "launched": "2010-12-15",
+    "name": "MeTV",
+    "network": null,
+    "owners": [
+      "Weigel Broadcasting"
+    ],
+    "replaced_by": null,
+    "website": "https://www.metv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MeTVPlus.us",
+    "is_nsfw": false,
+    "launched": "2021-05-03",
+    "name": "MeTV+",
+    "network": null,
+    "owners": [
+      "Weigel Broadcasting"
+    ],
+    "replaced_by": null,
+    "website": "https://www.metv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "MeritTV.us",
+    "is_nsfw": false,
+    "launched": "2024-09-01",
+    "name": "Merit TV",
+    "network": null,
+    "owners": [
+      "Trinity Broadcasting Network",
+      "Peteski Productions"
+    ],
+    "replaced_by": null,
+    "website": "https://www.meritstreetmedia.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "MidpenMediaCenterChannel26.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Midpen Media Center Channel 26",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://midpenmedia.org/local-tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "education"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MidpenMediaCenterChannel28.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Midpen Media Center Channel 28",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://midpenmedia.org/local-tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "legislative"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MidpenMediaCenterChannel29.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Midpen Media Center Channel 29",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://midpenmedia.org/local-tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "culture"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MidpenMediaCenterChannel30.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Midpen Media Center Channel 30",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://midpenmedia.org/local-tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "culture"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MidpenMediaCenterChannel75.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Midpen Media Center Channel 75",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://midpenmedia.org/local-tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "movies"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "MovieSphereGold.us",
+    "is_nsfw": false,
+    "launched": "2025-08-01",
+    "name": "MovieSphere Gold",
+    "network": null,
+    "owners": [
+      "Lionsgate Studios Corp."
+    ],
+    "replaced_by": null,
+    "website": "https://moviespheregold.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "movies"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Movies.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Movies!",
+    "network": null,
+    "owners": [
+      "Weigel Broadcasting"
+    ],
+    "replaced_by": null,
+    "website": "http://www.moviestvnetwork.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "science"
+    ],
+    "closed": "2024-08-28",
+    "country": "US",
+    "id": "NASATV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "NASA TV",
+    "network": null,
+    "owners": [
+      "NASA"
+    ],
+    "replaced_by": null,
+    "website": "http://www.nasa.gov/multimedia/nasatv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "NBC.us",
+    "is_nsfw": false,
+    "launched": "1939-04-30",
+    "name": "NBC",
+    "network": null,
+    "owners": [
+      "NBC Entertainment"
+    ],
+    "replaced_by": null,
+    "website": "http://www.nbc.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "NBCTrueCRMZ.us",
+    "is_nsfw": false,
+    "launched": "2025-09-29",
+    "name": "NBC True CRMZ",
+    "network": null,
+    "owners": [
+      "NBCUniversal Media Group"
+    ],
+    "replaced_by": null,
+    "website": null
+  },
+  {
+    "alt_names": [
+      "NHK World"
+    ],
+    "categories": [
+      "news",
+      "culture"
+    ],
+    "closed": null,
+    "country": "JP",
+    "id": "NHKWorldJapan.jp",
+    "is_nsfw": false,
+    "launched": "1998-04-01",
+    "name": "NHK World-Japan",
+    "network": null,
+    "owners": [
+      "Government of Japan"
+    ],
+    "replaced_by": null,
+    "website": "https://www3.nhk.or.jp/nhkworld/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "legislative"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "NRTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "NRTV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.newrochelleny.com/1008/NRTV-Live-Stream"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "NTDTV.us",
+    "is_nsfw": false,
+    "launched": "2001-12-03",
+    "name": "NTD TV",
+    "network": null,
+    "owners": [
+      "Epoch Media Group"
+    ],
+    "replaced_by": null,
+    "website": "https://www.ntdtv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "news",
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "NTDTVEnglish.us",
+    "is_nsfw": false,
+    "launched": "2019-07-04",
+    "name": "NTD TV English",
+    "network": null,
+    "owners": [
+      "Epoch Media Group"
+    ],
+    "replaced_by": null,
+    "website": "https://www.ntd.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "music",
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "NagoTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Nago TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://nago.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "series"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Nosey.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Nosey",
+    "network": "Pluto TV",
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://pluto.tv/en/live-tv/nosey"
+  },
+  {
+    "alt_names": [
+      "Novelísima"
+    ],
+    "categories": [
+      "series"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Novelisima.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Novelisima",
+    "network": null,
+    "owners": [
+      "Cisneros Media"
+    ],
+    "replaced_by": null,
+    "website": "https://www.novelisima.com/live-broadcast"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "news"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "OANPlus.us",
+    "is_nsfw": false,
+    "launched": "2021-04-09",
+    "name": "OAN Plus",
+    "network": null,
+    "owners": [
+      "Herring Networks"
+    ],
+    "replaced_by": null,
+    "website": "https://www.oan.plus/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "shop"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "OnTV4U.us",
+    "is_nsfw": false,
+    "launched": "1985-01-01",
+    "name": "OnTV4U",
+    "network": null,
+    "owners": [
+      "Cannella Media DTC"
+    ],
+    "replaced_by": null,
+    "website": "https://www.cannellamedia.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "OorahTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Oorah TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://stbm.org/torah-tv-and-radio/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Outlaw.us",
+    "is_nsfw": false,
+    "launched": "2024-01-01",
+    "name": "Outlaw",
+    "network": null,
+    "owners": [
+      "Free TV Networks"
+    ],
+    "replaced_by": null,
+    "website": "https://www.tvoutlaw.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "outdoor"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "OutsideTV.us",
+    "is_nsfw": false,
+    "launched": "1994-01-01",
+    "name": "Outside TV",
+    "network": null,
+    "owners": [
+      "Outside"
+    ],
+    "replaced_by": null,
+    "website": "http://www.outsidetv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "education"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "PBS.us",
+    "is_nsfw": false,
+    "launched": "1970-10-05",
+    "name": "PBS",
+    "network": null,
+    "owners": [
+      "PBS Member Public Television Stations"
+    ],
+    "replaced_by": null,
+    "website": "https://www.pbs.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "education",
+      "kids"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "PBSKids247.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "PBS Kids 24/7",
+    "network": "PBS",
+    "owners": [
+      "PBS Member Public Television Stations"
+    ],
+    "replaced_by": null,
+    "website": null
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "education"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "PSDTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "PSD TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.psdschools.org/psd-tv"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "family"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "PositivTV.us",
+    "is_nsfw": false,
+    "launched": "2020-01-26",
+    "name": "Positiv TV",
+    "network": null,
+    "owners": [
+      "Trinity Broadcasting Network"
+    ],
+    "replaced_by": null,
+    "website": "https://positiv.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "shop"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "QVC.us",
+    "is_nsfw": false,
+    "launched": "1986-11-24",
+    "name": "QVC",
+    "network": null,
+    "owners": [
+      "Qurate Retail Group"
+    ],
+    "replaced_by": null,
+    "website": "https://www.qvc.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "shop"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "QVC2.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "QVC2",
+    "network": null,
+    "owners": [
+      "Qurate Retail Group"
+    ],
+    "replaced_by": null,
+    "website": "https://www.qvc.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "Quest.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Quest",
+    "network": null,
+    "owners": [
+      "Tegna Inc."
+    ],
+    "replaced_by": null,
+    "website": null
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": "2026-05-04",
+    "country": "US",
+    "id": "REVN.us",
+    "is_nsfw": false,
+    "launched": "2014-12-01",
+    "name": "REV'N",
+    "network": null,
+    "owners": [
+      "Get After It Media"
+    ],
+    "replaced_by": "REVNAction.us",
+    "website": "https://www.getafteritmedia.com/revn"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "classic"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "RetroTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Retro TV",
+    "network": null,
+    "owners": [
+      "Get After It Media"
+    ],
+    "replaced_by": null,
+    "website": "https://www.getafteritmedia.com/retrotv"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "RewindTV.us",
+    "is_nsfw": false,
+    "launched": "2021-09-01",
+    "name": "Rewind TV",
+    "network": null,
+    "owners": [
+      "Nexstar Media Group"
+    ],
+    "replaced_by": null,
+    "website": "https://rewindtv.com/"
+  },
+  {
+    "alt_names": [
+      "TBD"
+    ],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Roar.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Roar",
+    "network": "Roar",
+    "owners": [
+      "Sinclair Broadcast Group"
+    ],
+    "replaced_by": null,
+    "website": "https://watchroar.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "SBNTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "SBN TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.sonlifetv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "news"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "SCCurrents.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "SC Currents",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://communitytv.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "SFCommons29.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "SF Commons 29",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://bavc.org/programs/sf-commons/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "SFCommons76.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "SF Commons 76",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://bavc.org/programs/sf-commons/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "legislative"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "SFGovTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "SFGovTV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://sfgovtv.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "SFGovTV2.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "SFGovTV2",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://sfgovtv.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "shop"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "ShopHQ.us",
+    "is_nsfw": false,
+    "launched": "1991-03-12",
+    "name": "ShopHQ",
+    "network": null,
+    "owners": [
+      "iMedia Brands Inc."
+    ],
+    "replaced_by": null,
+    "website": "https://www.shophq.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "shop"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "ShopLC.us",
+    "is_nsfw": false,
+    "launched": "2007-01-01",
+    "name": "Shop LC",
+    "network": null,
+    "owners": [
+      "Vaibhav Global"
+    ],
+    "replaced_by": null,
+    "website": "https://www.shoplc.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "SinoTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Sino TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.nysino.com/sinotv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "series"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "StartTV.us",
+    "is_nsfw": false,
+    "launched": "2018-09-03",
+    "name": "Start TV",
+    "network": "Weigel Broadcasting;CBS News and Stations",
+    "owners": [
+      "Start TV LLC"
+    ],
+    "replaced_by": null,
+    "website": "https://www.starttv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "StoryTelevision.us",
+    "is_nsfw": false,
+    "launched": "2022-03-28",
+    "name": "Story Television",
+    "network": null,
+    "owners": [
+      "Weigel Broadcasting"
+    ],
+    "replaced_by": null,
+    "website": "https://storytelevision.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "TBN.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "TBN",
+    "network": null,
+    "owners": [
+      "Trinity Broadcasting Network"
+    ],
+    "replaced_by": null,
+    "website": "https://www.tbn.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "TBNInspire.us",
+    "is_nsfw": false,
+    "launched": "2002-01-14",
+    "name": "TBN Inspire",
+    "network": null,
+    "owners": [
+      "Trinity Broadcasting Network"
+    ],
+    "replaced_by": null,
+    "website": "https://www.tbninspire.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "entertainment"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "TV84.us",
+    "is_nsfw": false,
+    "launched": "2012-01-01",
+    "name": "TV84",
+    "network": null,
+    "owners": [
+      "Global Sikh Media"
+    ],
+    "replaced_by": null,
+    "website": "https://www.tv84.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "TeleXitos.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "TeleXitos",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "http://www.telexitos.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "Telemundo.us",
+    "is_nsfw": false,
+    "launched": "1984-06-19",
+    "name": "Telemundo",
+    "network": null,
+    "owners": [
+      "NBCUniversal Telemundo Enterprises",
+      "NBCUniversal",
+      "Comcast Corporation"
+    ],
+    "replaced_by": null,
+    "website": "http://www.telemundo.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "TheCW.us",
+    "is_nsfw": false,
+    "launched": "2006-09-18",
+    "name": "The CW",
+    "network": "CW",
+    "owners": [
+      "Nexstar Media Group"
+    ],
+    "replaced_by": null,
+    "website": "https://www.cwtv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "music"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "TheCountryNetwork.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "The Country Network",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": null
+  },
+  {
+    "alt_names": [
+      "The Nest Network"
+    ],
+    "categories": [
+      "entertainment",
+      "documentary"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "TheNest.us",
+    "is_nsfw": false,
+    "launched": "2023-10-30",
+    "name": "The Nest",
+    "network": null,
+    "owners": [
+      "Sinclair Broadcast Group"
+    ],
+    "replaced_by": null,
+    "website": "http://watchthenest.com/watch-live"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "TheWalkTV.us",
+    "is_nsfw": false,
+    "launched": "2010-01-11",
+    "name": "The Walk TV",
+    "network": null,
+    "owners": [
+      "The Walk Television Network LLC"
+    ],
+    "replaced_by": null,
+    "website": "http://thewalk.tv/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": "2024-05-31",
+    "country": "US",
+    "id": "ThisTV.us",
+    "is_nsfw": false,
+    "launched": "2008-11-01",
+    "name": "This TV",
+    "network": null,
+    "owners": [
+      "Allen Media Group",
+      "Allen Media Broadcast Networks LLC"
+    ],
+    "replaced_by": null,
+    "website": "https://thistv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "TimelessTelevision.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Timeless Television",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://thetimeless.network/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "TorahTVNetwork.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Torah TV Network",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://stbm.org/torah-tv-and-radio/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "series"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "TrueCrimeNetwork.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "True Crime Network",
+    "network": null,
+    "owners": [
+      "Tegna Inc."
+    ],
+    "replaced_by": null,
+    "website": "https://www.truecrimenetworktv.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "UChannelTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "UChannel TV",
+    "network": "U Channel",
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.uchanneltv.us/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "ULFN.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "ULFN",
+    "network": "Universal Living Faith Network",
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://ulfn.org/"
+  },
+  {
+    "alt_names": [
+      "UniMás East"
+    ],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "UniMas.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "UniMas",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://www.univision.com/unimas"
+  },
+  {
+    "alt_names": [],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "Univision.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Univision",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "http://www.univision.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "general"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "VBSTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "VBS TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://vbstelevision.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "VidaVisionTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "Vida Vision TV",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://vidavisiontv.com/"
+  },
+  {
+    "alt_names": [
+      "NYC Life",
+      "NYLIFE"
+    ],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "WNYETV251.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "WNYE-TV 25.1",
+    "network": "Independent",
+    "owners": [
+      "New York City Department of Information Technology & Telecommunications"
+    ],
+    "replaced_by": null,
+    "website": "http://www.nyc.gov/media"
+  },
+  {
+    "alt_names": [
+      "NYC Gov",
+      "NYGOV"
+    ],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "WNYETV252.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "WNYE-TV 25.2",
+    "network": "Local",
+    "owners": [
+      "New York City Department of Information Technology & Telecommunications"
+    ],
+    "replaced_by": null,
+    "website": null
+  },
+  {
+    "alt_names": [
+      "CUNY TV",
+      "CUNY"
+    ],
+    "categories": [],
+    "closed": null,
+    "country": "US",
+    "id": "WNYETV253.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "WNYE-TV 25.3",
+    "network": "Educational",
+    "owners": [
+      "New York City Department of Information Technology & Telecommunications"
+    ],
+    "replaced_by": null,
+    "website": null
+  },
+  {
+    "alt_names": [
+      "WNYZ"
+    ],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "WNYZLD61.us",
+    "is_nsfw": false,
+    "launched": "1987-07-02",
+    "name": "WNYZ-LD 6.1",
+    "network": "Korean",
+    "owners": [
+      "Sound of Long Island Inc."
+    ],
+    "replaced_by": null,
+    "website": "https://enterpriseefiling.fcc.gov/dataentry/public/tv/publicFacilityDetails.html?facilityId=56043"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "education"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "WorldChannel.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "World Channel",
+    "network": null,
+    "owners": [
+      "American Public Television",
+      "The WNET Group",
+      "WGBH Educational Foundation",
+      "National Educational Telecommunications Association"
+    ],
+    "replaced_by": null,
+    "website": "http://worldchannel.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "legislative"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "YouDotGov.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "YouDotGov",
+    "network": null,
+    "owners": [],
+    "replaced_by": null,
+    "website": "https://communitytv.org/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "sports"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "beINSPORTSXTRA.us",
+    "is_nsfw": false,
+    "launched": "2012-08-16",
+    "name": "beIN SPORTS XTRA",
+    "network": null,
+    "owners": [
+      "beIN Media Group"
+    ],
+    "replaced_by": null,
+    "website": "https://www.beinsportsxtra.com/"
+  },
+  {
+    "alt_names": [],
+    "categories": [
+      "religious"
+    ],
+    "closed": null,
+    "country": "US",
+    "id": "theDoveTV.us",
+    "is_nsfw": false,
+    "launched": null,
+    "name": "theDove TV",
+    "network": null,
+    "owners": [
+      "theDove Media Inc"
+    ],
+    "replaced_by": null,
+    "website": "https://thedove.us/"
+  }
+]

@@ -1,0 +1,234 @@
+[
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/AU_Foxtel_lineup.json",
+    "name": "AU_Foxtel_lineup.json",
+    "path": "Lineuparr/AU_Foxtel_lineup.json",
+    "sha": "38320fdcb86abfc63522b0db83f5d2305986e90e",
+    "size": 8966,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/CA_Telus-Optik_lineup.json",
+    "name": "CA_Telus-Optik_lineup.json",
+    "path": "Lineuparr/CA_Telus-Optik_lineup.json",
+    "sha": "331844d37671fc3d6c4050c84e55b1146c185092",
+    "size": 7710,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/DO_Altice_lineup.json",
+    "name": "DO_Altice_lineup.json",
+    "path": "Lineuparr/DO_Altice_lineup.json",
+    "sha": "17b23067d66ee4b9603aa984918ba365d44ad388",
+    "size": 17014,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/DO_Claro_lineup.json",
+    "name": "DO_Claro_lineup.json",
+    "path": "Lineuparr/DO_Claro_lineup.json",
+    "sha": "48a4cc51857134c554b7e9952c1039d2ba785645",
+    "size": 19941,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/DO_Combined_lineup.json",
+    "name": "DO_Combined_lineup.json",
+    "path": "Lineuparr/DO_Combined_lineup.json",
+    "sha": "adb0f7e0d8c6e09dd55e86509481859127b04fe2",
+    "size": 23705,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/ES_Movistar_lineup.json",
+    "name": "ES_Movistar_lineup.json",
+    "path": "Lineuparr/ES_Movistar_lineup.json",
+    "sha": "3f27f280ea246176677fb7aed23105e5b2617414",
+    "size": 8380,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/FR_CanalPlus_TNT_lineup.json",
+    "name": "FR_CanalPlus_TNT_lineup.json",
+    "path": "Lineuparr/FR_CanalPlus_TNT_lineup.json",
+    "sha": "7e51bd90473d78eba06346241faab4dffe06ca8f",
+    "size": 20693,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/FR_CanalPlus_lineup.json",
+    "name": "FR_CanalPlus_lineup.json",
+    "path": "Lineuparr/FR_CanalPlus_lineup.json",
+    "sha": "8326e3a9e45b54dee3620a4b25caae0ea030ea24",
+    "size": 20595,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/NL_KPN_lineup.json",
+    "name": "NL_KPN_lineup.json",
+    "path": "Lineuparr/NL_KPN_lineup.json",
+    "sha": "78ab73c561b2a40094d944feb02d8cca40f21be3",
+    "size": 15688,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/NL_ODIDO_lineup.json",
+    "name": "NL_ODIDO_lineup.json",
+    "path": "Lineuparr/NL_ODIDO_lineup.json",
+    "sha": "e5296df134f27ae015c93bc0d992ff6169797322",
+    "size": 7662,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/PE_Claro_lineup.json",
+    "name": "PE_Claro_lineup.json",
+    "path": "Lineuparr/PE_Claro_lineup.json",
+    "sha": "90f371003c534afa3eeca239b3cc8683a16af0a9",
+    "size": 15598,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/QA_beIN-MENA_lineup.json",
+    "name": "QA_beIN-MENA_lineup.json",
+    "path": "Lineuparr/QA_beIN-MENA_lineup.json",
+    "sha": "c4fb2ce04c84e811d3d1ff79ff36e98ab6cfe751",
+    "size": 8742,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/TZ_Azam-TV_lineup.json",
+    "name": "TZ_Azam-TV_lineup.json",
+    "path": "Lineuparr/TZ_Azam-TV_lineup.json",
+    "sha": "2e01647a5df8995e8edff9075672a4f1c7e8c4b2",
+    "size": 10342,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/TZ_Combined_lineup.json",
+    "name": "TZ_Combined_lineup.json",
+    "path": "Lineuparr/TZ_Combined_lineup.json",
+    "sha": "ec2c2f83ff87136c026340defa5721a85efe8a4b",
+    "size": 23038,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/TZ_DStv-Premium_lineup.json",
+    "name": "TZ_DStv-Premium_lineup.json",
+    "path": "Lineuparr/TZ_DStv-Premium_lineup.json",
+    "sha": "27f043b07567e42c4a1f8b154504252c83d1e59e",
+    "size": 13947,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/UK_Combined_lineup.json",
+    "name": "UK_Combined_lineup.json",
+    "path": "Lineuparr/UK_Combined_lineup.json",
+    "sha": "b62d005b3cbd8b2f5b386835b0a5371804165436",
+    "size": 29254,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/UK_Freeview_lineup.json",
+    "name": "UK_Freeview_lineup.json",
+    "path": "Lineuparr/UK_Freeview_lineup.json",
+    "sha": "920de0cfdc02572c25af754f5617d7392871cfcd",
+    "size": 11380,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/UK_SkyTV_ENG_full_lineup.json",
+    "name": "UK_SkyTV_ENG_full_lineup.json",
+    "path": "Lineuparr/UK_SkyTV_ENG_full_lineup.json",
+    "sha": "7c7e2605b244f9c4b81ad2df8fc7f2b533f7e4a9",
+    "size": 23559,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/UK_SkyTV_ENG_simple_lineup.json",
+    "name": "UK_SkyTV_ENG_simple_lineup.json",
+    "path": "Lineuparr/UK_SkyTV_ENG_simple_lineup.json",
+    "sha": "8ae8886e0e945405fc298e85cb73936efade9532",
+    "size": 21651,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/UK_SkyTV_lineup.json",
+    "name": "UK_SkyTV_lineup.json",
+    "path": "Lineuparr/UK_SkyTV_lineup.json",
+    "sha": "ea8ebc4045737e05b2916d6506a1604fa9861391",
+    "size": 9501,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/US_Combined_lineup.json",
+    "name": "US_Combined_lineup.json",
+    "path": "Lineuparr/US_Combined_lineup.json",
+    "sha": "0c1d257e4cdccb4bd0aa20e1322ba995c79add98",
+    "size": 34618,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/US_DISH-Top250_lineup.json",
+    "name": "US_DISH-Top250_lineup.json",
+    "path": "Lineuparr/US_DISH-Top250_lineup.json",
+    "sha": "19c439b5af4b66a258804e0441a491f4219c1290",
+    "size": 12620,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/US_DirecTV-Premier_lineup.json",
+    "name": "US_DirecTV-Premier_lineup.json",
+    "path": "Lineuparr/US_DirecTV-Premier_lineup.json",
+    "sha": "43bcadfb90db1903d6054f3a39deee0c16a7967a",
+    "size": 18227,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/US_Optimum_lineup.json",
+    "name": "US_Optimum_lineup.json",
+    "path": "Lineuparr/US_Optimum_lineup.json",
+    "sha": "4943c68c82e2ce3231d2b71d441ee3eff18acd70",
+    "size": 24739,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/US_Spectrum-Tampa-Bay-All_lineup.json",
+    "name": "US_Spectrum-Tampa-Bay-All_lineup.json",
+    "path": "Lineuparr/US_Spectrum-Tampa-Bay-All_lineup.json",
+    "sha": "ff2e7bc603721bf8b9fa00eefa4f5d443e13f328",
+    "size": 72713,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/US_Spectrum-Tampa-Bay-No-Spanish_lineup.json",
+    "name": "US_Spectrum-Tampa-Bay-No-Spanish_lineup.json",
+    "path": "Lineuparr/US_Spectrum-Tampa-Bay-No-Spanish_lineup.json",
+    "sha": "45f5aafa0e77f56f959fe7a21348bb2e9e6098f8",
+    "size": 59273,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/US_Spectrum-Tampa-Bay-Spanish-Only_lineup.json",
+    "name": "US_Spectrum-Tampa-Bay-Spanish-Only_lineup.json",
+    "path": "Lineuparr/US_Spectrum-Tampa-Bay-Spanish-Only_lineup.json",
+    "sha": "c212eac6fcbf1d43e2dbf281f05ab26062ed24dd",
+    "size": 13844,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/US_Verizon-FIOS-All-11743_lineup.json",
+    "name": "US_Verizon-FIOS-All-11743_lineup.json",
+    "path": "Lineuparr/US_Verizon-FIOS-All-11743_lineup.json",
+    "sha": "f0c67f583abc9ca2ea8aacbedd0521f2f068c120",
+    "size": 144479,
+    "type": "file"
+  },
+  {
+    "download_url": "https://raw.githubusercontent.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin/e747053211255019612e31b5393bac243de27b60/Lineuparr/US_Verizon-FIOS_lineup.json",
+    "name": "US_Verizon-FIOS_lineup.json",
+    "path": "Lineuparr/US_Verizon-FIOS_lineup.json",
+    "sha": "13c5468b00201223f2d1c71c29f55e627bf8eb58",
+    "size": 11519,
+    "type": "file"
+  }
+]

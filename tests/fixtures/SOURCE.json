@@ -1,0 +1,43 @@
+{
+  "cityLists": {
+    "501": [
+      "USNYC",
+      "USEWR",
+      "USNBJ",
+      "USUYK",
+      "USLDJ",
+      "USJEC",
+      "USPAT",
+      "USUXO"
+    ],
+    "751": [
+      "USDEN",
+      "USLNG",
+      "USWBU",
+      "USCSK",
+      "USBJC",
+      "USAUC",
+      "USQTS",
+      "USLUE",
+      "USFNL",
+      "USGXY",
+      "USLOV",
+      "USSTK"
+    ],
+    "807": [
+      "USSFO",
+      "USSJC",
+      "USPAO",
+      "USSRU",
+      "USOAK"
+    ]
+  },
+  "iptvFetchedAt": "2026-11-28T17:34:05Z",
+  "iptvSource": "csv",
+  "lineuparrListingSource": "git-ls-tree",
+  "lineuparrSha": "e747053211255019612e31b5393bac243de27b60",
+  "networkChannelsAbsent": [
+    "CW.us",
+    "MyNetworkTV.us"
+  ]
+}

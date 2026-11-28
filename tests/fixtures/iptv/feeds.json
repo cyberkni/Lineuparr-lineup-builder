@@ -1,0 +1,5700 @@
+[
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "365BLK.us",
+    "format": "480i",
+    "id": "KPIXTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPIX-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "365BLK.us",
+    "format": "480i",
+    "id": "WCBSTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WCBS-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSTK"
+    ],
+    "channel": "ABC.us",
+    "format": "720p",
+    "id": "KCDOTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCDO-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "ABC.us",
+    "format": "480i",
+    "id": "KGODT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KGO-DT",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "ABC.us",
+    "format": "720p",
+    "id": "KMGHTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMGH-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "ABC.us",
+    "format": "720p",
+    "id": "KRONTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRON-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "ABC.us",
+    "format": "720p",
+    "id": "KSBSCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KSBS-CD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "ABC.us",
+    "format": "720p",
+    "id": "WABCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WABC-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "ABC.us",
+    "format": "1080p",
+    "id": "WPIX",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPIX",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "AWEPlus.us",
+    "format": "480p",
+    "id": "KAAPLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KAAP-LD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "AceTV.us",
+    "format": "480p",
+    "id": "KZDNLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KZDN-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "AntennaTV.us",
+    "format": "480p",
+    "id": "KAAPLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KAAP-LD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "AntennaTV.us",
+    "format": "480i",
+    "id": "KDVR",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KDVR",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USFNL"
+    ],
+    "channel": "AntennaTV.us",
+    "format": "480i",
+    "id": "KFCT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KFCT",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "AntennaTV.us",
+    "format": "480i",
+    "id": "KNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KNTV",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "AntennaTV.us",
+    "format": "480i",
+    "id": "KRONTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRON-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "AntennaTV.us",
+    "format": "1080p",
+    "id": "WPIX",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPIX",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USAUC"
+    ],
+    "channel": "AuroraTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Chicago"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "AztecaUS.us",
+    "format": "480i",
+    "id": "WNYNLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYN-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USWBU"
+    ],
+    "channel": "BT2.us",
+    "format": "480i",
+    "id": "KCEC",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCEC",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "BXArts.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "BXCulture.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "BXInform.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "BXInspire.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "BXOmni.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAO"
+    ],
+    "channel": "BayVoiceTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "BloombergOriginals.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "Bounce.us",
+    "format": "720p",
+    "id": "KKPXTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KKPX-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Bounce.us",
+    "format": "720p",
+    "id": "KPXCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPXC-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Bounce.us",
+    "format": "720p",
+    "id": "WPXNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPXN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "BustedTV.us",
+    "format": "480i",
+    "id": "KKPXTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KKPX-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "BustedTV.us",
+    "format": "480i",
+    "id": "KPXCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPXC-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "BustedTV.us",
+    "format": "480i",
+    "id": "WPXNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPXN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USCSK"
+    ],
+    "channel": "Buzzr.us",
+    "format": "480i",
+    "id": "KETD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KETD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USOAK"
+    ],
+    "channel": "Buzzr.us",
+    "format": "480i",
+    "id": "KTVU",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTVU",
+    "timezones": [
+      "America/Los_Angeles"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USUXO"
+    ],
+    "channel": "Buzzr.us",
+    "format": "480i",
+    "id": "WRNNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WRNN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USUYK"
+    ],
+    "channel": "Buzzr.us",
+    "format": "480i",
+    "id": "WWORTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WWOR-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "CBS.us",
+    "format": "1080i",
+    "id": "KCNCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNC-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "CBS.us",
+    "format": "1080i",
+    "id": "KPIXTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPIX-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "CBS.us",
+    "format": "1080i",
+    "id": "WCBSTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WCBS-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "CCTV4America.cn",
+    "format": "480i",
+    "id": "WNYXLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYX-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "CGTN.cn",
+    "format": "480i",
+    "id": "WNYXLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYX-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "CGTNSpanish.cn",
+    "format": "480i",
+    "id": "WNYXLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYX-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "CMCUSACountryMusicChannel.us",
+    "format": "480p",
+    "id": "KURKLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KURK-LD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "CRTV.us",
+    "format": "480i",
+    "id": "KOFYTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KOFY-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "CTN.us",
+    "format": "1080i",
+    "id": "KQDKCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KQDK-CD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "CTNInternational.us",
+    "format": "480i",
+    "id": "KQDKCD",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KQDK-CD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "CTNLifestyle.us",
+    "format": "480i",
+    "id": "KQDKCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KQDK-CD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "CaliforniaMusicChannel.us",
+    "format": "480p",
+    "id": "KURKLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KURK-LD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "CatchyComedy.us",
+    "format": "480i",
+    "id": "KICUTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KICU-TV",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "CatchyComedy.us",
+    "format": "480i",
+    "id": "WNYW",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYW",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "Charge.us",
+    "format": "480i",
+    "id": "KGODT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KGO-DT",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Charge.us",
+    "format": "480i",
+    "id": "KWGNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KWGN-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Charge.us",
+    "format": "480i",
+    "id": "WABCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WABC-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USQTS"
+    ],
+    "channel": "CityofEnglewood.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLUE"
+    ],
+    "channel": "CityofLouisville.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Kentucky/Louisville"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLOV"
+    ],
+    "channel": "CityofLovelandTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Comet.us",
+    "format": "480i",
+    "id": "KWGNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KWGN-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "ComfyTV.us",
+    "format": "720p",
+    "id": "WNYNLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYN-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "CourtTV.us",
+    "format": "480i",
+    "id": "KKPXTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KKPX-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "CourtTV.us",
+    "format": "480i",
+    "id": "KPXCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPXC-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "CourtTV.us",
+    "format": "480i",
+    "id": "WPIX",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPIX",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "CourtTV.us",
+    "format": "480i",
+    "id": "WPXNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPXN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLNG"
+    ],
+    "channel": "CoziTV.us",
+    "format": "480i",
+    "id": "KDENTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KDEN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "CoziTV.us",
+    "format": "480i",
+    "id": "KMHC",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMHC",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "CoziTV.us",
+    "format": "480i",
+    "id": "KSTS",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KSTS",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "CoziTV.us",
+    "format": "480i",
+    "id": "KUSA",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KUSA",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "CreaTVChannel15.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng",
+      "zho"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "CreaTVChannel27.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "CreaTVChannel28.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "CreaTVChannel30.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng",
+      "spa"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Create.us",
+    "format": "480i",
+    "id": "KRMATV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRMA-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Create.us",
+    "format": "480i",
+    "id": "WCBSTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WCBS-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "CruzTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng",
+      "spa"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USBJC"
+    ],
+    "channel": "DW.de",
+    "format": "480i",
+    "id": "KBDITV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KBDI-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Dabl.us",
+    "format": "480i",
+    "id": "KCNCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNC-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "Dabl.us",
+    "format": "480i",
+    "id": "KPIXTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPIX-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Dabl.us",
+    "format": "480i",
+    "id": "WCBSTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WCBS-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "DaystarReflections.us",
+    "format": "480i",
+    "id": "WXNYLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WXNY-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "DaystarTV.us",
+    "format": "720p",
+    "id": "KDTSLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KDTS-LD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "DaystarTV.us",
+    "format": "720p",
+    "id": "KMMCLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMMC-LD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "DaystarTV.us",
+    "format": "1080i",
+    "id": "WXNYLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WXNY-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "DaystarTVEspanol.us",
+    "format": "720p",
+    "id": "KMMCLD",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KMMC-LD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "DaystarTVEspanol.us",
+    "format": "720p",
+    "id": "KRMT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRMT",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "DaystarTVEspanol.us",
+    "format": "720p",
+    "id": "WXNYLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WXNY-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Defy.us",
+    "format": "480i",
+    "id": "KPXCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPXC-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Defy.us",
+    "format": "480i",
+    "id": "KRDHLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRDH-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "Defy.us",
+    "format": "480i",
+    "id": "KRONTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRON-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Denver8TV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USCSK"
+    ],
+    "channel": "EstrellaNews.us",
+    "format": "720p",
+    "id": "KETD",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KETD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USCSK"
+    ],
+    "channel": "EstrellaTV.us",
+    "format": "720p",
+    "id": "KETD",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KETD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "EstrellaTV.us",
+    "format": "480i",
+    "id": "WKOBLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WKOB-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USFNL"
+    ],
+    "channel": "FCPublicMedia.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USFNL"
+    ],
+    "channel": "FCTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USWBU"
+    ],
+    "channel": "FNX.us",
+    "format": "480i",
+    "id": "K48MND",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "K48MN-D",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USBJC"
+    ],
+    "channel": "FNX.us",
+    "format": "480i",
+    "id": "KBDITV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KBDI-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "FaithTV.us",
+    "format": "480i",
+    "id": "KHDTLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KHDT-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Fox.us",
+    "format": "480i",
+    "id": "K13AVD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "K13AV-D",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSTK"
+    ],
+    "channel": "Fox.us",
+    "format": "480i",
+    "id": "K31IQD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "K31IQ-D",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Fox.us",
+    "format": "720p",
+    "id": "KDVR",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KDVR",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USFNL"
+    ],
+    "channel": "Fox.us",
+    "format": "720p",
+    "id": "KFCT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KFCT",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Fox.us",
+    "format": "720p",
+    "id": "WNYW",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYW",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USOAK"
+    ],
+    "channel": "FoxWeather.us",
+    "format": "480i",
+    "id": "KTVU",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTVU",
+    "timezones": [
+      "America/Los_Angeles"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "FoxWeather.us",
+    "format": "480i",
+    "id": "WNYW",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYW",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "FuboSportsNetwork.us",
+    "format": "720p",
+    "id": "KCNS",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNS",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "FuboSportsNetwork.us",
+    "format": "720p",
+    "id": "KMTPTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMTP-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "FuboSportsNetwork.us",
+    "format": "720p",
+    "id": "WKOBLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WKOB-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "FunRoads.us",
+    "format": "480i",
+    "id": "KCNZCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNZ-CD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "FunRoads.us",
+    "format": "480i",
+    "id": "KOFYTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KOFY-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "FunRoads.us",
+    "format": "480p",
+    "id": "KZDNLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KZDN-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "GameShowCentral.us",
+    "format": "480i",
+    "id": "WPXNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPXN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "GoldenTV.us",
+    "format": "480i",
+    "id": "KCNS",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNS",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USWBU"
+    ],
+    "channel": "GreatEntertainmentTelevision.us",
+    "format": "480i",
+    "id": "KCEC",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCEC",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "GreatEntertainmentTelevision.us",
+    "format": "480i",
+    "id": "KWGNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KWGN-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USEWR"
+    ],
+    "channel": "GreatEntertainmentTelevision.us",
+    "format": "480i",
+    "id": "WFUTDT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WFUT-DT",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAT"
+    ],
+    "channel": "GreatEntertainmentTelevision.us",
+    "format": "480i",
+    "id": "WXTVDT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WXTV-DT",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSTK"
+    ],
+    "channel": "Grit.us",
+    "format": "480i",
+    "id": "K31IQD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "K31IQ-D",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSTK"
+    ],
+    "channel": "Grit.us",
+    "format": "480i",
+    "id": "KCDOTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCDO-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Grit.us",
+    "format": "480i",
+    "id": "KSBSCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KSBS-CD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Grit.us",
+    "format": "480i",
+    "id": "WPXNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPXN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "HSN.us",
+    "format": "480i",
+    "id": "KGODT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KGO-DT",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "HSN.us",
+    "format": "480i",
+    "id": "WABCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WABC-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "HSN2.us",
+    "format": "480i",
+    "id": "W41DOD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "W41DO-D",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSTK"
+    ],
+    "channel": "HeroesIcons.us",
+    "format": "480i",
+    "id": "K31IQD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "K31IQ-D",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAO"
+    ],
+    "channel": "HeroesIcons.us",
+    "format": "720p",
+    "id": "KTLNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTLN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "HeroesIcons.us",
+    "format": "480i",
+    "id": "KTVD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTVD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USUXO"
+    ],
+    "channel": "HeroesIcons.us",
+    "format": "480i",
+    "id": "WRNNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WRNN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USUYK"
+    ],
+    "channel": "HeroesIcons.us",
+    "format": "480i",
+    "id": "WWORTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WWOR-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "HopeChannelNorthAmerica.us",
+    "format": "480i",
+    "id": "WMBQCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WMBQ-CD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "IONMystery.us",
+    "format": "480i",
+    "id": "KDTVDT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KDTV-DT",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "IONMystery.us",
+    "format": "480i",
+    "id": "KLPDLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KLPD-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "IONMystery.us",
+    "format": "480i",
+    "id": "KMGHTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMGH-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "IONMystery.us",
+    "format": "480i",
+    "id": "KZCOLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KZCO-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "IONPlus.us",
+    "format": "480i",
+    "id": "KKPXTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KKPX-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "IONPlus.us",
+    "format": "480i",
+    "id": "KPXCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPXC-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "IONPlus.us",
+    "format": "480i",
+    "id": "WPXNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPXN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "IONTV.us",
+    "format": "720p",
+    "id": "KKPXTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KKPX-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "IONTV.us",
+    "format": "720p",
+    "id": "KPXCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPXC-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "IONTV.us",
+    "format": "720p",
+    "id": "WPXNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPXN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "IndiMusicTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "JewelryTV.us",
+    "format": "480i",
+    "id": "KCNZCD",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KCNZ-CD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "JewelryTV.us",
+    "format": "480i",
+    "id": "KSBSCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KSBS-CD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "JewelryTV.us",
+    "format": "480p",
+    "id": "KZDNLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KZDN-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "JewelryTV.us",
+    "format": "480i",
+    "id": "WNMFLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNMF-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "KAAPLD305.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "vie"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "KBSAmerica.us",
+    "format": "480i",
+    "id": "KICUTV",
+    "is_main": false,
+    "languages": [
+      "eng",
+      "kor"
+    ],
+    "name": "KICU-TV",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "KDTVDT261.us",
+    "format": "720p",
+    "id": "HD",
+    "is_main": true,
+    "languages": [
+      "spa"
+    ],
+    "name": "HD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USCSK"
+    ],
+    "channel": "KETD533.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "KGODT1247News.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "KPYX441.us",
+    "format": "1080i",
+    "id": "HD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "HD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "KRDHLD54.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "spa"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USOAK"
+    ],
+    "channel": "KTOP.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng",
+      "spa",
+      "vie"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Los_Angeles"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "KTSF261.us",
+    "format": "720p",
+    "id": "HD",
+    "is_main": true,
+    "languages": [
+      "eng",
+      "zho"
+    ],
+    "name": "HD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "KTSF265.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "vie",
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "KTSF266.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "vie",
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "LATV.us",
+    "format": "720p",
+    "id": "KCNZCD",
+    "is_main": false,
+    "languages": [
+      "spa",
+      "eng"
+    ],
+    "name": "KCNZ-CD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "LATV.us",
+    "format": "720p",
+    "id": "KOFYTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KOFY-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "Laff.us",
+    "format": "480i",
+    "id": "KKPXTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KKPX-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Laff.us",
+    "format": "480i",
+    "id": "KLPDLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KLPD-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Laff.us",
+    "format": "480i",
+    "id": "KMGHTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMGH-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Laff.us",
+    "format": "480i",
+    "id": "KZCOLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KZCO-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "LawCrime.us",
+    "format": "480i",
+    "id": "WKOBLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WKOB-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "Localish.us",
+    "format": "480i",
+    "id": "KGODT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KGO-DT",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Localish.us",
+    "format": "480i",
+    "id": "WABCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WABC-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLNG"
+    ],
+    "channel": "LongmontPublicMediaChannel14.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLNG"
+    ],
+    "channel": "LongmontPublicMediaChannel16.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLNG"
+    ],
+    "channel": "LongmontPublicMediaChannel8880.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "MNNCommunity.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "MNNCulture.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "MNNFSTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "MNNHD.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "MNNLifestyle.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "MNNSpirit.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "MNT.us",
+    "format": "720p",
+    "id": "KICUTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KICU-TV",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "MNT.us",
+    "format": "720p",
+    "id": "KTVD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTVD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USUXO"
+    ],
+    "channel": "MNT.us",
+    "format": "720p",
+    "id": "WRNNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WRNN-TV",
+    "timezones": [
+      "Australia/Hobart"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USUYK"
+    ],
+    "channel": "MNT.us",
+    "format": "720p",
+    "id": "WWORTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WWOR-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "MariaVisionUSA.us",
+    "format": "480i",
+    "id": "KCNZCD",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KCNZ-CD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "MariaVisionUSA.us",
+    "format": "480i",
+    "id": "KOFYTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KOFY-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "MeTV.us",
+    "format": "720p",
+    "id": "KAXTCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KAXT-CD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "MeTV.us",
+    "format": "480i",
+    "id": "KCNCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNC-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "MeTV.us",
+    "format": "480i",
+    "id": "KPYX",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPYX",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAO"
+    ],
+    "channel": "MeTV.us",
+    "format": "720p",
+    "id": "KTLNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTLN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAO"
+    ],
+    "channel": "MeTVPlus.us",
+    "format": "480i",
+    "id": "KTLNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTLN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USGXY"
+    ],
+    "channel": "MeritTV.us",
+    "format": "720p",
+    "id": "KPJRTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPJR-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USJEC"
+    ],
+    "channel": "MeritTV.us",
+    "format": "720p",
+    "id": "WTBYTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WTBY-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAO"
+    ],
+    "channel": "MidpenMediaCenterChannel26.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAO"
+    ],
+    "channel": "MidpenMediaCenterChannel28.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAO"
+    ],
+    "channel": "MidpenMediaCenterChannel29.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAO"
+    ],
+    "channel": "MidpenMediaCenterChannel30.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAO"
+    ],
+    "channel": "MidpenMediaCenterChannel75.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USWBU"
+    ],
+    "channel": "MovieSphereGold.us",
+    "format": "480i",
+    "id": "KCEC",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCEC",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USOAK"
+    ],
+    "channel": "Movies.us",
+    "format": "480i",
+    "id": "KTVU",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTVU",
+    "timezones": [
+      "America/Los_Angeles"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Movies.us",
+    "format": "480i",
+    "id": "KZDNLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KZDN-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Movies.us",
+    "format": "480i",
+    "id": "WNYW",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYW",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "NASATV.us",
+    "format": "480i",
+    "id": "K13AVD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "K13AV-D",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "NBC.us",
+    "format": "1080i",
+    "id": "KNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KNTV",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "NBC.us",
+    "format": "1080i",
+    "id": "KSTS",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KSTS",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "NBC.us",
+    "format": "1080i",
+    "id": "KUSA",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KUSA",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "NBC.us",
+    "format": "1080p",
+    "id": "KWGNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KWGN-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLNG"
+    ],
+    "channel": "NBCTrueCRMZ.us",
+    "format": "480i",
+    "id": "KDENTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KDEN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "NBCTrueCRMZ.us",
+    "format": "480i",
+    "id": "KNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KNTV",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "NBCTrueCRMZ.us",
+    "format": "480i",
+    "id": "KSTS",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KSTS",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USBJC"
+    ],
+    "channel": "NHKWorldJapan.jp",
+    "format": "480i",
+    "id": "KBDITV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KBDI-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNBJ"
+    ],
+    "channel": "NHKWorldJapan.jp",
+    "format": "1080i",
+    "id": "WNJB",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNJB",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USUXO"
+    ],
+    "channel": "NRTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "NTDTV.us",
+    "format": "720p",
+    "id": "KCNS",
+    "is_main": false,
+    "languages": [
+      "zho"
+    ],
+    "name": "KCNS",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "NTDTV.us",
+    "format": "720p",
+    "id": "KMTPTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMTP-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "NTDTVEnglish.us",
+    "format": "480i",
+    "id": "KCNS",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNS",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "NagoTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "fra",
+      "eng",
+      "acf"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "Nosey.us",
+    "format": "480i",
+    "id": "KICUTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KICU-TV",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "Novelisima.us",
+    "format": "480i",
+    "id": "KAAPLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KAAP-LD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "OANPlus.us",
+    "format": "480p",
+    "id": "KAAPLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KAAP-LD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USGXY"
+    ],
+    "channel": "OnTV4U.us",
+    "format": "480i",
+    "id": "KPJRTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPJR-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "OnTV4U.us",
+    "format": "480i",
+    "id": "WKOBLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WKOB-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USJEC"
+    ],
+    "channel": "OnTV4U.us",
+    "format": "480i",
+    "id": "WTBYTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WTBY-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "OorahTV.us",
+    "format": "480i",
+    "id": "KDEOLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KDEO-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "Outlaw.us",
+    "format": "480i",
+    "id": "KCNS",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KCNS",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "Outlaw.us",
+    "format": "480i",
+    "id": "KMTPTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMTP-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "OutsideTV.us",
+    "format": "720p",
+    "id": "KHDTLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KHDT-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "OutsideTV.us",
+    "format": "720p",
+    "id": "KLPDLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KLPD-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "OutsideTV.us",
+    "format": "720p",
+    "id": "KZCOLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KZCO-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSTK"
+    ],
+    "channel": "PBS.us",
+    "format": "480i",
+    "id": "K31IQD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "K31IQ-D",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSTK"
+    ],
+    "channel": "PBS.us",
+    "format": "480i",
+    "id": "K47NQD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "K47NQ-D",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USBJC"
+    ],
+    "channel": "PBS.us",
+    "format": "1080i",
+    "id": "KBDITV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KBDI-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "PBS.us",
+    "format": "1080i",
+    "id": "KQED",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KQED",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "PBS.us",
+    "format": "1080i",
+    "id": "KQEH",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KQEH",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "PBS.us",
+    "format": "1080i",
+    "id": "KRMATV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRMA-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USEWR"
+    ],
+    "channel": "PBS.us",
+    "format": "1080i",
+    "id": "WNET",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNET",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNBJ"
+    ],
+    "channel": "PBS.us",
+    "format": "1080i",
+    "id": "WNJB",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNJB",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "PBSKids247.us",
+    "format": "480i",
+    "id": "KQED",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KQED",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "PBSKids247.us",
+    "format": "480i",
+    "id": "KQEH",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KQEH",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "PBSKids247.us",
+    "format": "480i",
+    "id": "KRMATV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRMA-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USEWR"
+    ],
+    "channel": "PBSKids247.us",
+    "format": "480i",
+    "id": "WNET",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNET",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USFNL"
+    ],
+    "channel": "PSDTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "PositivTV.us",
+    "format": "480i",
+    "id": "KCNZCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNZ-CD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "PositivTV.us",
+    "format": "480i",
+    "id": "KOFYTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KOFY-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USGXY"
+    ],
+    "channel": "PositivTV.us",
+    "format": "480i",
+    "id": "KPJRTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPJR-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USJEC"
+    ],
+    "channel": "PositivTV.us",
+    "format": "480i",
+    "id": "WTBYTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WTBY-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "QVC.us",
+    "format": "480i",
+    "id": "KAAPLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KAAP-LD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSTK"
+    ],
+    "channel": "QVC.us",
+    "format": "480i",
+    "id": "KCDOTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCDO-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "QVC.us",
+    "format": "480i",
+    "id": "KHDTLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KHDT-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "QVC.us",
+    "format": "480i",
+    "id": "KICUTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KICU-TV",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "QVC.us",
+    "format": "480i",
+    "id": "KSBSCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KSBS-CD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "QVC.us",
+    "format": "480i",
+    "id": "WPIX",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPIX",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "QVC2.us",
+    "format": "480i",
+    "id": "KAAPLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KAAP-LD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "QVC2.us",
+    "format": "480i",
+    "id": "KPYX",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPYX",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Quest.us",
+    "format": "480i",
+    "id": "KUSA",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KUSA",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "REVN.us",
+    "format": "480i",
+    "id": "WNYXLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYX-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "RetroTV.us",
+    "format": "480i",
+    "id": "KCNZCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNZ-CD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "RetroTV.us",
+    "format": "480i",
+    "id": "KHDTLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KHDT-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "RetroTV.us",
+    "format": "480i",
+    "id": "WNYXLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYX-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "RetroTV.us",
+    "format": "480i",
+    "id": "WXNYLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WXNY-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "RewindTV.us",
+    "format": "480i",
+    "id": "KRONTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRON-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USEWR"
+    ],
+    "channel": "RewindTV.us",
+    "format": "480i",
+    "id": "WFUTDT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WFUT-DT",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "RewindTV.us",
+    "format": "1080p",
+    "id": "WPIX",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WPIX",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAT"
+    ],
+    "channel": "RewindTV.us",
+    "format": "480i",
+    "id": "WXTVDT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WXTV-DT",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Roar.us",
+    "format": "480i",
+    "id": "KDVR",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KDVR",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USFNL"
+    ],
+    "channel": "Roar.us",
+    "format": "480i",
+    "id": "KFCT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KFCT",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "Roar.us",
+    "format": "480i",
+    "id": "KPYX",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPYX",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "Roar.us",
+    "format": "480i",
+    "id": "KRONTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRON-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Roar.us",
+    "format": "480i",
+    "id": "WNYW",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNYW",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USUXO"
+    ],
+    "channel": "Roar.us",
+    "format": "480i",
+    "id": "WRNNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WRNN-TV",
+    "timezones": [
+      "Australia/Hobart"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USUYK"
+    ],
+    "channel": "Roar.us",
+    "format": "480i",
+    "id": "WWORTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WWOR-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "SBNTV.us",
+    "format": "480i",
+    "id": "KHDTLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KHDT-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "SBNTV.us",
+    "format": "480i",
+    "id": "KRDHLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRDH-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "SBNTV.us",
+    "format": "480i",
+    "id": "WKOBLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WKOB-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "SCCurrents.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng",
+      "spa"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "SFCommons29.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "SFCommons76.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "SFGovTV.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "SFGovTV2.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USCSK"
+    ],
+    "channel": "ShopHQ.us",
+    "format": "480i",
+    "id": "KETD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KETD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "ShopLC.us",
+    "format": "480i",
+    "id": "KCNZCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNZ-CD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "ShopLC.us",
+    "format": "480i",
+    "id": "KMGHTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMGH-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "ShopLC.us",
+    "format": "480i",
+    "id": "KOFYTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KOFY-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "ShopLC.us",
+    "format": "480i",
+    "id": "KRDHLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRDH-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "ShopLC.us",
+    "format": "480i",
+    "id": "KTVD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTVD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "ShopLC.us",
+    "format": "480i",
+    "id": "WKOBLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WKOB-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "SinoTV.us",
+    "format": "480i",
+    "id": "KDTVDT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KDTV-DT",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "SinoTV.us",
+    "format": "480i",
+    "id": "KTSF",
+    "is_main": false,
+    "languages": [
+      "zho"
+    ],
+    "name": "KTSF",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "StartTV.us",
+    "format": "480i",
+    "id": "KCNCTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNC-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "StartTV.us",
+    "format": "480i",
+    "id": "KPIXTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPIX-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAO"
+    ],
+    "channel": "StoryTelevision.us",
+    "format": "480i",
+    "id": "KTLNTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTLN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "StoryTelevision.us",
+    "format": "480i",
+    "id": "WNWTLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNWT-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USGXY"
+    ],
+    "channel": "TBN.us",
+    "format": "720p",
+    "id": "KPJRTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPJR-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USJEC"
+    ],
+    "channel": "TBN.us",
+    "format": "720p",
+    "id": "WTBYTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WTBY-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USGXY"
+    ],
+    "channel": "TBNInspire.us",
+    "format": "480i",
+    "id": "KPJRTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPJR-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "TV84.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "pan"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLNG"
+    ],
+    "channel": "TeleXitos.us",
+    "format": "480i",
+    "id": "KDENTV",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KDEN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "TeleXitos.us",
+    "format": "480i",
+    "id": "KMHC",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMHC",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "TeleXitos.us",
+    "format": "480i",
+    "id": "KNTV",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KNTV",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "TeleXitos.us",
+    "format": "480i",
+    "id": "KSTS",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KSTS",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "TeleXitos.us",
+    "format": "480i",
+    "id": "WNBC",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNBC",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLDJ"
+    ],
+    "channel": "TeleXitos.us",
+    "format": "480i",
+    "id": "WNJU",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNJU",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLNG"
+    ],
+    "channel": "Telemundo.us",
+    "format": "1080i",
+    "id": "KDENTV",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KDEN-TV",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "Telemundo.us",
+    "format": "480i",
+    "id": "KMHC",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMHC",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "Telemundo.us",
+    "format": "1080i",
+    "id": "KNTV",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KNTV",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "Telemundo.us",
+    "format": "1080i",
+    "id": "KSTS",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KSTS",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Telemundo.us",
+    "format": "1080p",
+    "id": "WMBQCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WMBQ-CD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "Telemundo.us",
+    "format": "1080i",
+    "id": "WNBC",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNBC",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USLDJ"
+    ],
+    "channel": "Telemundo.us",
+    "format": "1080i",
+    "id": "WNJU",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNJU",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSTK"
+    ],
+    "channel": "TheCW.us",
+    "format": "480i",
+    "id": "K31IQD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "K31IQ-D",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USOAK"
+    ],
+    "channel": "TheCW.us",
+    "format": "720p",
+    "id": "KTVU",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KTVU",
+    "timezones": [
+      "America/Los_Angeles"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "TheCountryNetwork.us",
+    "format": "480i",
+    "id": "KCNZCD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KCNZ-CD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "TheCountryNetwork.us",
+    "format": "480i",
+    "id": "KHDTLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KHDT-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "TheNest.us",
+    "format": "480i",
+    "id": "KPYX",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KPYX",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "TheNest.us",
+    "format": "480i",
+    "id": "KUSA",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KUSA",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "TheWalkTV.us",
+    "format": "480i",
+    "id": "WNMFLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNMF-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "ThisTV.us",
+    "format": "480i",
+    "id": "K13AVD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "K13AV-D",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "TimelessTelevision.us",
+    "format": "480i",
+    "id": "KCNS",
+    "is_main": false,
+    "languages": [
+      "eng",
+      "zho"
+    ],
+    "name": "KCNS",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "TimelessTelevision.us",
+    "format": "480i",
+    "id": "KMTPTV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KMTP-TV",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "TorahTVNetwork.us",
+    "format": "480i",
+    "id": "KDEOLD",
+    "is_main": false,
+    "languages": [
+      "eng",
+      "heb"
+    ],
+    "name": "KDEO-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "TrueCrimeNetwork.us",
+    "format": "480i",
+    "id": "KUSA",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KUSA",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USEWR"
+    ],
+    "channel": "TrueCrimeNetwork.us",
+    "format": "480i",
+    "id": "WFUTDT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WFUT-DT",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAT"
+    ],
+    "channel": "TrueCrimeNetwork.us",
+    "format": "480i",
+    "id": "WXTVDT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WXTV-DT",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [
+      "16.9"
+    ],
+    "broadcast_area": [
+      "ct/USSFO",
+      "ct/USSJC"
+    ],
+    "channel": "UChannelTV.us",
+    "format": "480i",
+    "id": "KSCZLD",
+    "is_main": true,
+    "languages": [
+      "eng",
+      "zho"
+    ],
+    "name": "KSCZ-LD",
+    "timezones": [
+      "America/Los_Angeles"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "ULFN.us",
+    "format": "720p",
+    "id": "WKOBLD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "WKOB-LD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USEWR"
+    ],
+    "channel": "UniMas.us",
+    "format": "720p",
+    "id": "WFUTDT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WFUT-DT",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USPAT"
+    ],
+    "channel": "UniMas.us",
+    "format": "720p",
+    "id": "WXTVDT",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WXTV-DT",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USWBU"
+    ],
+    "channel": "Univision.us",
+    "format": "1080i",
+    "id": "KCEC",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KCEC",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "VBSTV.us",
+    "format": "480i",
+    "id": "KAAPLD",
+    "is_main": false,
+    "languages": [
+      "vie"
+    ],
+    "name": "KAAP-LD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "VidaVisionTV.us",
+    "format": "480i",
+    "id": "KDEOLD",
+    "is_main": false,
+    "languages": [
+      "spa"
+    ],
+    "name": "KDEO-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "WNYETV251.us",
+    "format": "1080i",
+    "id": "HD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "HD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "WNYETV252.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "WNYETV253.us",
+    "format": "1080i",
+    "id": "HD",
+    "is_main": true,
+    "languages": [
+      "eng"
+    ],
+    "name": "HD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USNYC"
+    ],
+    "channel": "WNYZLD61.us",
+    "format": "720p",
+    "id": "HD",
+    "is_main": true,
+    "languages": [
+      "kor"
+    ],
+    "name": "HD",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "WorldChannel.us",
+    "format": "480i",
+    "id": "KQED",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KQED",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSJC"
+    ],
+    "channel": "WorldChannel.us",
+    "format": "480i",
+    "id": "KQEH",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KQEH",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "WorldChannel.us",
+    "format": "480i",
+    "id": "KRMATV",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRMA-TV",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USEWR"
+    ],
+    "channel": "WorldChannel.us",
+    "format": "480i",
+    "id": "WNET",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "WNET",
+    "timezones": [
+      "America/New_York"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSRU"
+    ],
+    "channel": "YouDotGov.us",
+    "format": "480i",
+    "id": "SD",
+    "is_main": true,
+    "languages": [
+      "eng",
+      "spa"
+    ],
+    "name": "SD",
+    "timezones": [
+      "America/La_Paz"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USDEN"
+    ],
+    "channel": "beINSPORTSXTRA.us",
+    "format": "480i",
+    "id": "KRDHLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KRDH-LD",
+    "timezones": [
+      "America/Denver"
+    ]
+  },
+  {
+    "alt_names": [],
+    "broadcast_area": [
+      "ct/USSFO"
+    ],
+    "channel": "theDoveTV.us",
+    "format": "720p",
+    "id": "KURKLD",
+    "is_main": false,
+    "languages": [
+      "eng"
+    ],
+    "name": "KURK-LD",
+    "timezones": [
+      "America/Argentina/Cordoba"
+    ]
+  }
+]

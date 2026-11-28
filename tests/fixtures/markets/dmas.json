@@ -1,0 +1,56 @@
+{
+  "501": {
+    "cities": [
+      "USNYC",
+      "USEWR",
+      "USNBJ",
+      "USUYK",
+      "USLDJ",
+      "USJEC",
+      "USPAT",
+      "USUXO"
+    ],
+    "name": "New York",
+    "states": [
+      "US-NY",
+      "US-NJ",
+      "US-CT",
+      "US-PA"
+    ]
+  },
+  "751": {
+    "cities": [
+      "USDEN",
+      "USLNG",
+      "USWBU",
+      "USCSK",
+      "USBJC",
+      "USAUC",
+      "USQTS",
+      "USLUE",
+      "USFNL",
+      "USGXY",
+      "USLOV",
+      "USSTK"
+    ],
+    "name": "Denver",
+    "states": [
+      "US-CO",
+      "US-NE",
+      "US-WY"
+    ]
+  },
+  "807": {
+    "cities": [
+      "USSFO",
+      "USSJC",
+      "USPAO",
+      "USSRU",
+      "USOAK"
+    ],
+    "name": "San Francisco-Oakland-San Jose",
+    "states": [
+      "US-CA"
+    ]
+  }
+}
