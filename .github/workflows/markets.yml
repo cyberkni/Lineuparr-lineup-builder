@@ -1,0 +1,52 @@
+name: Refresh markets
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Cache market downloads
+        uses: actions/cache@v4
+        with:
+          path: tools/.cache
+          key: markets-${{ hashFiles('tools/build_markets.py') }}
+
+      - name: Build market tables
+        run: >-
+          uv run tools/build_markets.py
+          --out public/data
+          --cache-dir tools/.cache
+          --corrections public/data/corrections.json
+
+      - name: Run market tests
+        run: uv run --project tools pytest tools/tests/test_build_markets.py
+
+      - name: Read unresolved city count
+        id: meta
+        run: echo "unresolved=$(jq -r '.unresolvedCities' public/data/build-meta.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Open pull request with changed tables
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/markets-refresh
+          title: "Refresh market tables"
+          commit-message: "Refresh market tables (zip→DMA, DMAs)"
+          add-paths: public/data/zip-dma.json,public/data/dmas.json,public/data/build-meta.json
+          body: |
+            Weekly refresh of the market tables built by `tools/build_markets.py`.
+
+            Unresolved cities: ${{ steps.meta.outputs.unresolved }}
