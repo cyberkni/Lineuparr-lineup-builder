@@ -15,23 +15,23 @@ DMA 501 (NEW YORK): 51 city codes; missing required: none
   USARX USAYZ USBDR USBJF USBMN USEBR USEDN USEOG USEWR USFFI USGLK USGRH USHCT USHEP USJEC USLDJ USMBB USMEU USMJU USMLR USMNH USNBJ USNJJ USNWC USNWN USNYC USODR USPAT USPIL USPJV USRAH USRHD USRIJ USSCG USSOJ USSOM USSPJ USSSK USSTY USTNF USUXO USUYK USUYX USWIY USWPR USWTS USXBU USXLX USYON USZLR USZRY
 DMA 807 (SAN FRANCISCO-OAKLAND-SAN JOSE): 23 city codes; missing required: none
   USALA USCCR USCUO USCYI USDLW USFNC USGIR USIAO USJBS USLXX USMBA USMJV USOAK USP2C USPAO USPFQ USSCZ USSFO USSJC USSRF USSTS USSXF USXMQ
-DMA 751 (DENVER): 44 city codes; missing required: none
-  US5RW USAIA USANW USAUC USAVA USBGK USBJC USCSE USCSK USDC7 USDEN USEEZ USFNL USGCC USGOE USGUC USGV4 USGWS USGXY USHX9 USHYK USIL3 USLAR USLJK USLNG USLOV USLTO USLUE USNSX USQTS USRIL USS8I USSBS USSNY USSTK USTHT USULE USUM2 USVAC USW5R USW7D USWBU USWQE USWSR
+DMA 751 (DENVER): 45 city codes; missing required: none
+  US5RW USAIA USANW USAUC USAVA USBGK USBJC USCSE USCSK USDC7 USDEN USEEZ USFNL USGCC USGOE USGUC USGV4 USGWS USGXY USHX9 USHYK USIL3 USLAR USLJK USLNG USLOV USLTO USLUE USNSX USQTS USRIL USRWL USS8I USSBS USSNY USSTK USTHT USULE USUM2 USVAC USW5R USW7D USWBU USWQE USWSR
 
 == Unresolved == 3 / 1464 = 0.20%  (threshold 5%: GO)
 cities whose zips span >1 DMA (majority vote used): 12
   split USBIH Bishop, US-CA: split {803: 2, 811: 1}
   split USCPR Casper, US-WY: split {751: 1, 767: 8}
-  split USDSI Destin, US-FL: split {686: 2, 656: 1}
-  split USFAI Fairbanks, US-AK: split {745: 14, 0: 1}
-  split USGWK Girdwood, US-AK: split {743: 1, 0: 1}
-  split USHR6 Harlan, US-KY: split {531: 1, 557: 1}
+  split USDSI Destin, US-FL: split {656: 1, 686: 2}
+  split USFAI Fairbanks, US-AK: split {0: 1, 745: 14}
+  split USGWK Girdwood, US-AK: split {0: 1, 743: 1}
+  split USHR6 Harlan, US-KY: split {531: 1, 557: 1} tie
   split USLRM Laurel, US-MD: split {511: 5, 512: 2}
   split USLXX Los Gatos, US-CA: split {807: 3, 828: 1}
-  split USRWL Rawlins, US-WY: split {767: 1, 751: 1}
-  split USSZG Sebastian, US-FL: split {548: 2, 534: 1}
-  split USTCC Tucumcari, US-NM: split {634: 1, 790: 1}
-  split USVLO Vallejo, US-CA: split {862: 4, 807: 1}
+  split USRWL Rawlins, US-WY: split {751: 1, 767: 1} tie
+  split USSZG Sebastian, US-FL: split {534: 1, 548: 2}
+  split USTCC Tucumcari, US-NM: split {634: 1, 790: 1} tie
+  split USVLO Vallejo, US-CA: split {807: 1, 862: 4}
 unresolved codes (code name, ST):
   USDEW DeWitt, US-NY  [no zip match for DeWitt, NY]
   USFPK Forest Park, US-OH  [no zip match for Forest Park, OH]

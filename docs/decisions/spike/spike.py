@@ -131,12 +131,16 @@ def main() -> int:
             continue
         st = c["subdivision"].split("-")[-1]
         zips = idx.get((st, norm(c["name"])), set())
-        votes = Counter(zip_dma[z] for z in zips if z in zip_dma)
+        votes = Counter(zip_dma[z] for z in sorted(zips) if z in zip_dma)
         if not votes:
             city_dma[code] = (None, f"no zip match for {c['name']}, {st}")
         else:
-            dma, n = votes.most_common(1)[0]
-            note = "" if len(votes) == 1 else f"split {dict(votes)}"
+            # Tie rule: DMA 0 (non-DMA) never wins over a real DMA; most votes wins; on a tie the lowest DMA code wins and the city is marked "tie".
+            top = max(n for d, n in votes.items() if d or len(votes) == 1)
+            dma = min(d for d, n in votes.items() if n == top and (d or len(votes) == 1))
+            tie = sum(1 for d, n in votes.items() if n == top and (d or len(votes) == 1)) > 1
+            shown = dict(sorted(votes.items()))
+            note = "" if len(votes) == 1 else f"split {shown}" + (" tie" if tie else "")
             city_dma[code] = (dma, note)
 
     print("\n== City sets for test DMAs ==")
