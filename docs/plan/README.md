@@ -1,0 +1,361 @@
+# Lineup Builder — Implementation Plan
+
+Source design: [`docs/design/lineup-builder-design-spec.md`](../design/lineup-builder-design-spec.md)
+(snapshot of the [live design doc](https://claude.ai/artifact/CktYGTGUkRMt8SZeMCoAme), rev 29).
+Plan written 2026-11-28.
+
+This plan turns the design's seven stages into **29 task cards**. Each card can go to a single
+Sonnet or Haiku agent with no other context than:
+
+1. [`AGENT_BRIEF.md`](AGENT_BRIEF.md): rules every agent follows (git, file ownership, commands, done-definition)
+2. this file's **Frozen contracts** section
+3. the task card itself, plus the spec sections it names
+
+Tasks are grouped into **waves**. Every task in a wave depends only on tasks in *earlier* waves,
+and no two tasks in the same wave touch the same file. So a wave can be fanned out to as many
+agents as it has tasks, and their merges will not conflict.
+
+---
+
+## How the pieces fit (bottom-up)
+
+- **Data layer.** A Python build script (`tools/build_markets.py`) bakes zip→DMA and DMA→city-code
+  tables into `public/data/`. A hand-curated `public/data/corrections.json` patches iptv-org's local
+  station data. Everything else (Lineuparr base lineups, iptv-org `channels`/`feeds`) is fetched live
+  by the browser and cached in IndexedDB.
+- **Pure core (`src/core/`).** No React. `applyOps` replays recipe edits on a base lineup;
+  `compactOps` keeps recipes readable; the region pipeline (`normalize → group → correct → primary →
+  filter → dedupe → channels`) turns a zip code into channel rows; `exportLineup` + `validateLineup`
+  produce the Lineuparr JSON. This is where 90 % coverage and property tests live.
+- **State (`src/state/store.ts`).** A Zustand store holds the recipe (the only persisted thing) and
+  derives everything else by calling the core. Undo/redo = recipe snapshots. Autosave to localStorage.
+- **UI (`src/ui/`).** Top bar, lineup board, regions drawer, persistence UX. Each is a thin view over
+  store actions; every user edit becomes an op or a region patch.
+- **Delivery.** Static build → nginx Docker image and GitHub Pages. CI gates: lint, typecheck, unit +
+  property, integration, e2e, pytest, contract (Lineuparr's own loader), nightly live canary.
+
+## How the work flows (top-down)
+
+```mermaid
+flowchart LR
+  subgraph W0[Wave 0 · foundations]
+    LB01[LB-01 scaffold + contracts<br/>Sonnet]
+    LB02[LB-02 test fixtures<br/>Haiku]
+    LB03[LB-03 zip→DMA spike<br/>Sonnet]
+  end
+  subgraph W1[Wave 1 · pure modules + data]
+    LB10[LB-10 build_markets.py<br/>Sonnet]
+    LB11[LB-11 markets workflow<br/>Haiku]
+    LB12[LB-12 applyOps + compactOps<br/>Sonnet]
+    LB13[LB-13 validateLineup<br/>Haiku]
+    LB14[LB-14 assemble + export<br/>Sonnet]
+    LB15[LB-15 callsigns + grouping<br/>Sonnet]
+    LB16[LB-16 corrections + primary<br/>Sonnet]
+    LB17[LB-17 filter + dedupe<br/>Sonnet]
+    LB18[LB-18 region channels + overlaps<br/>Haiku]
+    LB19[LB-19 data sources + MSW<br/>Sonnet]
+    LB20[LB-20 recipe IO<br/>Haiku]
+    LB21[LB-21 corrections.json seed<br/>Sonnet]
+    LB22[LB-22 contract test harness<br/>Sonnet]
+  end
+  subgraph W2[Wave 2 · composition]
+    LB30[LB-30 resolveRegion + region goldens<br/>Sonnet]
+    LB31[LB-31 property tests + core regressions<br/>Sonnet]
+    LB32[LB-32 Zustand store<br/>Sonnet]
+  end
+  subgraph W3[Wave 3 · UI]
+    LB40[LB-40 top bar<br/>Sonnet]
+    LB41[LB-41 lineup board<br/>Sonnet]
+    LB42[LB-42 regions drawer<br/>Sonnet]
+    LB43[LB-43 persistence UX<br/>Haiku]
+  end
+  subgraph W4[Wave 4 · interaction + e2e + deploy]
+    LB50[LB-50 drag/drop + multi-select<br/>Sonnet]
+    LB51[LB-51 Playwright journeys<br/>Sonnet]
+    LB53[LB-53 Docker + Pages + README<br/>Haiku]
+  end
+  subgraph W5[Wave 5 · hardening]
+    LB52[LB-52 states + perf<br/>Sonnet]
+    LB54[LB-54 live canary<br/>Haiku]
+    LB55[LB-55 CI gates final<br/>Haiku]
+  end
+  W0 --> W1 --> W2 --> W3 --> W4 --> W5
+```
+
+Design stages map to tasks like this: Stage 0 = LB-03 · Stage 1 = LB-10, LB-11 · Stage 2 = LB-12–14,
+LB-20, LB-31 · Stage 3 = LB-19, LB-32, LB-40, LB-41, LB-50 · Stage 4 = LB-43 (+ LB-20, LB-32) ·
+Stage 5 = LB-15–18, LB-21, LB-30, LB-42 · Stage 6 = LB-52–55. LB-01, LB-02, LB-22, LB-51 are
+cross-cutting infrastructure.
+
+## Task index
+
+| ID | Title | Wave | Model | Depends on | Card |
+| --- | --- | --- | --- | --- | --- |
+| LB-01 | Scaffold, toolchain, frozen contracts, UI placeholders | 0 | Sonnet | — | [card](tasks/LB-01-scaffold-and-contracts.md) |
+| LB-02 | Test fixtures + `refresh_fixtures.py` | 0 | Haiku | — | [card](tasks/LB-02-test-fixtures.md) |
+| LB-03 | Stage 0 spike: zip→DMA source decision | 0 | Sonnet | — | [card](tasks/LB-03-zip-dma-spike.md) |
+| LB-10 | `tools/build_markets.py` + pytest | 1 | Sonnet | LB-03 | [card](tasks/LB-10-build-markets.md) |
+| LB-11 | Weekly markets GitHub Action | 1 | Haiku | LB-01 | [card](tasks/LB-11-markets-workflow.md) |
+| LB-12 | `applyOps`, stale detection, `compactOps` | 1 | Sonnet | LB-01, LB-02 | [card](tasks/LB-12-apply-and-compact-ops.md) |
+| LB-13 | `validateLineup` | 1 | Haiku | LB-01 | [card](tasks/LB-13-validate-lineup.md) |
+| LB-14 | `assembleLineup` / `exportLineup`, source + notes, base-only golden | 1 | Sonnet | LB-01, LB-02 | [card](tasks/LB-14-export-lineup.md) |
+| LB-15 | Callsign normalization + feed grouping (pipeline 3–4) | 1 | Sonnet | LB-01, LB-02 | [card](tasks/LB-15-callsigns-and-grouping.md) |
+| LB-16 | Corrections + primary feed (pipeline 5–6) | 1 | Sonnet | LB-01 | [card](tasks/LB-16-corrections-and-primary.md) |
+| LB-17 | Low-power, rules, dedupe, manual exclude (pipeline 7–10) | 1 | Sonnet | LB-01 | [card](tasks/LB-17-filter-and-dedupe.md) |
+| LB-18 | Region channel rows, number overlap, `newRegion` (pipeline 11–12) | 1 | Haiku | LB-01 | [card](tasks/LB-18-region-channels.md) |
+| LB-19 | Data sources, IndexedDB cache, MSW handlers | 1 | Sonnet | LB-01, LB-02 | [card](tasks/LB-19-data-sources.md) |
+| LB-20 | Recipe IO: serialize, parse, autosave, `?recipe=` | 1 | Haiku | LB-01 | [card](tasks/LB-20-recipe-io.md) |
+| LB-21 | Seed + verify `public/data/corrections.json` | 1 | Sonnet | LB-01 | [card](tasks/LB-21-corrections-seed.md) |
+| LB-22 | Contract test harness (Lineuparr's own loader) | 1 | Sonnet | LB-01, LB-02 | [card](tasks/LB-22-contract-tests.md) |
+| LB-30 | `resolveRegion` orchestrator + region goldens | 2 | Sonnet | LB-15–18, LB-21 | [card](tasks/LB-30-resolve-region.md) |
+| LB-31 | Property-based invariants + core regressions | 2 | Sonnet | LB-12–14, LB-20 | [card](tasks/LB-31-property-tests.md) |
+| LB-32 | Zustand store, undo/redo, autosave wiring | 2 | Sonnet | LB-12–14, LB-18–20 | [card](tasks/LB-32-store.md) |
+| LB-40 | Top bar: base picker, file name, import/export, download, undo/redo | 3 | Sonnet | LB-32 | [card](tasks/LB-40-top-bar.md) |
+| LB-41 | Lineup board: categories, channel rows, menus, search, ×2 chip | 3 | Sonnet | LB-32 | [card](tasks/LB-41-lineup-board.md) |
+| LB-42 | Regions drawer | 3 | Sonnet | LB-30, LB-32 | [card](tasks/LB-42-regions-drawer.md) |
+| LB-43 | Persistence UX: start screen, banner, stale panel, status chips | 3 | Haiku | LB-32 | [card](tasks/LB-43-persistence-ux.md) |
+| LB-50 | Drag and drop, Alt-copy, multi-select, bulk actions | 4 | Sonnet | LB-41 | [card](tasks/LB-50-drag-drop-multiselect.md) |
+| LB-51 | Playwright journeys (stages 3–5) + route helper | 4 | Sonnet | Wave 3 | [card](tasks/LB-51-e2e-journeys.md) |
+| LB-53 | Dockerfile, GitHub Pages workflow, README | 4 | Haiku | Wave 3 | [card](tasks/LB-53-deploy.md) |
+| LB-52 | Loading/empty/error/offline states + perf budget | 5 | Sonnet | LB-51 | [card](tasks/LB-52-hardening-perf.md) |
+| LB-54 | Nightly live canary | 5 | Haiku | LB-51, LB-22 | [card](tasks/LB-54-live-canary.md) |
+| LB-55 | Final CI gates: coverage thresholds, required checks | 5 | Haiku | all core tasks | [card](tasks/LB-55-ci-gates.md) |
+
+**Model choice.** Sonnet gets tasks with judgment calls (algorithms with subtle semantics, research,
+UI interaction design, anything touching several layers). Haiku gets tasks whose card fully
+specifies inputs, outputs and tests (config files, workflows, formatting functions, simple UI).
+Upgrading a Haiku task to Sonnet is always safe; the reverse is not.
+
+---
+
+## Decisions this plan makes where the spec is silent
+
+These are binding for all tasks. Each is small; the spec owner can overturn any of them.
+
+1. **Internal lineup model is ordered arrays.** `JSON.parse` reorders integer-like object keys, so the
+   core works on `WorkingLineup { header, categories: { name, channels }[] }` and converts at the edges
+   (`toWorking` / `fromWorking`). A category named like a non-negative integer (`"2024"`) gets a
+   validation warning, since Lineuparr's Python loader keeps file order but JS cannot.
+2. **`Region.showLowPower?: boolean`** (default `false`) is added to the Region schema. The UI spec puts
+   the "show low-power" toggle per region, and the recipe must replay it.
+3. **Undo/redo stores recipe snapshots** (max 100), not individual ops. This covers region edits and
+   meta edits with one mechanism; op compaction still runs on save/export.
+4. **Network name of a station = `name` of the primary feed's iptv-org channel** (`CBS.us` → `"CBS"`),
+   unless a correction sets `network`. iptv-org's own `channels.network` column is unreliable
+   (`"CBS Entertainment"`) and is ignored.
+5. **Feed key format** is `"<CALLSIGN>/<channelId>"`, e.g. `"WPIX/AntennaTV.us"` (as the spec's
+   `includeSubchannels` example shows).
+6. **Pipeline order is exactly the spec's** (7 low-power → 8 rules → 9 dedupe → 10 manual exclude →
+   11 subchannels → 12 names/numbers). A manually excluded dedupe winner does *not* resurrect the loser.
+7. **Python layout:** `tools/pyproject.toml` (non-package, `[dependency-groups] dev = ["pytest"]`) for
+   tests; `tools/build_markets.py` and `tools/refresh_fixtures.py` also carry PEP 723 inline metadata so
+   `uv run tools/<script>.py` works standalone. Tests run with `uv run --project tools pytest`.
+   No pip, no venv commands, ever.
+8. **Node tooling:** Node 22, npm with a committed `package-lock.json`. All runtime and dev dependencies
+   are installed by LB-01 so later tasks never edit `package.json` (see AGENT_BRIEF for the exception
+   process).
+9. **iptv-org data shape:** the app consumes `https://iptv-org.github.io/api/{channels,feeds}.json`.
+   List columns are arrays there; in the database CSVs they are `;`-separated. Fixtures use the API shape.
+10. **Region categories are store-owned.** Renaming a region category on the board calls
+    `updateRegion(id, { category })`; it never emits a `renameCategory` op.
+
+---
+
+## Frozen contracts
+
+LB-01 writes these as code (`src/core/schemas.ts`, `src/core/types.ts`, and stub modules whose
+functions `throw new Error("not implemented: <name>")`). Later tasks implement the bodies **without
+changing signatures**. Field-level types follow the spec's Data model section exactly; only the
+additions above are new.
+
+### Lineup and working model — `src/core/schemas.ts`, `src/core/lineup.ts`
+
+```ts
+// Zod, .passthrough() on Channel and Lineup so unknown fields survive.
+ChannelSchema  = { name: string(min 1); number: int | string matching /^\d+(-\d+)?$/;
+                   aliases?: string[]; epg_ids?: string[]; addon?: unknown; notes?: string; ...rest }
+LineupSchema   = { package?: string; date?: string; description?: string; source?: string;
+                   notes?: unknown; categories: Record<string, Channel[]>; ...rest }
+
+type Category       = { name: string; channels: Channel[] };
+type WorkingLineup  = { header: Omit<Lineup, "categories">; categories: Category[] };
+
+// src/core/lineup.ts — implemented in LB-01 (trivial, tested there)
+toWorking(l: Lineup): WorkingLineup
+fromWorking(w: WorkingLineup): Lineup
+firstNumber(n: number | string): number          // "923-946" → 923
+```
+
+### Recipe, ops, regions — `src/core/schemas.ts`
+
+`Recipe`, `BaseRef`, `ChannelRef`, `Op`, `Region`, `Rule` exactly as in the spec's Data model, plus
+`Region.showLowPower?: boolean`. `Region.zip` is a string matching `/^\d{5}$/` (leading zeros are
+never lost). `RecipeSchema` checks `schema === "lineup-builder/recipe@1"`.
+
+### Ops — `src/core/recipe/apply.ts`, `src/core/recipe/compact.ts`
+
+```ts
+type StaleOp = { index: number; op: Op; reason: string };
+applyOps(base: WorkingLineup, ops: Op[]): { lineup: WorkingLineup; stale: StaleOp[] }   // LB-12
+compactOps(base: WorkingLineup, ops: Op[]): Op[]   // LB-12; base-aware: merges only pairs that both apply cleanly
+```
+
+### iptv-org, corrections, stations — `src/core/schemas.ts`, `src/core/regions/types.ts`
+
+```ts
+IptvFeed    = { channel: string; id: string; name: string; alt_names: string[]; is_main: boolean;
+                broadcast_area: string[]; timezones: string[]; languages: string[]; format: string|null }
+IptvChannel = { id: string; name: string; alt_names: string[]; network: string|null; owners: string[];
+                country: string; categories: string[]; ...rest }
+Corrections = { cityDma: Record<string, number>;
+                stations: Record<string, {
+                  network?: string; languages?: string[]; primaryChannel?: string | null;
+                  dropFeeds?: string[];                                   // channel ids
+                  addFeeds?: { channel: string; primary?: boolean; name?: string }[];
+                  add?: { dma: number; cityCode: string; network: string; display: string; languages: string[] };
+                }> }
+DmaInfo     = { name: string; cities: string[]; states: string[] }
+
+type Feed = { key: string /* "WPIX/AntennaTV.us" */; channelId: string; feedId: string; name: string;
+              altNames: string[]; languages: string[]; isMain: boolean; cityCode: string };
+type RawStation = { callsign: string; display: string; cityCode: string; feeds: Feed[];
+                    origin: "iptv-org" | "correction" };
+type Station = { callsign: string; display: string; dma: number; cityCode: string;
+                 network: string | null; languages: string[]; categories: string[]; primary: Feed | null;
+                 subchannels: Feed[]; lowPower: boolean; origin: "iptv-org" | "correction" };
+type ExclusionReason =
+  | { by: "lowPower" } | { by: "rule"; ruleIndex: number }
+  | { by: "dedupe"; keptCallsign: string } | { by: "manual" };
+type StationRow = { station: Station; status: { kind: "kept" } | { kind: "excluded"; reason: ExclusionReason };
+                    dedupe?: { network: string; candidates: string[]; chosen: string;
+                               preferIgnored?: string /* preferNetwork pick that a rule had excluded */ } };
+type RegionData = { zipDma: Record<string, number>; dmas: Record<string, DmaInfo>;
+                    feeds: IptvFeed[]; channels: IptvChannel[]; corrections: Corrections };
+type RegionResult = { regionId: string; dma: number | null; dmaName: string | null;
+                      error?: "unknown-zip"; rows: StationRow[]; channels: Channel[] };
+type NumberOverlap = { a: string; b: string | "base"; from: number; to: number };
+```
+
+### Region pipeline functions — `src/core/regions/*.ts`
+
+```ts
+// callsign.ts (LB-15)
+normalizeCallsign(feedName: string, feedId: string): string | null       // "WCBS-TV" → "WCBS"
+isLowPowerCallsign(display: string): boolean                              // LB-15 owns; LB-17 consumes
+groupFeeds(feeds: IptvFeed[], cityCodes: string[]): RawStation[]          // steps 3–4, sorted by callsign
+// correct.ts (LB-16)
+applyCorrections(stations: RawStation[], c: Corrections, dma: number, cityCodes: string[]): RawStation[]
+pickPrimary(stations: RawStation[], c: Corrections, channels: IptvChannel[], dma: number): Station[]
+MAJOR_NETWORKS: readonly string[]
+// filter.ts (LB-17)
+filterStations(stations: Station[], region: Region): StationRow[]         // steps 7–10, every station gets a row
+expandPresets(name: "no-spanish"): Rule[]
+// channels.ts (LB-18)
+regionChannels(rows: StationRow[], region: Region): Channel[]             // steps 11–12
+findNumberOverlaps(blocks: { id: string; start: number; count: number }[], baseNumbers: number[]): NumberOverlap[]
+newRegion(zip: string, opts: { existing: Region[]; baseNumbers: number[]; dmaName: string | null }): Region
+// resolve.ts (LB-30)
+resolveRegion(region: Region, data: RegionData): RegionResult
+```
+
+### Export (`src/core/export/lineup.ts`, LB-14) and validation (`src/core/export/validate.ts`, LB-13)
+
+```ts
+type Issue = { code: string; message: string; category?: string; channel?: string };
+type ExportInput = { lineup: WorkingLineup; regionCategories: Category[];
+                     placement: Recipe["regionPlacement"]; meta: Recipe["meta"];
+                     source: string; notes: string; today: string /* YYYY-MM-DD */ };
+assembleLineup(input: ExportInput): WorkingLineup      // header set, regions placed
+exportLineup(input: ExportInput): Lineup               // = fromWorking(assembleLineup(input))
+buildSource(args: { base: BaseRef; baseSha?: string; zips: string[]; iptvDate: string | null }): string
+buildNotes(regions: Region[]): string
+validateLineup(w: WorkingLineup, fileName: string): { errors: Issue[]; warnings: Issue[] }   // sees duplicate category names
+FILE_NAME_RE = /^[A-Z]{2}_[A-Za-z0-9-]+_lineup\.json$/
+```
+
+### Recipe IO — `src/core/recipe/io.ts` (LB-20)
+
+```ts
+serializeRecipe(r: Recipe): string                 // stable key order, 2-space indent, trailing "\n"
+parseRecipe(text: string): { ok: true; recipe: Recipe } | { ok: false; error: string }
+AUTOSAVE_KEY = "lineup-builder:recipe"
+loadAutosave(s?: Storage): Recipe | null
+saveAutosave(r: Recipe, s?: Storage): void
+recipeUrlFromSearch(search: string): string | null // "?recipe=https%3A..." → URL
+```
+
+### Data sources — `src/data/sources.ts` (LB-19)
+
+```ts
+type BaseListing = { path: string; fileName: string; cc: string; label: string };
+listBaseLineups(ref?: string): Promise<BaseListing[]>                    // US first, then alpha
+fetchBase(ref: BaseRef): Promise<{ lineup: Lineup; sha?: string }>
+latestSha(path: string, ref: string): Promise<string>
+loadIptv(now?: number): Promise<{ channels: IptvChannel[]; feeds: IptvFeed[];
+                                  fetchedAt: number; fromCache: boolean; offline: boolean }>
+loadStaticData(): Promise<{ zipDma: Record<string, number>; dmas: Record<string, DmaInfo>;
+                            corrections: Corrections }>
+fetchRecipeUrl(url: string): Promise<string>
+URLS = { githubContents, githubCommits, rawBase, iptvChannels, iptvFeeds } // single source of URLs
+```
+
+### Store — `src/state/store.ts` (LB-32)
+
+```ts
+type Derived = { lineup: WorkingLineup; stale: StaleOp[]; regions: RegionResult[];
+                 exported: Lineup | null; validation: { errors: Issue[]; warnings: Issue[] };
+                 overlaps: NumberOverlap[] };
+type AppState = {
+  status: "idle" | "loading" | "ready" | "error"; error?: string;
+  recipe: Recipe | null; base: Lineup | null; baseSha?: string; latestSha?: string;
+  iptv: { channels; feeds; fetchedAt; fromCache; offline } | null;
+  staticData: { zipDma; dmas; corrections } | null;
+  derived: Derived; canUndo: boolean; canRedo: boolean;
+  // actions
+  init(opts?: { search?: string }): Promise<void>;                 // autosave → ?recipe= → start screen
+  startFromBase(ref: BaseRef): Promise<void>;
+  changeBase(ref: BaseRef): Promise<void>;                         // keep ops + regions, replay on new base
+  applyOp(op: Op): void;  applyOps(ops: Op[]): void;              // batch = one undo step
+  undo(): void; redo(): void;
+  setMeta(patch: Partial<Recipe["meta"]>): void;
+  addRegion(zip: string): void; updateRegion(id: string, patch: Partial<Region>): void;
+  removeRegion(id: string): void; setRegionPlacement(p: Recipe["regionPlacement"]): void;
+  importRecipe(text: string): Promise<{ ok: true } | { ok: false; error: string }>;
+  exportRecipeText(): string;
+  dropStaleOp(index: number): void; retargetStaleOp(index: number, op: Op): void;
+  acceptBaseUpdate(): Promise<void>;                               // re-pin base.sha to latest
+  usePinnedBase(): Promise<void>;                                  // go back to the pinned sha
+};
+useStore: UseBoundStore<StoreApi<AppState>>
+```
+
+### UI file ownership (placeholders created by LB-01)
+
+| File(s) under `src/ui/` | Owner |
+| --- | --- |
+| `App.tsx`, `main.tsx`, `layout.css` | LB-01 (then frozen; LB-52 may edit) |
+| `TopBar.tsx`, `BasePicker.tsx`, `DownloadDialog.tsx`, `useShortcuts.ts` | LB-40 |
+| `LineupBoard.tsx`, `CategorySection.tsx`, `ChannelRow.tsx`, `CategoryDialogs.tsx`, `SearchBox.tsx` | LB-41 |
+| `RegionsDrawer.tsx`, `RegionCard.tsx`, `RuleEditor.tsx`, `StationTable.tsx` | LB-42 |
+| `StartScreen.tsx`, `StatusChips.tsx`, `BaseUpdatedBanner.tsx`, `NeedsAttention.tsx` | LB-43 |
+| `dnd/*`, `selection.ts`, `BulkBar.tsx` | LB-50 |
+
+---
+
+## Merge order and checkpoints
+
+- **Wave gate.** Before starting wave N+1, `main` must have every wave-N task merged and
+  `npm run ci` + `uv run --project tools pytest` green.
+- **Checkpoint after Wave 2:** run the 07036 exact-set test (LB-30) and the base-only golden (LB-14)
+  against `main`. If either fails, fix before UI work starts; the UI is only a view over these.
+- **Checkpoint after Wave 4:** run the three acceptance journeys from the spec by hand once
+  (exploratory only; sign-off is the Playwright tests).
+
+## Risks carried from the spec
+
+- **iptv-org coverage gaps** grow `corrections.json` per market. LB-21 seeds NYC; LB-42 ships the
+  "report missing station" link.
+- **Stage 0 can fail** (NJ townships). LB-10 is blocked until LB-03 lands a decision; nothing else is.
+- **Network policy in agent sandboxes.** Some sandboxes block `iptv-org.github.io`.
+  `raw.githubusercontent.com/iptv-org/database/master/data/*.csv` carries the same data
+  (`;`-separated lists). Tasks that fetch live data must fall back to it.
