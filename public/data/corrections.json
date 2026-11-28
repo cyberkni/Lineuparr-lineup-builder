@@ -1,0 +1,25 @@
+{
+  "cityDma": {},
+  "stations": {
+    "WFUT": { "languages": ["spa"] },
+    "WNBC": {
+      "addFeeds": [{ "channel": "NBC.us", "primary": true }],
+      "dropFeeds": ["Telemundo.us"]
+    },
+    "WNJU": { "languages": ["spa"] },
+    "WPIX": {
+      "addFeeds": [{ "channel": "TheCW.us", "primary": true }],
+      "dropFeeds": ["ABC.us"]
+    },
+    "WRNN": {
+      "addFeeds": [{ "channel": "ShopLC.us", "primary": true }],
+      "dropFeeds": ["Buzzr.us", "HeroesIcons.us", "MNT.us"]
+    },
+    "WXTV": {
+      "addFeeds": [{ "channel": "Univision.us", "primary": true }],
+      "dropFeeds": ["UniMas.us"],
+      "languages": ["spa"],
+      "network": "Univision"
+    }
+  }
+}

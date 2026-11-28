@@ -1,0 +1,75 @@
+# Corrections
+
+`public/data/corrections.json` patches iptv-org data that is wrong or missing. The app applies it after
+loading iptv-org feeds and before any rules run (spec: *Regional resolution pipeline*, step 5). A recipe
+never edits corrections. Corrections are edited in git, one reviewed change per fix.
+
+## Format
+
+```json
+{
+  "cityDma":  { "USUYK": 501 },
+  "stations": {
+    "<CALLSIGN>": {
+      "network": "Univision",
+      "languages": ["spa"],
+      "primaryChannel": "NBC.us",
+      "dropFeeds": ["Telemundo.us"],
+      "addFeeds": [{ "channel": "NBC.us", "primary": true, "name": "optional" }],
+      "add": { "dma": 501, "cityCode": "USPAT", "network": "Univision", "display": "WXTV-DT", "languages": ["spa"] }
+    }
+  }
+}
+```
+
+- Station keys are base callsigns without suffix (`WNBC`, `WXTV`). Channel ids are iptv-org channel ids
+  and end in `.us`.
+- `dropFeeds` removes feeds by channel id. `addFeeds` adds feeds; `primary: true` makes that feed the
+  station's primary. `primaryChannel` picks an existing feed as primary (`null` means none).
+- `network` overrides the network name. Without it the network is the name of the primary feed's channel
+  (`TheCW.us` gives `"The CW"`).
+- `languages` replaces the station's language tags (iptv-org tags Spanish stations `eng`).
+- `add` creates a station iptv-org lacks entirely. Never use it for a callsign that already has feeds
+  (WXTV does, so it uses `addFeeds`).
+- `cityDma` maps an iptv-org city code to a DMA for cities the build step could not resolve.
+
+## How to add a correction
+
+1. Find the problem in the iptv-org data (`https://iptv-org.github.io/api/feeds.json`, `channels.json`).
+2. Verify the real-world fact from a primary or well-maintained source and note URL and date.
+3. Add the entry to `corrections.json`. Example: WPIX carries a bogus `ABC.us` feed and no CW feed:
+
+   ```json
+   "WPIX": { "addFeeds": [{ "channel": "TheCW.us", "primary": true }], "dropFeeds": ["ABC.us"] }
+   ```
+
+4. Add a row to the evidence table below.
+5. Run `npm run test:unit`. `src/core/corrections.test.ts` checks the file against the fixtures.
+
+## Evidence
+
+Checked 2026-11-28. iptv-org data was checked against the pinned fixtures and the live API
+(`https://iptv-org.github.io/api/feeds.json`); the live feeds for these callsigns matched the fixtures.
+FCC LMS and the FCC TV query were not consulted; Wikipedia articles were used.
+
+| Callsign | Field | Value | Source | Checked |
+| --- | --- | --- | --- | --- |
+| WPIX | dropFeeds | ABC.us (WPIX is not ABC; WABC-TV is) | https://en.wikipedia.org/wiki/WPIX | 2026-11-28 |
+| WPIX | addFeeds | TheCW.us primary (The CW, virtual 11, New York NY) | https://en.wikipedia.org/wiki/WPIX | 2026-11-28 |
+| WNBC | addFeeds | NBC.us primary (NBC O&O, virtual 4) | https://en.wikipedia.org/wiki/WNBC | 2026-11-28 |
+| WNBC | dropFeeds | Telemundo.us (Telemundo is WNJU, Linden NJ, virtual 47) | https://en.wikipedia.org/wiki/WNBC , https://en.wikipedia.org/wiki/WNJU | 2026-11-28 |
+| WNJU | languages | spa (Telemundo, Spanish-language) | https://en.wikipedia.org/wiki/WNJU | 2026-11-28 |
+| WXTV | addFeeds, network | Univision.us primary, "Univision" (virtual 41, Paterson NJ) | https://en.wikipedia.org/wiki/WXTV-DT | 2026-11-28 |
+| WXTV | languages | spa | https://en.wikipedia.org/wiki/WXTV-DT | 2026-11-28 |
+| WXTV | dropFeeds | UniMas.us (UniMás is WFUT-DT, virtual 68; WXTV's feeds are a copy of WFUT's) | https://en.wikipedia.org/wiki/WFUT-DT | 2026-11-28 |
+| WFUT | languages | spa (UniMás outlet, Newark NJ; language inferred from the network) | https://en.wikipedia.org/wiki/WFUT-DT | 2026-11-28 |
+| WFUT | (none) | keeps UniMas.us as primary | https://en.wikipedia.org/wiki/WFUT-DT | 2026-11-28 |
+| WRNN | dropFeeds | MNT.us, Buzzr.us, HeroesIcons.us (copied from WWOR; WRNN-TV is Shop LC, virtual 48, with Roar on 48.2) | https://en.wikipedia.org/wiki/WRNN-TV | 2026-11-28 |
+| WRNN | addFeeds | ShopLC.us primary | https://en.wikipedia.org/wiki/WRNN-TV | 2026-11-28 |
+| WWOR | (none) | network resolves to "MNT" (name of MNT.us); left as is. Independent with MyNetworkTV secondary, Secaucus NJ, virtual 9 | https://en.wikipedia.org/wiki/WWOR-TV | 2026-11-28 |
+| WPXN | (none) | ION, New York NY, virtual 31; IONTV.us correct | https://en.wikipedia.org/wiki/WPXN-TV | 2026-11-28 |
+| WTBY | (none) | TBN, Jersey City NJ, virtual 54; TBN.us correct | https://en.wikipedia.org/wiki/WTBY-TV | 2026-11-28 |
+| (cityDma) | none | all NYC city codes resolved by the build | docs/decisions/0001-zip-dma-source.md | 2026-11-28 |
+
+Not corrected: WNBC's `TeleXitos.us` feed (TeleXitos is carried by WNJU, 47.2) and the three non-primary
+feeds WXTV copies from WFUT. They are non-major subchannels and affect no dedupe.
