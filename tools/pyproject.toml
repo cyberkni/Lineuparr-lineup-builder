@@ -1,0 +1,19 @@
+[project]
+name = "lineup-builder-tools"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "contract: runs Lineuparr's own loader",
+  "live: hits real upstream",
+]
+addopts = "-m 'not contract and not live'"
