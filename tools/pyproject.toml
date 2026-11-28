@@ -2,7 +2,9 @@
 name = "lineup-builder-tools"
 version = "0.0.0"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "zipcodes==1.3.0",
+]
 
 [tool.uv]
 package = false

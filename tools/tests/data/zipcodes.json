@@ -1,0 +1,15 @@
+[
+{"zip_code":"07094","city":"Secaucus","state":"NJ","acceptable_cities":[]},
+{"zip_code":"07036","city":"Linden","state":"NJ","acceptable_cities":[]},
+{"zip_code":"10001","city":"New York","state":"NY","acceptable_cities":[]},
+{"zip_code":"80205","city":"Denver","state":"CO","acceptable_cities":[]},
+{"zip_code":"94040","city":"Mountain View","state":"CA","acceptable_cities":[]},
+{"zip_code":"94501","city":"Alameda","state":"CA","acceptable_cities":[]},
+{"zip_code":"36003","city":"Prattville","state":"AL","acceptable_cities":["Splitburg"]},
+{"zip_code":"36004","city":"Prattville","state":"AL","acceptable_cities":[]},
+{"zip_code":"36005","city":"Clayton","state":"AL","acceptable_cities":["Splitburg","Tieville"]},
+{"zip_code":"36006","city":"Tieville","state":"AL","acceptable_cities":[]},
+{"zip_code":"99501","city":"Adak","state":"AK","acceptable_cities":[]},
+{"zip_code":"99502","city":"Mixed Bay","state":"AK","acceptable_cities":[]},
+{"zip_code":"99503","city":"Mixed Bay","state":"AK","acceptable_cities":[]}
+]

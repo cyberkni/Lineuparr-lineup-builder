@@ -1,0 +1,13 @@
+country,subdivision,code,name,wikidata_id
+US,US-NJ,USUYK,Secaucus,Q1
+US,US-NY,USNYC,New York,Q2
+US,US-CO,USDEN,Denver,Q3
+US,US-CA,USSFO,Mountain View,Q4
+US,US-AL,USSPL,Splitburg,Q5
+US,US-AL,USTIE,Tieville,Q6
+US,US-AK,USADK,Adak,Q7
+US,US-AK,USMIX,Mixed Bay,Q8
+US,US-NJ,USNOZ,Nozip Township,Q9
+US,US-AL,USOVR,Prattville,Q10
+US,US-AL,USNOW,Nowhere,
+CA,CA-ON,CATOR,Toronto,Q11

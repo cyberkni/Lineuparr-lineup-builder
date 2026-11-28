@@ -1,0 +1,5 @@
+channel,id,name,alt_names,is_main,broadcast_area,timezones,languages,format
+A.us,A,A,,FALSE,ct/USUYK;ct/USNYC,,eng,
+B.us,B,B,,FALSE,ct/USDEN;ct/USSFO;ct/USSPL;ct/USTIE,,eng,
+C.us,C,C,,FALSE,ct/USADK;ct/USMIX;ct/USNOZ;ct/USOVR;ct/USNOW;ct/USUYK,,eng,
+D.ca,D,D,,FALSE,ct/CATOR;c/US,,eng,
