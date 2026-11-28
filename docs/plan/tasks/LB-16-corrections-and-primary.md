@@ -46,7 +46,8 @@ your tests mock it with `vi.mock("./callsign", ...)` using the rule from the LB-
    If it is explicitly `null` → no primary.
 2. Else the feed from an `addFeeds` entry with `primary: true`.
 3. Else the first feed whose channel `name` (looked up in `channels` by id; for `correction:<n>` use `<n>`)
-   is in `MAJOR_NETWORKS` (case-insensitive).
+   is in `MAJOR_NETWORKS`, compared with `fold` (plan README decision 11: case- **and diacritic**-insensitive,
+   so iptv-org's `"UniMas"` matches `"UniMás"`). Ties: feeds are already sorted (LB-15), so "first" is stable.
 4. Else the first feed with `isMain`.
 5. Else no primary.
 - `network` = `corr.network` ?? primary channel's `name` ?? `null`.
@@ -54,8 +55,11 @@ your tests mock it with `vi.mock("./callsign", ...)` using the rule from the LB-
 - `categories` = primary channel's `categories` ?? `[]`. (Add `categories: string[]` to `Station`; this
   is in the frozen contract.)
 - `subchannels` = all feeds except the primary. `lowPower = isLowPowerCallsign(display)`. `dma` = the arg.
-- `MAJOR_NETWORKS = ["ABC","CBS","NBC","FOX","PBS","The CW","CW","MyNetworkTV","ION","Telemundo",
+- `MAJOR_NETWORKS = ["ABC","CBS","NBC","FOX","PBS","The CW","CW","MyNetworkTV","MNT","ION","ION TV","Telemundo",
   "Univision","UniMás","Estrella TV","Azteca América","LATV","TeleMundo Puerto Rico"]`.
+  `"MNT"` is the iptv-org name of `MNT.us` (MyNetworkTV); `"The CW"` is the name of `TheCW.us`;
+  `"ION TV"` is the name of `IONTV.us` (WPXN's network feed).
+  In current data `is_main` is `false` on every NYC broadcast feed, so step 3 does nearly all the work.
 
 ## Tests (acceptance)
 
@@ -64,7 +68,13 @@ Build small inline `RawStation[]` / `IptvChannel[]` inputs (no fixtures needed).
   primary `null`, all remaining feeds are subchannels.
 - WNBC: `addFeeds [{channel:"NBC.us", primary:true}]`, `dropFeeds ["Telemundo.us"]` → primary is NBC, network `NBC`.
 - WNJU: `languages: ["spa"]` overrides feed's `eng`.
-- WXTV `add` with dma 501 creates a station only when dma matches or city code is in the list; not for dma 751.
+- `add` (use a fictional callsign such as `WZZZ`): creates a station only when dma matches or the city
+  code is in the list; not for dma 751. `add` for a callsign that **already exists** is a no-op.
+- WXTV as it really is: an existing station with feeds `GreatEntertainmentTelevision.us`, `RewindTV.us`,
+  `TrueCrimeNetwork.us`, `UniMas.us` (all `eng`). With no correction → primary `UniMas.us` (via `fold`),
+  network `"UniMas"`. With `addFeeds [{channel:"Univision.us", primary:true}]`, `network: "Univision"`,
+  `languages: ["spa"]` → primary is the Univision feed, network `Univision`, languages `["spa"]`.
+- WWOR with an `MNT.us` feed and no correction → primary `MNT.us`, network `"MNT"`.
 - No correction: CBS feed beats 365BLK even if 365BLK sorts first and has `isMain`.
 - No major-network feed, one `isMain` feed → it is primary; neither → `primary: null`.
 

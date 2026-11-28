@@ -24,7 +24,11 @@ blocking a commit.
     the plan README's `IptvFeed` / `IptvChannel` types (fall back to the database CSVs if the API host fails,
     and fail with a message saying which host failed).
   - NYC still resolves: feeds with `ct/USNYC` include callsigns WCBS, WABC, WNYW.
-  - Lineuparr `main`: contents listing has ≥ 10 `US_*_lineup.json` files; each parses as JSON with a
+  - Every channel id named in `public/data/corrections.json` (`dropFeeds`, `addFeeds.channel`,
+    `primaryChannel`) still exists in `channels.json` (catches upstream renames like `CW.us` → `TheCW.us`).
+  - The Lineuparr contents listing may be refused by `api.github.com` in agent sandboxes; in CI it is
+    reachable. Do not add a git fallback here: a refusal is a canary failure worth reporting.
+  - Lineuparr `main`: contents listing has ≥ 9 `US_*_lineup.json` files (9 at the LB-02 pin); each parses as JSON with a
     `categories` object.
   - Run LB-22's contract checks against Lineuparr **`main`** instead of the pinned SHA (env
     `LINEUPARR_REF=main`, which LB-22's fixture must honor; if it does not, report it instead of editing LB-22's files).

@@ -1,6 +1,8 @@
 # LB-03 · Stage 0 spike: zip→DMA source decision
 
-**Wave 0 · Sonnet · Depends on: nothing**
+**Wave 0 · Sonnet · Depends on: nothing** · **Status: merged (`e71457a`), decision GO** — see
+[`0001-zip-dma-source.md`](../../decisions/0001-zip-dma-source.md). Census and Wikidata were blocked during
+the spike; it used the `zipcodes` PyPI package for city→zips instead, which became the chosen method.
 
 ## Goal
 
@@ -29,6 +31,7 @@ reference only; nothing under `src/` or `tools/`).
      subdivision gazetteer files;
    - resolves every US city code that has at least one `ct/` feed: city name + state → Census place or
      county subdivision → county FIPS → DMA; fallback Wikidata P131 county for the city's `wikidata_id`;
+   - is deterministic: sorted inputs, explicit tie rule, byte-identical output under two `PYTHONHASHSEED`s;
    - prints: DMA for 07036, 80205, 94040; the city-code set for DMAs 501, 751, 807; and
      `unresolved / total` for cities with `ct/` feeds, listing the unresolved codes.
 3. Write the decision record `0001-zip-dma-source.md`: Context, Options (table), Decision, Evidence

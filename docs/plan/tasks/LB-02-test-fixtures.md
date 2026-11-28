@@ -1,6 +1,6 @@
 # LB-02 · Test fixtures + `tools/refresh_fixtures.py`
 
-**Wave 0 · Haiku · Depends on: nothing**
+**Wave 0 · Haiku · Depends on: nothing** · **Status: merged (`d51a746`); corrected by [LB-04](LB-04-fixture-followups.md).**
 
 ## Goal
 
@@ -41,34 +41,37 @@ tests/fixtures/
    and save them **byte-for-byte** (do not re-serialize).
 3. **contents.json.** Fetch `https://api.github.com/repos/PiratesIRC/Dispatcharr-Lineuparr-Plugin/contents/Lineuparr?ref=<sha>`
    and keep only entries whose name ends in `_lineup.json`, each trimmed to `{name, path, sha, size, download_url, type}`.
-4. **iptv-org subset.** Try `https://iptv-org.github.io/api/feeds.json` and `channels.json`. If that host
-   is unreachable, fall back to `https://raw.githubusercontent.com/iptv-org/database/master/data/feeds.csv`
+   If `api.github.com` refuses (agent sessions may scope it to their own repos), build the same entries
+   from a blobless clone: `git ls-tree -l <sha> Lineuparr/` gives name/path/sha/size, `type = "file"`,
+   `download_url` = the raw URL pattern from step 2. Record `lineuparrListingSource` in `SOURCE.json`.
+4. **iptv-org subset.** (Superseded by LB-04: read the CSVs at a **pinned** `iptv-org/database` SHA,
+   never `master` or the unpinnable API.) Read `https://raw.githubusercontent.com/iptv-org/database/<sha>/data/feeds.csv`
    and `channels.csv` and convert to API shape: split `alt_names`, `broadcast_area`, `timezones`,
    `languages`, `owners`, `categories` on `;` into arrays (empty string → `[]`); `is_main`/`is_nsfw`
-   `"TRUE"/"FALSE"` → booleans; empty `network`/`format` → `null`. Record which source was used in `SOURCE.json`.
+   `"TRUE"/"FALSE"` → booleans; empty `network`/`format` → `null`. Record the SHA in `SOURCE.json`.
    Keep a feed if any `broadcast_area` entry is `ct/<code>` for a code in this list:
    - DMA 501 New York: `USNYC USEWR USNBJ USUYK USLDJ USJEC USPAT USUXO`
    - DMA 751 Denver: `USDEN USLNG USWBU USCSK USBJC USAUC USQTS USLUE USFNL USGXY USLOV USSTK`
    - DMA 807 San Francisco: `USSFO USSJC USPAO USSRU` (+ `USOAK` if it exists in `cities.csv`)
-   Keep every channel referenced by a kept feed, plus `CBS.us ABC.us NBC.us Fox.us PBS.us CW.us
-   MyNetworkTV.us Telemundo.us Univision.us UniMas.us`.
+   Keep every channel referenced by a kept feed, plus `CBS.us ABC.us NBC.us Fox.us PBS.us TheCW.us
+   MNT.us Telemundo.us Univision.us UniMas.us` (`CW.us` / `MyNetworkTV.us` do not exist in iptv-org).
 5. **markets/zip-dma.json** (hand-authored, keys are strings with leading zeros):
    `{"07302":501,"07036":501,"10001":501,"11743":501,"80205":751,"80301":751,"94040":807,"94105":807,"95112":807}`
 6. **markets/dmas.json** (hand-authored, same city lists as step 4):
    `{"501":{"name":"New York","cities":[...],"states":["US-NY","US-NJ","US-CT","US-PA"]},
    "751":{"name":"Denver","cities":[...],"states":["US-CO","US-NE","US-WY"]},
    "807":{"name":"San Francisco-Oakland-San Jose","cities":[...],"states":["US-CA"]}}`
-7. **SOURCE.json**: `{ lineuparrSha, iptvSource: "api"|"csv", iptvFetchedAt, cityLists: {...} }`.
+7. **SOURCE.json**: `{ lineuparrSha, lineuparrListingSource, iptvDatabaseSha, cityLists: {...} }` (no timestamps).
 8. Add `tests/fixtures/README.md` (5–10 lines): what each file is, how to refresh, that changes must be
    reviewed as a diff.
 
 ## Tests (acceptance)
 
-- Running `uv run tools/refresh_fixtures.py` twice in a row produces no `git diff`, except
-  `iptvFetchedAt` in `SOURCE.json`.
+- Running `uv run tools/refresh_fixtures.py` twice in a row produces no `git diff`.
 - Sanity assertions printed by the script and checked by you before committing:
-  feeds subset contains `WCBS-TV`, `WNYW`, `WNET`, `WNJU`; there is **no** feed named `WXTV*` (the spec
-  says it is missing; LB-21 adds it via corrections); `contents.json` lists 10 `US_` files.
+  feeds subset contains `WCBS-TV`, `WNYW`, `WNET`, `WNJU`; `WXTV-DT` feeds exist only under `ct/USPAT` and
+  none is `Univision.us` (the spec said WXTV was missing; it is not); `contents.json` lists 29 lineup
+  files, 9 of them `US_`.
 - Total fixture size under 3 MB.
 
 ## Out of scope

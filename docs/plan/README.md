@@ -42,6 +42,8 @@ flowchart LR
     LB01[LB-01 scaffold + contracts<br/>Sonnet]
     LB02[LB-02 test fixtures<br/>Haiku]
     LB03[LB-03 zip→DMA spike<br/>Sonnet]
+    LB04[LB-04 fixture follow-ups<br/>Haiku]
+    LB02 --> LB04
   end
   subgraph W1[Wave 1 · pure modules + data]
     LB10[LB-10 build_markets.py<br/>Sonnet]
@@ -94,6 +96,7 @@ cross-cutting infrastructure.
 | LB-01 | Scaffold, toolchain, frozen contracts, UI placeholders | 0 | Sonnet | — | [card](tasks/LB-01-scaffold-and-contracts.md) |
 | LB-02 | Test fixtures + `refresh_fixtures.py` | 0 | Haiku | — | [card](tasks/LB-02-test-fixtures.md) |
 | LB-03 | Stage 0 spike: zip→DMA source decision | 0 | Sonnet | — | [card](tasks/LB-03-zip-dma-spike.md) |
+| LB-04 | Fixture follow-ups: pin iptv-org SHA, fix channel ids | 0b | Haiku | LB-02 | [card](tasks/LB-04-fixture-followups.md) |
 | LB-10 | `tools/build_markets.py` + pytest | 1 | Sonnet | LB-03 | [card](tasks/LB-10-build-markets.md) |
 | LB-11 | Weekly markets GitHub Action | 1 | Haiku | LB-01 | [card](tasks/LB-11-markets-workflow.md) |
 | LB-12 | `applyOps`, stale detection, `compactOps` | 1 | Sonnet | LB-01, LB-02 | [card](tasks/LB-12-apply-and-compact-ops.md) |
@@ -155,9 +158,47 @@ These are binding for all tasks. Each is small; the spec owner can overturn any 
    are installed by LB-01 so later tasks never edit `package.json` (see AGENT_BRIEF for the exception
    process).
 9. **iptv-org data shape:** the app consumes `https://iptv-org.github.io/api/{channels,feeds}.json`.
-   List columns are arrays there; in the database CSVs they are `;`-separated. Fixtures use the API shape.
+   List columns are arrays there; in the database CSVs they are `;`-separated. Fixtures use the API shape
+   (field sets verified identical on 2026-11-28). Fixtures are generated from the database CSVs at a
+   **pinned `iptv-org/database` commit**, because the API only serves "latest" and cannot be pinned.
 10. **Region categories are store-owned.** Renaming a region category on the board calls
     `updateRegion(id, { category })`; it never emits a `renameCategory` op.
+11. **Name matching folds case and diacritics.** Every comparison of network names, rule `match`
+    entries, `MAJOR_NETWORKS` and channel names uses
+    `fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim()`. iptv-org writes
+    `"UniMas"` where the spec writes `"UniMás"`. Each module that compares names defines this one-liner
+    privately (no shared helper, so no cross-task file); the exact expression above is the contract.
+12. **Deterministic tie-breaking everywhere.** Any "pick one of several" step (city→DMA vote, dedupe,
+    primary feed) sorts its inputs first and states its tie rule. Never rely on set or dict iteration order.
+
+## Wave 0 findings that override the spec
+
+Checked against live data on 2026-11-28. Where these contradict the spec's *Data findings*,
+*Data model* example or *Architecture → Build time*, **the cards win** (they were updated to match).
+
+- **WXTV is present in iptv-org**: four `WXTV-DT` feeds under `ct/USPAT` (DMA 501), channels
+  `GreatEntertainmentTelevision.us`, `RewindTV.us`, `TrueCrimeNetwork.us`, `UniMas.us`, all tagged `eng`.
+  There is no `Univision.us` feed. So WXTV is fixed with `addFeeds`/`network`/`languages`, not `add`.
+- **Network channel ids:** The CW is `TheCW.us` (name `"The CW"`); MyNetworkTV is `MNT.us` (name `"MNT"`).
+  `CW.us` and `MyNetworkTV.us` do not exist.
+- **`is_main` is `false` on every NYC broadcast feed**, and Spanish stations are tagged `eng`. Primary-feed
+  choice relies on `MAJOR_NETWORKS` and corrections, not `is_main`.
+- **NYC has more full-power stations than the spec's table.** With the 8 fixture city codes, iptv-org
+  also yields WFUT-DT (`ct/USEWR`, UniMás), WPXN-TV (`ct/USNYC`, `IONTV.us` named `"ION TV"`), WRNN-TV
+  (`ct/USUXO`) and WTBY-TV (`ct/USJEC`, TBN), plus low-power stations. WRNN's four feeds are an exact copy
+  of WWOR's (`MNT.us`, Buzzr, Heroes & Icons, Roar), and WXTV's are an exact copy of WFUT's — likely
+  iptv-org data errors. Without a correction, MNT dedupe picks WRNN (A→Z) and **excludes WWOR**. LB-21
+  corrects the copies; LB-30's 07036 test excludes the stations outside the spec's target by hand.
+  Owner decision pending: whether WPXN (ION) belongs in the default NYC result.
+- **Lineuparr at the pinned SHA has 29 lineup files, 9 of them `US_*`** (not 10).
+- **zip→DMA source** is decided in [`docs/decisions/0001-zip-dma-source.md`](../decisions/0001-zip-dma-source.md):
+  the pinned BritCrit CSV, city→DMA via city+state → zips → majority DMA. The spec's Census
+  place/county-subdivision join is **not** used; Wikidata P131 is the fallback; `cityDma` is last resort.
+  Unresolved at decision time: 3 / 1,464 (0.20 %). Licence: neither zip→DMA source carries a licence
+  and DMA assignments are Nielsen's — **owner decision pending before LB-10 publishes `public/data/`**.
+- **Real DMA city sets are far larger than the fixture lists** (NYC 51 codes vs 8 in
+  `tests/fixtures/markets/dmas.json`). Fixture-based exact-set tests are exact *with respect to the
+  fixtures*, not the live market.
 
 ---
 
@@ -346,6 +387,10 @@ useStore: UseBoundStore<StoreApi<AppState>>
 
 - **Wave gate.** Before starting wave N+1, `main` must have every wave-N task merged and
   `npm run ci` + `uv run --project tools pytest` green.
+- **Wave 0 status:** LB-01, LB-02, LB-03 merged to `main` at `e71457a` (2026-11-28), LB-03 = **go**.
+  LB-04 (fixture follow-ups) must merge before Wave 1 starts, because LB-15/19/22 read the fixtures.
+- **Who merges:** an orchestrator verifies each task branch and merges it; implementing agents stop at a
+  green, committed branch (see AGENT_BRIEF).
 - **Checkpoint after Wave 2:** run the 07036 exact-set test (LB-30) and the base-only golden (LB-14)
   against `main`. If either fails, fix before UI work starts; the UI is only a view over these.
 - **Checkpoint after Wave 4:** run the three acceptance journeys from the spec by hand once
@@ -356,6 +401,14 @@ useStore: UseBoundStore<StoreApi<AppState>>
 - **iptv-org coverage gaps** grow `corrections.json` per market. LB-21 seeds NYC; LB-42 ships the
   "report missing station" link.
 - **Stage 0 can fail** (NJ townships). LB-10 is blocked until LB-03 lands a decision; nothing else is.
-- **Network policy in agent sandboxes.** Some sandboxes block `iptv-org.github.io`.
-  `raw.githubusercontent.com/iptv-org/database/master/data/*.csv` carries the same data
-  (`;`-separated lists). Tasks that fetch live data must fall back to it.
+- **Network policy in agent sandboxes.** Reachability varies by session settings, so every live fetch
+  keeps a fallback:
+  - `iptv-org.github.io` → `raw.githubusercontent.com/iptv-org/database/<sha>/data/*.csv` (same data,
+    `;`-separated lists).
+  - `api.github.com` contents listing for Lineuparr → a blobless `git clone` + `git ls-tree -l <sha>`
+    (agent sessions may scope the GitHub API to their own repositories).
+  - Census / Wikidata hosts → not needed for the chosen zip→DMA path; Wikidata is a fallback only.
+  Last probe (2026-11-28, after a settings change): reachable — `iptv-org.github.io`,
+  `raw.githubusercontent.com`, `www2.census.gov`, `www.census.gov`, `query.wikidata.org`,
+  `www.wikidata.org`, `download.geonames.org`, PyPI, npm; `api.github.com` answers but refuses repos not
+  attached to the session (so the Lineuparr contents API still needs the git fallback).

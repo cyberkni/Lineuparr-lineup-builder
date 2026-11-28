@@ -35,13 +35,23 @@ resolveRegion(region, data) {
 ```
 
 Use `tests/fixtures/` data plus the **real** `public/data/corrections.json` for all tests here.
+The fixture DMA city lists are a subset of the real markets (NYC: 8 of 51 codes), so "exact set" below
+is exact **with respect to the fixtures**.
 
 ## Tests (acceptance)
 
 - **07036 exact set** (spec worked example): region from `newRegion("07036", …)` with rules =
-  `expandPresets("no-spanish")` and `preferNetwork: { PBS: "WNET" }` → kept callsigns exactly
+  `expandPresets("no-spanish")`, `preferNetwork: { PBS: "WNET" }` **and
+  `excludeStations: ["WPXN", "WTBY", "WRNN"]`**, which are full-power stations the spec's table missed
+  (README *Wave 0 findings*) → kept callsigns exactly
   `{WCBS, WNBC, WNYW, WABC, WPIX, WNET, WWOR}`; WNJB excluded by dedupe → WNET; WNJU and WXTV excluded by
-  rule 0 (network). Assert every other station in the result has exactly one reason.
+  rule 0 (network). WXTV comes from iptv-org feeds plus LB-21's `addFeeds`/`network` correction (its
+  `origin` is `"iptv-org"`, not `"correction"`). Assert every other station in the result has exactly one
+  reason: WFUT by rule 0 (network `UniMas` matched via `fold`), low-power stations by `lowPower`,
+  WPXN/WTBY/WRNN by `manual`. **WWOR must be kept by its own merit** — assert it is not a dedupe loser to
+  WRNN (that is what LB-21's WRNN correction prevents).
+- Same region **without** `excludeStations`: assert WPXN, WTBY and WRNN are kept and WWOR still is. If the
+  plan owner rules WPXN out of the default, this test is where that changes.
 - Unknown zip `00000` → error state, never an empty-but-ok region; `dmaOverride: 501` on it → resolves.
 - Leading zero: zip `"07036"` resolves; a recipe that somehow stored `7036` is rejected by the schema
   (string), not silently padded.

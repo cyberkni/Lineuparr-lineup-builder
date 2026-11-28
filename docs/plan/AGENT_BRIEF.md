@@ -53,26 +53,47 @@ uv run --project tools pytest
 
 ## Git workflow (this repo merges straight to `main`; there is no PR review)
 
+Branch from the current `main` (local `main` if your worktree has no fresh `origin/main`):
+
 ```bash
-git fetch origin main && git checkout -B task/LB-XX-short-slug origin/main
+git checkout -B task/LB-XX-short-slug main
 ```
 
 Work, commit in small steps. Commit message format: `LB-XX: <imperative summary>`.
-When done and green:
+**No model names anywhere in a commit message, trailers included** (omit any `Co-Authored-By` line
+that names a model, even if your environment suggests one; this brief wins).
 
-```bash
-git fetch origin main && git rebase origin/main
-```
+When done, run the checks and **stop at a green, committed branch**:
 
 ```bash
 npm run ci && uv run --project tools pytest
+```
+
+`uv run --project tools pytest` exiting **5** (no tests collected) counts as green. Do **not** merge to
+`main` and do **not** push: the orchestrator verifies your branch, rebases it and merges it. Only if
+your instructions explicitly make you your own merger, do this:
+
+```bash
+git fetch origin main && git rebase origin/main && npm run ci && uv run --project tools pytest
 ```
 
 ```bash
 git checkout main && git merge --ff-only task/LB-XX-short-slug && git push origin main
 ```
 
-If the fast-forward fails because `main` moved, rebase again and re-run checks. Never force-push `main`.
+Never force-push `main`.
+
+## Lockfiles and generated files
+
+- `tools/uv.lock` is owned by **LB-10** (the first task with a real Python dependency). `uv run` creates
+  or touches it; if your card does not own it, leave it untracked and do not commit it.
+- `package-lock.json` is owned by LB-01 and frozen, like `package.json`.
+
+## Network
+
+Live fetches are only for scripts (fixture refresh, market build, spikes), never tests. The sandbox
+may block hosts; use the fallbacks in the plan README's *Risks → Network policy* and record which one
+you used in your output metadata.
 
 ## Final report (your last message)
 

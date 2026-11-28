@@ -31,13 +31,13 @@ Process in this order; once a station is excluded its reason never changes.
 1. **Low-power (step 7):** `station.lowPower && !region.showLowPower` → `{ by: "lowPower" }`.
 2. **Rules (step 8):** for each remaining station, evaluate `region.rules` in order; the first rule
    that matches decides (`include` → kept, stop; `exclude` → `{ by: "rule", ruleIndex }`, 0-based).
-   No rule matches → kept. Matching is case-insensitive:
+   No rule matches → kept. Matching uses `fold` (plan README decision 11: case- and diacritic-insensitive):
    - `network`: `station.network` equals any `match` entry.
    - `language`: any of `station.languages` equals any entry.
    - `category`: any of `station.categories` equals any entry.
    - `callsign`: `station.callsign` matches any entry, where `*` is a glob wildcard (`W*`, `*LD`).
 3. **Dedupe (step 9),** only if `region.dedupeByNetwork !== false`: group *kept* stations with a
-   non-null network by `network.toLowerCase()`. For a group of ≥ 2:
+   non-null network by `fold(network)`. For a group of ≥ 2:
    - `prefer = region.preferNetwork[<network as written in the key, matched case-insensitively>]`.
    - If `prefer` is a kept member → chosen.
    - Else (absent, or names a station not kept) → chosen = first by (full-power before low-power, then
@@ -61,6 +61,8 @@ Output: one row per input station, same order as input.
 Use inline `Station` builders.
 - Each step in isolation; first-matching-rule-wins with an `include` before an `exclude`; callsign globs.
 - WNJU with network `Telemundo` and languages `["eng"]` is excluded by the No Spanish **network** rule (ruleIndex 0).
+- A station with network `"UniMas"` (iptv-org spelling, no accent) is excluded by the No Spanish network
+  rule, whose match list says `"UniMás"`.
 - WNET + WNJB both PBS, `preferNetwork {PBS:"WNET"}` → WNJB `{by:"dedupe", keptCallsign:"WNET"}`.
 - `preferNetwork {PBS:"WNJB"}` but a callsign rule excluded WNJB → WNET chosen, `preferIgnored: "WNJB"`.
 - Full-power beats low-power in default dedupe even when the low-power callsign sorts first.

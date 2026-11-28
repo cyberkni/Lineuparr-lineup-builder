@@ -54,9 +54,11 @@ groupFeeds(feeds: IptvFeed[], cityCodes: string[]): RawStation[]
   `KGODT`, `KCTV`, `WTVJ`, `K14AB-D`, `"PBS Kids"` + id `WNETDT2` (→ null unless shaped), lowercase input.
 - `isLowPowerCallsign`: `KDEN-LD` true, `WNYZ-LD` true, `K14AB` true, `WCBS-TV` false.
 - On the fixture feeds with NYC city codes: stations include `WCBS`, `WABC`, `WNYW`, `WPIX`, `WNBC`,
-  `WNET`, `WNJB`, `WWOR`, `WNJU`; `WCBS` has feeds for `CBS.us`, `365BLK.us`, `Create.us`, `Dabl.us`
+  `WNET`, `WNJB`, `WWOR`, `WNJU`, **and `WXTV`** (from `WXTV-DT` feeds, id `WXTVDT`, under `ct/USPAT`;
+  `display` = `"WXTV-DT"`; the spec's "WXTV not present" is out of date); `WCBS` has feeds for `CBS.us`, `365BLK.us`, `Create.us`, `Dabl.us`
   (assert against the fixture's actual ids; adjust names if the fixture differs and say so in your report).
 - A feed tagged only `s/US-NY` is excluded.
+- Note: in current data every NYC broadcast feed has `is_main: false`; do not rely on `isMain` in tests.
 - Shuffle determinism (run 20 shuffles with a seeded RNG).
 
 ## Out of scope

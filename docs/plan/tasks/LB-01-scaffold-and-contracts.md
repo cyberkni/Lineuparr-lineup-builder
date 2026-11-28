@@ -1,6 +1,7 @@
 # LB-01 · Scaffold, toolchain, frozen contracts, UI placeholders
 
-**Wave 0 · Sonnet · Depends on: nothing**
+**Wave 0 · Sonnet · Depends on: nothing** · **Status: merged (`09b1cdf`).** Notes below record what the
+card got wrong, for anyone re-running it.
 
 ## Goal
 
@@ -30,11 +31,14 @@ implement fully), `tools/pyproject.toml`, `tools/tests/conftest.py`, `.github/wo
    - dev: `vitest`, `@vitest/coverage-v8`, `fast-check`, `@testing-library/react`,
      `@testing-library/user-event`, `@testing-library/jest-dom`, `jsdom`, `msw`, `fake-indexeddb`,
      `@playwright/test`, `eslint`, `typescript-eslint`, `eslint-plugin-react-hooks`, `prettier`
+   - toolchain the above needs (also install): `vite`, `@vitejs/plugin-react`, `typescript` (a version
+     `typescript-eslint` supports), `@types/react`, `@types/react-dom`, `@types/node`, `@eslint/js`,
+     `globals`, `@testing-library/dom`
 2. **Scripts** in `package.json`:
    `dev`, `build`, `preview`, `lint`, `typecheck` (`tsc -b --noEmit`), `test:unit`
    (`vitest run --config vitest.config.ts`, includes `src/**/*.test.ts`), `test:integration`
    (`vitest run --config vitest.integration.config.ts`, jsdom, includes `src/**/*.itest.tsx`),
-   `test:e2e` (`playwright test`), `coverage` (`vitest run --coverage`, scope `src/core/**`, **no
+   `test:e2e` (`playwright test --pass-with-no-tests`; plain `playwright test` exits 1 with no tests), `coverage` (`vitest run --coverage`, scope `src/core/**`, **no
    thresholds yet**; LB-55 adds them), and `ci` = `npm run lint && npm run typecheck && npm run test:unit && npm run test:integration`.
    All Vitest configs use `passWithNoTests: true`.
 3. **Vitest setup file** `src/test/setup.ts`: jest-dom matchers, `fake-indexeddb/auto`, and
@@ -57,7 +61,8 @@ implement fully), `tools/pyproject.toml`, `tools/tests/conftest.py`, `.github/wo
    channel with unknown fields round-trips through `ChannelSchema.parse` with fields intact; channel
    `number: "923-946"` passes, `"abc"` fails.
 7. **UI placeholders.** Every file in the plan's UI ownership table exists and exports a component that
-   renders `<section data-testid="<ComponentName>" />`. `App.tsx` lays out: `<StartScreen/>` when
+   renders `<section data-testid="<ComponentName>" />`. `dnd/*` starts as a single empty `src/ui/dnd/index.ts`;
+   LB-50 adds files there. `App.tsx` lays out: `<StartScreen/>` when
    `recipe === null`, else `<TopBar/>`, `<StatusChips/>`, `<BaseUpdatedBanner/>`, `<NeedsAttention/>`,
    and a two-column body `<LineupBoard/> | <RegionsDrawer/>`. App calls `useStore.getState().init()`
    in an effect wrapped in try/catch (stubs throw).
@@ -82,10 +87,12 @@ implement fully), `tools/pyproject.toml`, `tools/tests/conftest.py`, `.github/wo
 - `npm run ci` green; `npm run build` succeeds; `npm run test:e2e` passes with no tests.
 - `src/core/lineup.test.ts` and `src/core/schemas.test.ts` pass.
 - `src/ui/App.itest.tsx`: with the store mocked to `recipe: null`, `StartScreen` placeholder renders;
-  with a recipe, the five placeholders render.
+  with a recipe, the six placeholders render (TopBar, StatusChips, BaseUpdatedBanner, NeedsAttention,
+  LineupBoard, RegionsDrawer).
 - A test `src/core/stubs.test.ts` asserts every stubbed function in the contract exists and is a
   function (guards against a later task renaming one).
 
 ## Out of scope
 
-Any real logic beyond `lineup.ts`. Fixture files (LB-02). MSW handlers (LB-19).
+Any real logic beyond `lineup.ts`. Fixture files (LB-02). MSW handlers (LB-19). `tools/uv.lock` (LB-10).
+The spec's `src/core/corrections.ts` is not created: corrections logic lives in `src/core/regions/correct.ts` (LB-16).
