@@ -332,22 +332,41 @@ input[aria-invalid="true"] {
   border-bottom: 0;
 }
 
-[data-testid^="channel-"] > span:first-child {
+[data-testid^="channel-"] {
+  user-select: none;
+}
+
+button[aria-label^="Drag "] {
+  flex: 0 0 auto;
+  padding: 0 0.4rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Number: first plain text span in the row (no test id, no buttons inside). */
+[data-testid^="channel-"] > span:not([data-testid]):not(:has(button)) {
   flex: 0 0 5.5rem;
   width: 5.5rem;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
-[data-testid^="channel-"] > span:nth-child(2) {
-  flex: 1 1 auto;
+/* Name: the plain span right after the number; fills the row. */
+[data-testid^="channel-"] > span:not([data-testid]):not(:has(button)) + span:not([data-testid]):not(:has(button)) {
+  flex: 1 1 0;
+  width: auto;
   min-width: 0;
+  color: var(--text);
+  text-align: left;
+  font-variant-numeric: normal;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 [data-testid^="channel-"] > span:has([data-testid^="menu-"]) {
+  flex: 0 0 auto;
   margin-left: auto;
 }
 
@@ -475,9 +494,18 @@ input[aria-invalid="true"] {
   min-width: 0;
 }
 
+[data-testid="RegionCard"] > * {
+  flex: 1 1 100%;
+}
+
+[data-testid="RegionCard"] > button {
+  flex: 0 0 auto;
+}
+
 [data-testid="RegionCard"] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
   padding: 10px;
   background: var(--region-bg);
