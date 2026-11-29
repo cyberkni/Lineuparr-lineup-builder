@@ -505,6 +505,28 @@ Wave 5 merged to `main` at `c491c65`. These override the spec and earlier cards 
   - Returned twice: the first time for the `+` selector, the cramped station table, the RuleEditor wrap at
     375 px, and to split `reloadData` into its own commit; the second time for Rule 1's controls wrapping
     differently at 1280.
+- **GitHub Pages is live (2026-11-29)** at `https://cyberkni.github.io/Lineuparr-lineup-builder/`. The owner
+  enabled Pages, and rerunning the `d1941b8` Pages run deployed it. It was smoke-tested in Chromium against
+  the real network:
+  - Assets load under `/Lineuparr-lineup-builder/`, and the start screen lists every base. The browser
+    reaches `api.github.com`; only the sandbox's own tools are refused.
+  - On All 11743, `board` measured 52 ms. 07036 resolves to New York (501), and the download is valid
+    (source `…@5dddd1c; regions 07036; iptv-org 2026-11-29`).
+  - Requests went only to `cyberkni.github.io`, `api.github.com`, `raw.githubusercontent.com` and
+    `iptv-org.github.io`. The only console error is a `/favicon.ico` 404 at the domain root.
+  - **Lighthouse 12.8.2 on Pages:**
+
+    | | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Desktop | 98 | 100 | 96 | 90 | 1.2 s | 0 |
+    | Mobile | 91 | 100 | 96 | 90 | 3.1 s | 0.104 |
+
+    Best practices loses points for the favicon 404, and SEO for having no `<meta name="description">`.
+    Mobile CLS comes from the base list arriving after first paint.
+  - **Upstream drift that the canary will report:** live iptv-org (2026-11-29) has a new kept station,
+    **WLNY-TV**, with no network. The regions journey's picks therefore give 9 stations, not 8, and the
+    `LIVE=1` regions journey will fail. The default PBS dedupe pick is now **WEDW**, not WNET. The fix (a
+    corrections entry or a changed expected set) is a bug-fix task, which is out of LB-54's scope.
 - **Flake watch:** the offline board journey once passed only on retry on `main` under `CI=1` (seen by
   LB-54). It hasn't recurred in later runs, here or in CI.
 - **Checkpoint after Wave 5 (built app via `vite preview`, all upstream routed to fixtures, one worker).**
@@ -780,8 +802,8 @@ asks for it under "Blocked / contract change needed".
   - e2e 18 passed with 1 skipped, and a perf median of 78 ms.
 
   LB-52 was returned twice (see *Wave 5 findings*); LB-55 and LB-54 passed first time. On GitHub, CI
-  (with `gate`) and Docker are green for `ea80b41`, `e28ee5b` and `c491c65`, and Pages still waits on the
-  repo setting. The canary hasn't run yet; the first scheduled run is 07:41 UTC. The checkpoint after
+  (with `gate`) and Docker are green for `ea80b41`, `e28ee5b` and `c491c65`. Pages has deployed since the owner
+  enabled it (see *Wave 5 findings*). The canary hasn't run yet; the first scheduled run is 07:41 UTC. The checkpoint after
   Wave 5 passed (see *Wave 5 findings*).
 - **Who merges:** an orchestrator verifies each task branch and merges it; implementing agents stop at a
   green, committed branch (see AGENT_BRIEF).
