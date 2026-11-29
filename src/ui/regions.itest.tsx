@@ -8,6 +8,7 @@ import type { Corrections, Recipe } from "../core/types.ts";
 import { source } from "../test/msw/fixtures.ts";
 import { server } from "../test/msw/server.ts";
 import { resetStore, setClock, useStore } from "../state/store.ts";
+import { LineupBoard } from "./LineupBoard.tsx";
 import { RegionsDrawer } from "./RegionsDrawer.tsx";
 import { REPORT_ISSUE_URL } from "./RegionCard.tsx";
 
@@ -149,22 +150,30 @@ describe("RegionsDrawer", () => {
   });
 
   it("opts in a WPIX subchannel and the exported lineup gets it", async () => {
-    // LineupBoard is still a placeholder on this base, so assert on the derived export instead.
     const user = userEvent.setup();
     await openApp();
     useStore.getState().addRegion("07036");
-    render(<RegionsDrawer />);
+    render(
+      <>
+        <LineupBoard />
+        <RegionsDrawer />
+      </>,
+    );
+    const boardRow = () =>
+      screen.queryByTestId(`channel-${regions()[0]!.category}-WPIX Antenna TV`);
 
     const names = () =>
       Object.values(useStore.getState().derived.exported!.categories)
         .flat()
         .map((c) => c.name);
     expect(names()).not.toContain("WPIX Antenna TV");
+    expect(boardRow()).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Subchannels of WPIX" }));
     await user.click(screen.getByRole("checkbox", { name: "WPIX Antenna TV" }));
     expect(regions()[0]!.includeSubchannels).toContain("WPIX/AntennaTV.us");
     expect(names()).toContain("WPIX Antenna TV");
+    expect(boardRow()).toBeInTheDocument();
   });
 
   it("offers a market override for an unknown zip", async () => {
