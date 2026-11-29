@@ -61,7 +61,7 @@ describe("BasePicker", () => {
     const select = await pickerSelect();
     await userEvent.selectOptions(select, ALL);
     expect(confirm).toHaveBeenCalledWith(
-      "Replay 1 edits on the new base? Edits that no longer fit will be listed under Needs attention.",
+      "Replay 1 edit on the new base? Edits that no longer fit will be listed under Needs attention.",
     );
     expect(useStore.getState().recipe?.base).toMatchObject({
       path: "Lineuparr/US_Verizon-FIOS_lineup.json",

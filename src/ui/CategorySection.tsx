@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
 import type { DragData } from "./dnd/index.ts";
+import { plural } from "./states/format.ts";
 
 type Props = {
   name: string;
@@ -13,6 +14,8 @@ type Props = {
   /** Set while a drag is over this category. */
   drop: "ok" | "refused" | null;
   total: number;
+  /** Rows come from a virtualized list that brings its own scroll wrapper. */
+  virtual?: boolean;
   /** Rows matching the search; `null` while no search is active. */
   matches: number | null;
   collapsed: boolean;
@@ -43,10 +46,10 @@ export function CategorySection(p: Props) {
   };
   const count =
     p.matches === null
-      ? `${p.total} channels`
+      ? plural(p.total, "channel")
       : p.matches === 0
         ? "0 matches"
-        : `${p.matches} of ${p.total} channels`;
+        : `${p.matches} of ${plural(p.total, "channel")}`;
   const open = !p.collapsed;
   const drag = useDraggable({
     id: `cat:${p.name}`,
@@ -150,7 +153,7 @@ export function CategorySection(p: Props) {
           </>
         )}
       </header>
-      {open && <ul>{p.children}</ul>}
+      {open && (p.virtual === true ? p.children : <ul>{p.children}</ul>)}
     </section>
   );
 }

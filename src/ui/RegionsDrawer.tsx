@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useStore } from "../state/store.ts";
 import { MarketSelect, RegionCard } from "./RegionCard.tsx";
+import { formatAge } from "./states/format.ts";
 
 const ZIP_RE = /^\d{5}$/;
 
@@ -72,6 +73,7 @@ export function RegionsDrawer() {
   const recipe = useStore((s) => s.recipe);
   const lineup = useStore((s) => s.derived.lineup);
   const setRegionPlacement = useStore((s) => s.setRegionPlacement);
+  const iptv = useStore((s) => s.iptv);
   const [adding, setAdding] = useState(false);
 
   const regions = recipe?.regions ?? [];
@@ -83,6 +85,9 @@ export function RegionsDrawer() {
   return (
     <section data-testid="RegionsDrawer" aria-label="Regions">
       <h2>Regions</h2>
+      {iptv?.offline === true && (
+        <p role="status">{`Station data is from ${formatAge(iptv.fetchedAt, Date.now())} ago (offline)`}</p>
+      )}
       {recipe !== null && (
         <label>
           Placement{" "}

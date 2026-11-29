@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import {
   DndContext,
   KeyboardSensor,
@@ -20,6 +20,8 @@ import { BulkBar } from "./BulkBar.tsx";
 import { CategorySection } from "./CategorySection.tsx";
 import { ChannelRow, type Target } from "./ChannelRow.tsx";
 import { SearchBox } from "./SearchBox.tsx";
+import { EmptyState, markBoardReady } from "./states/index.tsx";
+import { VIRTUAL_THRESHOLD, VirtualRows } from "./VirtualRows.tsx";
 import {
   collisionDetection,
   coordinateGetter,
@@ -106,6 +108,11 @@ export function LineupBoard() {
   const allNames = entries.map((e) => e.name);
   const spanish = base.filter((c) => SPANISH.test(c.name)).map((c) => c.name);
   const q = query.trim().toLowerCase();
+
+  // Close the `board` performance measure once the board has committed with new base data.
+  useLayoutEffect(() => {
+    markBoardReady();
+  }, [derived.lineup]);
 
   // Row indexes are positions in the current lineup and search results: any change drops the selection.
   useEffect(() => setSel(EMPTY_SELECTION), [derived.lineup, q]);
@@ -281,10 +288,40 @@ export function LineupBoard() {
         onDragEnd={onDragEnd}
         onDragCancel={() => setDrag(null)}
       >
+        {entries.length === 0 && (
+          <EmptyState
+            title="This lineup has no categories yet."
+            hint="Use + Add category to start one, or pick a different base lineup."
+          />
+        )}
         {entries.map((e) => {
           const isRegion = e.regionId !== null;
           const baseIndex = base.findIndex((c) => c.name === e.name);
-          const shown = e.channels.filter(matchesQuery);
+          const shown = e.channels.flatMap((c, index) => (matchesQuery(c) ? [{ c, index }] : []));
+          const virtual = shown.length > VIRTUAL_THRESHOLD;
+          const renderRow = (c: Channel, index: number, top?: number): ReactNode => {
+            const id: RowId = { cat: e.name, index };
+            return (
+              <ChannelRow
+                key={top === undefined ? `${c.name}:${index}` : index}
+                cat={e.name}
+                index={index}
+                channel={c}
+                top={top}
+                selected={isSelected(sel, id)}
+                dragging={drag?.kind === "row" && drag.keys.has(rowKey(id))}
+                onSelect={(mods) => setSel((s) => clickRow(s, id, mods, visibleIdx))}
+                readOnly={isRegion}
+                targets={targets}
+                dupCount={counts.get(c.name) ?? 1}
+                highlighted={highlight === c.name}
+                onToggleHighlight={() => setHighlight((h) => (h === c.name ? null : c.name))}
+                onMove={(to) => apply({ op: "moveChannel", ch: refOf(e.name, c), to })}
+                onCopy={(to) => apply({ op: "copyChannel", ch: refOf(e.name, c), to })}
+                onRemove={() => apply({ op: "removeChannel", ch: refOf(e.name, c) })}
+              />
+            );
+          };
           return (
             <CategorySection
               key={`${isRegion ? "r" : "b"}:${e.regionId ?? e.name}`}
@@ -298,6 +335,7 @@ export function LineupBoard() {
                 drag !== null && drag.overCat === e.name ? (drag.refused ? "refused" : "ok") : null
               }
               total={e.channels.length}
+              virtual={virtual}
               matches={q === "" ? null : shown.length}
               collapsed={q !== "" ? shown.length === 0 : collapsed.has(e.name)}
               canMoveUp={baseIndex > 0}
@@ -307,29 +345,19 @@ export function LineupBoard() {
               onDelete={() => setDialog({ kind: "delete", name: e.name })}
               onToggle={() => toggle(e.name)}
             >
-              {shown.map((c, i) => {
-                const index = e.channels.indexOf(c);
-                const id: RowId = { cat: e.name, index };
-                return (
-                  <ChannelRow
-                    key={`${c.name}:${i}`}
-                    cat={e.name}
-                    index={index}
-                    channel={c}
-                    selected={isSelected(sel, id)}
-                    dragging={drag?.kind === "row" && drag.keys.has(rowKey(id))}
-                    onSelect={(mods) => setSel((s) => clickRow(s, id, mods, visibleIdx))}
-                    readOnly={isRegion}
-                    targets={targets}
-                    dupCount={counts.get(c.name) ?? 1}
-                    highlighted={highlight === c.name}
-                    onToggleHighlight={() => setHighlight((h) => (h === c.name ? null : c.name))}
-                    onMove={(to) => apply({ op: "moveChannel", ch: refOf(e.name, c), to })}
-                    onCopy={(to) => apply({ op: "copyChannel", ch: refOf(e.name, c), to })}
-                    onRemove={() => apply({ op: "removeChannel", ch: refOf(e.name, c) })}
-                  />
-                );
-              })}
+              {virtual ? (
+                <VirtualRows
+                  count={shown.length}
+                  pinned={
+                    drag?.kind === "row"
+                      ? shown.flatMap((r, i) => (drag.keys.has(rowKey({ cat: e.name, index: r.index })) ? [i] : []))
+                      : []
+                  }
+                  render={(i, top) => renderRow(shown[i]!.c, shown[i]!.index, top)}
+                />
+              ) : (
+                shown.map((r) => renderRow(r.c, r.index))
+              )}
             </CategorySection>
           );
         })}

@@ -1,6 +1,8 @@
-import { useEffect, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { listBaseLineups, type BaseListing } from "../data/sources.ts";
+import type { BaseRef } from "../core/types.ts";
 import { useStore } from "../state/store.ts";
+import { ErrorState, Loading } from "./states/index.tsx";
 
 const REPO = "PiratesIRC/Dispatcharr-Lineuparr-Plugin" as const;
 
@@ -19,6 +21,20 @@ export function StartScreen() {
   const [listing, setListing] = useState<BaseListing[] | null>(null);
   const [listError, setListError] = useState<string | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [starting, setStarting] = useState<BaseRef | null>(null);
+  const storeError = useStore((s) => s.error);
+
+  const lastStart = useRef<BaseRef | null>(null);
+  const start = (ref: BaseRef): void => {
+    lastStart.current = ref;
+    setStarting(ref);
+    void startFromBase(ref).finally(() => setStarting(null));
+  };
+  const enterUrl = (): void => {
+    const url = window.prompt("URL of a Lineuparr lineup JSON file");
+    if (url && url.trim()) start({ kind: "url", url: url.trim() });
+  };
 
   const showCards = status !== "loading" && status !== "error";
 
@@ -38,12 +54,12 @@ export function StartScreen() {
     return () => {
       cancelled = true;
     };
-  }, [showCards]);
+  }, [showCards, attempt]);
 
   if (status === "loading") {
     return (
       <section data-testid="StartScreen">
-        <p>Loading…</p>
+        <Loading />
       </section>
     );
   }
@@ -51,10 +67,12 @@ export function StartScreen() {
   if (status === "error") {
     return (
       <section data-testid="StartScreen">
-        <p role="alert">{error ?? "Something went wrong."}</p>
-        <button type="button" onClick={() => void init({ search: "" })}>
-          Start over
-        </button>
+        <ErrorState
+          message={error ?? "Something went wrong."}
+          hint="Start over to open the start screen again."
+          retryLabel="Start over"
+          onRetry={() => void init({ search: "" })}
+        />
       </section>
     );
   }
@@ -67,16 +85,39 @@ export function StartScreen() {
     setImportError(result.ok ? null : result.error);
   };
 
+  if (starting !== null) {
+    return (
+      <section data-testid="StartScreen">
+        <Loading label="Loading the base lineup…" />
+      </section>
+    );
+  }
+
   return (
     <section data-testid="StartScreen">
       <h1>Lineup Builder</h1>
       <div>
         <article aria-labelledby="start-from-base">
           <h2 id="start-from-base">Start from a base lineup</h2>
+          {storeError !== undefined && lastStart.current !== null && (
+            <ErrorState
+              message={storeError}
+              hint="Retry, or pick another base lineup."
+              onRetry={() => start(lastStart.current!)}
+            />
+          )}
           {listError !== null ? (
-            <p role="alert">{listError}</p>
+            <ErrorState
+              message={`Could not list base lineups: ${listError}`}
+              hint="Check your connection and retry, or paste the address of a lineup file."
+              onRetry={() => setAttempt((n) => n + 1)}
+            >
+              <button type="button" onClick={enterUrl}>
+                Enter a URL instead
+              </button>
+            </ErrorState>
           ) : listing === null ? (
-            <p>Loading base lineups…</p>
+            <Loading label="Loading base lineups…" />
           ) : (
             <ul>
               {listing.map((item) => (
@@ -84,7 +125,7 @@ export function StartScreen() {
                   <button
                     type="button"
                     onClick={() =>
-                      void startFromBase({
+                      start({
                         kind: "repo",
                         repo: REPO,
                         path: item.path,

@@ -241,9 +241,9 @@ describe("RegionsDrawer", () => {
     await openApp();
     useStore.getState().addRegion("07036");
     const iptv = useStore.getState().iptv!;
-    useStore.setState({ iptv: { ...iptv, offline: true } });
+    useStore.setState({ iptv: { ...iptv, offline: true, fetchedAt: Date.now() - 3 * 24 * 3600 * 1000 } });
     render(<RegionsDrawer />);
-    expect(screen.getByText("Using cached station data")).toBeInTheDocument();
+    expect(screen.getByText("Station data is from 3 d ago (offline)")).toBeInTheDocument();
   });
 
   it("sets region placement", async () => {

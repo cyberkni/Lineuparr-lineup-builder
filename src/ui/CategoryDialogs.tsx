@@ -94,7 +94,7 @@ export function DeleteCategoryDialog({
           checked={mode === "delete"}
           onChange={() => setMode("delete")}
         />
-        {`Delete ${count} channels`}
+        {`Delete ${count === 1 ? "1 channel" : `${count} channels`}`}
       </label>
       <label>
         <input

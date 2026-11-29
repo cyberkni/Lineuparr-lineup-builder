@@ -328,10 +328,6 @@ input[aria-invalid="true"] {
   border-bottom: 1px solid var(--border);
 }
 
-[data-testid^="channel-"]:last-child {
-  border-bottom: 0;
-}
-
 [data-testid^="channel-"] {
   user-select: none;
 }
@@ -344,22 +340,20 @@ button[aria-label^="Drag "] {
   user-select: none;
 }
 
-/* Number: first plain text span in the row (no test id, no buttons inside). */
-[data-testid^="channel-"] > span:not([data-testid]):not(:has(button)) {
+/* Number: the <data> element. */
+[data-testid^="channel-"] > data {
   flex: 0 0 5.5rem;
   width: 5.5rem;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
-/* Name: the plain span right after the number; fills the row. */
-[data-testid^="channel-"] > span:not([data-testid]):not(:has(button)) + span:not([data-testid]):not(:has(button)) {
+/* Name: the plain span (no test id, no buttons inside); fills the row. */
+[data-testid^="channel-"] > span:not([data-testid]):not(:has(button)) {
   flex: 1 1 0;
-  width: auto;
   min-width: 0;
   color: var(--text);
   text-align: left;
-  font-variant-numeric: normal;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -518,12 +512,69 @@ button[aria-label^="Drag "] {
   justify-self: start;
 }
 
-[data-testid="RuleEditor"],
+[data-testid="RuleEditor"] {
+  display: grid;
+  gap: 8px;
+}
+
+[data-testid="RuleEditor"] h4 {
+  margin: 0;
+}
+
+[data-testid="RuleEditor"] p {
+  margin: 0;
+}
+
+[data-testid="RuleEditor"] ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-testid="RuleEditor"] > div,
+[data-testid="RuleEditor"] [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
 [data-testid="RuleRow"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+[data-testid="RuleRow"] > span {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-testid="RuleRow"] input[type="text"] {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  [data-testid="RuleRow"] {
+    gap: 6px 4px;
+  }
+
+  /* Same three lines for every rule: handle, label, action, field / value / reorder and remove. */
+  [data-testid="RuleRow"] input[type="text"] {
+    flex: 1 1 100%;
+  }
+}
+
+[data-testid="RuleRow"] button {
+  padding: 0.1rem 0.5rem;
 }
 
 [data-testid="ZipResult"] {
@@ -543,10 +594,167 @@ button[aria-label^="Drag "] {
 
 [data-testid="StationTable"] th,
 [data-testid="StationTable"] td {
-  padding: 2px 6px;
+  padding: 3px 5px;
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   border-bottom: 1px solid var(--border);
+}
+
+[data-testid="StationTable"] thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Callsign on one line; the display name sits under it instead of widening the column. */
+[data-testid="StationTable"] tbody th {
+  white-space: nowrap;
+}
+
+[data-testid="StationTable"] tbody th span {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+[data-testid="StationTable"] td:has(button) {
+  min-width: 8.5rem;
+}
+
+[data-testid="StationTable"] td button {
+  display: block;
+  margin: 2px 0 0;
+  padding: 0 0.4rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+[data-testid="StationTable"] input[type="checkbox"],
+[data-testid="StationTable"] input[type="radio"] {
+  margin: 0;
+}
+
+/* Narrow screens: one row per station, checkbox / callsign / pick on the first line and
+   network, language and status beneath it. */
+@media (max-width: 560px) {
+  [data-testid="StationTable"] thead {
+    display: none;
+  }
+
+  [data-testid="StationTable"] tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  [data-testid="StationTable"] tbody tr::after {
+    content: "";
+    flex: 0 0 100%;
+    order: 2;
+  }
+
+  [data-testid="StationTable"] tbody th,
+  [data-testid="StationTable"] tbody td {
+    padding: 1px 0;
+    border-bottom: 0;
+    order: 3;
+  }
+
+  [data-testid="StationTable"] tbody td:empty {
+    display: none;
+  }
+
+  [data-testid="StationTable"] tbody th span {
+    display: inline;
+  }
+
+  [data-testid="StationTable"] tbody td:has(button) {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  [data-testid="StationTable"] tbody td button {
+    display: inline-block;
+    margin-left: 6px;
+  }
+
+  [data-testid="StationTable"] tbody td:has(input[type="checkbox"]) {
+    order: 0;
+  }
+
+  [data-testid="StationTable"] tbody th {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  [data-testid="StationTable"] tbody td:has(input[type="radio"]) {
+    order: 1;
+  }
+
+  [data-testid="StationTable"] tbody td {
+    color: var(--muted);
+  }
+
+  [data-testid="StationTable"] tbody td:has(input) {
+    color: var(--text);
+  }
+}
+
+/* ---------- States ---------- */
+[data-testid="ErrorState"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  background: var(--error-soft);
+  border: 1px solid var(--error);
+  border-radius: var(--radius);
+}
+
+[data-testid="ErrorState"] p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+[data-testid="EmptyState"] {
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+[data-testid="EmptyState"] p {
+  margin: 2px 0;
+}
+
+/* An empty or collapsed category is just its header. */
+[data-testid^="category-"] > ul:empty {
+  display: none;
+}
+
+/* Long categories scroll inside a fixed window; rows are absolutely positioned by the virtualizer. */
+[data-testid^="category-"] > div {
+  max-height: 28rem;
+  margin-top: 6px;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+}
+
+[data-testid^="category-"] > div > ul {
+  position: relative;
+  margin: 0;
+}
+
+[data-testid^="category-"] > div > ul > [data-testid^="channel-"] {
+  height: 34px;
+  min-height: 0;
 }
 
 /* ---------- Dialogs ---------- */
@@ -561,11 +769,12 @@ button[aria-label^="Drag "] {
 
 [role="dialog"] {
   width: min(560px, calc(100vw - 32px));
-  max-width: 560px !important;
+  max-width: 560px;
   max-height: calc(100vh - 32px);
+  padding: 16px;
   overflow: auto;
-  background: var(--surface) !important;
-  color: var(--text) !important;
+  background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -623,7 +832,7 @@ button[aria-label^="Drag "] {
 
 @media (min-width: 1024px) {
   .app-body {
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
   }
 
   [data-testid="TopBar"] {

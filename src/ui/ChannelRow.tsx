@@ -25,6 +25,8 @@ type Props = {
   onMove: (to: string) => void;
   onCopy: (to: string) => void;
   onRemove: () => void;
+  /** Set by a virtualized list: the row's absolute offset (px) inside the list. */
+  top?: number;
 };
 
 export function ChannelRow(p: Props) {
@@ -59,11 +61,16 @@ export function ChannelRow(p: Props) {
       data-highlighted={p.highlighted ? "true" : "false"}
       data-selected={p.selected ? "true" : "false"}
       data-dragging={p.dragging ? "true" : "false"}
-      style={
-        drag.transform
-          ? { transform: CSS.Translate.toString(drag.transform), position: "relative", zIndex: 1 }
-          : undefined
-      }
+      style={{
+        ...(p.top !== undefined ? { position: "absolute", top: p.top, left: 0, right: 0 } : {}),
+        ...(drag.transform
+          ? {
+              transform: CSS.Translate.toString(drag.transform),
+              position: p.top !== undefined ? "absolute" : "relative",
+              zIndex: 1,
+            }
+          : {}),
+      }}
       onClick={onClick}
       {...(p.readOnly ? {} : drag.listeners)}
     >
@@ -78,7 +85,7 @@ export function ChannelRow(p: Props) {
           ⠿
         </button>
       )}{" "}
-      <span>{String(channel.number)}</span> <span>{channel.name}</span>
+      <data value={String(channel.number)}>{String(channel.number)}</data> <span>{channel.name}</span>
       {aliases > 0 && (
         <span data-testid={`aliases-${id}`} title={`${aliases} aliases`}>
           {aliases}

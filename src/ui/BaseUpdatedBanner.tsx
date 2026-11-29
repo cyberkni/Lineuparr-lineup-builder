@@ -1,4 +1,5 @@
 import { useStore } from "../state/store.ts";
+import { plural } from "./states/format.ts";
 
 const short = (sha: string | undefined): string => (sha ?? "").slice(0, 7);
 
@@ -25,7 +26,8 @@ export function BaseUpdatedBanner() {
       <p>
         The base lineup changed upstream ({short(recipe.base.kind === "repo" ? recipe.base.sha : undefined)}{" "}
         → {short(latestSha)}). Your edits were replayed on the new version.
-        {staleCount > 0 && ` ${staleCount} edits need attention.`}
+        {staleCount > 0 &&
+          ` ${plural(staleCount, "edit")} ${staleCount === 1 ? "needs" : "need"} attention.`}
       </p>
       <button type="button" onClick={() => void acceptBaseUpdate()}>
         Keep new version

@@ -57,17 +57,7 @@ export function Modal({
     }
   };
   return (
-    <div
-      className="modal-backdrop"
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "rgba(0,0,0,0.4)",
-        display: "grid",
-        placeItems: "center",
-        zIndex: 100,
-      }}
-    >
+    <div className="modal-backdrop">
       <div
         ref={ref}
         role="dialog"
@@ -75,7 +65,6 @@ export function Modal({
         aria-label={label}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        style={{ background: "Canvas", color: "CanvasText", padding: "1rem", maxWidth: "36rem", width: "90vw", maxHeight: "80vh", overflow: "auto", borderRadius: 8 }}
       >
         {children}
       </div>

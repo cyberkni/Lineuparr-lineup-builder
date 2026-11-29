@@ -2,6 +2,7 @@ import type { Region } from "../core/types.ts";
 import type { RegionResult } from "../core/regions/types.ts";
 import { useStore } from "../state/store.ts";
 import { RuleEditor } from "./RuleEditor.tsx";
+import { ErrorState, Loading } from "./states/index.tsx";
 import { StationTable } from "./StationTable.tsx";
 
 /** Where "report a missing station" links go. */
@@ -76,6 +77,7 @@ export function RegionCard({
   const updateRegion = useStore((s) => s.updateRegion);
   const removeRegion = useStore((s) => s.removeRegion);
   const moveRegion = useStore((s) => s.moveRegion);
+  const reloadData = useStore((s) => s.reloadData);
 
   const labelOf = (id: string) => regions?.find((r) => r.id === id)?.category ?? id;
   const warnings = overlaps
@@ -88,11 +90,27 @@ export function RegionCard({
 
   let body;
   if (staticData === null) {
-    body = <p>{staticError ? `Market data failed to load: ${staticError}` : "Loading market data…"}</p>;
+    body = staticError ? (
+      <ErrorState
+        message={`Market data failed to load: ${staticError}`}
+        hint="Check your connection and retry. The board still works without regions."
+        onRetry={() => void reloadData()}
+      />
+    ) : (
+      <Loading label="Loading market data…" />
+    );
   } else if (iptv === null) {
-    body = <p>{iptvError ? `Station data failed to load: ${iptvError}` : "Loading station data…"}</p>;
+    body = iptvError ? (
+      <ErrorState
+        message={`Station data failed to load: ${iptvError}`}
+        hint="Check your connection and retry. The board still works without regions."
+        onRetry={() => void reloadData()}
+      />
+    ) : (
+      <Loading label="Loading station data…" />
+    );
   } else if (result === undefined) {
-    body = <p>Loading stations…</p>;
+    body = <Loading label="Loading stations…" />;
   } else if (result.error === "unknown-zip") {
     body = (
       <div>
@@ -120,7 +138,6 @@ export function RegionCard({
       <header>
         <h3>{market ?? `Zip ${region.zip}`}</h3>
         <p>Zip {region.zip}</p>
-        {iptv?.offline && <p>Using cached station data</p>}
       </header>
       {warnings.map((w) => (
         <p key={w} role="alert">

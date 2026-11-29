@@ -1,15 +1,6 @@
 import { useStore } from "../state/store.ts";
+import { formatAge, plural } from "./states/format.ts";
 
-const HOUR = 60 * 60 * 1000;
-const DAY = 24 * HOUR;
-
-/** Age of the iptv-org cache: `<1 h`, `N h` under a day, then `N d`. */
-function formatAge(fetchedAt: number, now: number): string {
-  const ms = Math.max(0, now - fetchedAt);
-  if (ms < HOUR) return "<1 h";
-  if (ms < DAY) return `${Math.floor(ms / HOUR)} h`;
-  return `${Math.floor(ms / DAY)} d`;
-}
 
 function scrollToAttention(): void {
   const el = document.getElementById("needs-attention");
@@ -38,7 +29,7 @@ export function StatusChips() {
       {baseUpdated && <span className="chip">Base updated upstream</span>}
       {staleCount > 0 && (
         <button type="button" className="chip" onClick={scrollToAttention}>
-          {staleCount} stale ops
+          {plural(staleCount, "stale op")}
         </button>
       )}
       {iptv !== null && (

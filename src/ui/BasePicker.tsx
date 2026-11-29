@@ -3,6 +3,7 @@ import { LineupSchema } from "../core/schemas.ts";
 import type { BaseRef } from "../core/types.ts";
 import { type BaseListing, listBaseLineups } from "../data/sources.ts";
 import { useStore } from "../state/store.ts";
+import { ErrorState, plural } from "./states/index.tsx";
 
 const CURRENT = "__current";
 const FROM_URL = "__url";
@@ -28,11 +29,17 @@ export function BasePicker() {
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  const [attempt, setAttempt] = useState(0);
+  const storeError = useStore((s) => s.error);
+  const [lastRef, setLastRef] = useState<BaseRef | null>(null);
+
   useEffect(() => {
     let cancelled = false;
     listBaseLineups().then(
       (items) => {
-        if (!cancelled) setListing(items);
+        if (cancelled) return;
+        setListing(items);
+        setListError(null);
       },
       (e: unknown) => {
         if (!cancelled) setListError(e instanceof Error ? e.message : String(e));
@@ -41,7 +48,7 @@ export function BasePicker() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [attempt]);
 
   const ref = recipe?.base;
   const opCount = recipe?.ops.length ?? 0;
@@ -49,19 +56,24 @@ export function BasePicker() {
   const apply = (next: BaseRef) => {
     if (opCount > 0) {
       const ok = window.confirm(
-        `Replay ${opCount} edits on the new base? Edits that no longer fit will be listed under Needs attention.`,
+        `Replay ${plural(opCount, "edit")} on the new base? Edits that no longer fit will be listed under Needs attention.`,
       );
       if (!ok) return;
     }
     setError(null);
+    setLastRef(next);
     void changeBase(next);
+  };
+
+  const enterUrl = () => {
+    const url = window.prompt("URL of a Lineuparr lineup JSON file");
+    if (url && url.trim()) apply({ kind: "url", url: url.trim() });
   };
 
   const onSelect = (value: string) => {
     if (value === CURRENT) return;
     if (value === FROM_URL) {
-      const url = window.prompt("URL of a Lineuparr lineup JSON file");
-      if (url && url.trim()) apply({ kind: "url", url: url.trim() });
+      enterUrl();
       return;
     }
     if (value === UPLOAD) {
@@ -127,10 +139,27 @@ export function BasePicker() {
         <span aria-label="Current base">
           {" "}
           {base.package ?? "Unnamed"}
-          {base.date ? ` · ${base.date}` : ""} · {channelCount} channels
+          {base.date ? ` · ${base.date}` : ""} · {plural(channelCount, "channel")}
         </span>
       )}
-      {listError && <span role="status"> Could not list base lineups: {listError}</span>}
+      {listError !== null && (
+        <ErrorState
+          message={`Could not list base lineups: ${listError}`}
+          hint="Check your connection and retry, or paste the address of a lineup file."
+          onRetry={() => setAttempt((n) => n + 1)}
+        >
+          <button type="button" onClick={enterUrl}>
+            Enter a URL instead
+          </button>
+        </ErrorState>
+      )}
+      {storeError !== undefined && recipe !== null && (
+        <ErrorState
+          message={`Could not load that base lineup: ${storeError}`}
+          hint="Your edits are unchanged. Retry, or choose another base."
+          {...(lastRef !== null ? { onRetry: () => void changeBase(lastRef) } : {})}
+        />
+      )}
       {error && <div role="alert">{error}</div>}
     </div>
   );
