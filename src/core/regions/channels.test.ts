@@ -273,3 +273,78 @@ describe("newRegion", () => {
     expect(r).not.toHaveProperty("dmaOverride");
   });
 });
+
+describe("LB-58: deterministic tie-breaks and fallbacks", () => {
+  const names = (rows: StationRow[]) => regionChannels(rows, region()).map((c) => c.name);
+
+  it("orders stations sharing a callsign by display, in either input order", () => {
+    const a = station({ callsign: "WXYZ", display: "WXYZ-CD" });
+    const b = station({ callsign: "WXYZ", display: "WXYZ-TV" });
+    expect(names([kept(b), kept(a)])).toEqual(["WXYZ-CD", "WXYZ-TV"]);
+    expect(names([kept(a), kept(b)])).toEqual(["WXYZ-CD", "WXYZ-TV"]);
+  });
+
+  it("breaks a callsign and display tie by network, null first", () => {
+    const none = station({ callsign: "WXYZ" });
+    const abc = station({ callsign: "WXYZ", network: "ABC" });
+    expect(names([kept(abc), kept(none)])).toEqual(["WXYZ", "WXYZ (ABC)"]);
+    expect(names([kept(none), kept(abc)])).toEqual(["WXYZ", "WXYZ (ABC)"]);
+  });
+
+  it("breaks a full tie by primary feed key, no primary first", () => {
+    const sub = feed({ channelId: "Sub.us", name: "Sub", key: "WXYZ/Sub.us" });
+    const bare = station({ callsign: "WXYZ", subchannels: [sub] });
+    const withPrimary = station({
+      callsign: "WXYZ",
+      primary: feed({ channelId: "WXYZ.us", name: "WXYZ", key: "WXYZ/WXYZ.us" }),
+    });
+    const r = region({ includeSubchannels: ["WXYZ/Sub.us"] });
+    const order = (rows: StationRow[]) => regionChannels(rows, r).map((c) => `${c.number} ${c.name}`);
+    const expected = ["2000 WXYZ", "2001 WXYZ Sub", "2002 WXYZ"];
+    expect(order([kept(withPrimary), kept(bare)])).toEqual(expected);
+    expect(order([kept(bare), kept(withPrimary)])).toEqual(expected);
+  });
+
+  it("findNumberOverlaps: same-id blocks and several base numbers give a stable order", () => {
+    const blocks = [
+      { id: "x", start: 2100, count: 50 },
+      { id: "x", start: 2000, count: 200 },
+      { id: "w", start: 2150, count: 10 },
+    ];
+    const expected = [
+      { a: "w", b: "x", from: 2150, to: 2159 },
+      { a: "x", b: "base", from: 2001, to: 2120 },
+      { a: "x", b: "base", from: 2120, to: 2120 },
+      { a: "x", b: "x", from: 2100, to: 2149 },
+    ];
+    expect(findNumberOverlaps(blocks, [2120, 2005, 2001])).toEqual(expected);
+    expect(findNumberOverlaps([...blocks].reverse(), [2001, 2120, 2005])).toEqual(expected);
+  });
+
+  it("findNumberOverlaps: same id and start fall back to the end of the block", () => {
+    const blocks = [
+      { id: "x", start: 2000, count: 100 },
+      { id: "x", start: 2000, count: 50 },
+    ];
+    const expected = [
+      { a: "x", b: "base", from: 2010, to: 2010 },
+      { a: "x", b: "base", from: 2010, to: 2010 },
+      { a: "x", b: "x", from: 2000, to: 2049 },
+    ];
+    expect(findNumberOverlaps(blocks, [2010])).toEqual(expected);
+    expect(findNumberOverlaps([...blocks].reverse(), [2010])).toEqual(expected);
+  });
+
+  it("newRegion falls back to the zip id when the DMA name has no letters or digits", () => {
+    const r = newRegion("10001", { existing: [], baseNumbers: [], dmaName: "—" });
+    expect(r.id).toBe("zip-10001");
+    // Only the id is slugged; the category keeps the DMA's short name as given.
+    expect(r.category).toBe("Local – —");
+  });
+
+  it("newRegion skips a taken -2 suffix", () => {
+    const existing = [region({ id: "denver" }), region({ id: "denver-2", numberStart: 2100 })];
+    const r = newRegion("80205", { existing, baseNumbers: [], dmaName: "Denver" });
+    expect(r.id).toBe("denver-3");
+  });
+});

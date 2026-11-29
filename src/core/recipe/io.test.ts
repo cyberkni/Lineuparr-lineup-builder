@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   AUTOSAVE_KEY,
   loadAutosave,
@@ -310,5 +310,67 @@ describe("recipeUrlFromSearch", () => {
     expect(recipeUrlFromSearch("")).toBeNull();
     expect(recipeUrlFromSearch("?other=https%3A%2F%2Fa.example")).toBeNull();
     expect(recipeUrlFromSearch("?recipe=not-a-url")).toBeNull();
+  });
+});
+
+describe("LB-58: serializer and parser fallbacks", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it("writes unknown top-level keys after the known ones, sorted", () => {
+    const withExtra = { ...sampleRecipe, zeta: 1, alpha: true } as unknown as Recipe;
+    const keys = Object.keys(JSON.parse(serializeRecipe(withExtra)) as object);
+    expect(keys.slice(-2)).toEqual(["alpha", "zeta"]);
+    expect(keys[0]).toBe("schema");
+  });
+
+  it("canonicalizes a non-object meta, a non-array regions list and a non-object region", () => {
+    const odd = (patch: object) => JSON.parse(serializeRecipe({ ...sampleRecipe, ...patch } as Recipe)) as Record<string, unknown>;
+    expect(odd({ meta: null }).meta).toBeNull();
+    expect(odd({ regions: { b: 1, a: 2 } }).regions).toEqual({ a: 2, b: 1 });
+    expect(odd({ regions: ["x"] }).regions).toEqual(["x"]);
+  });
+
+  it("rejects a non-array regions list and a non-object region with a damaged-recipe error", () => {
+    const base = JSON.parse(serializeRecipe(sampleRecipe)) as Record<string, unknown>;
+    for (const regions of ["nope", ["nope"]]) {
+      const res = parseRecipe(JSON.stringify({ ...base, regions }));
+      expect(res.ok).toBe(false);
+      if (!res.ok) expect(res.error).toMatch(/^The recipe is damaged: regions/);
+    }
+  });
+
+  it("reports a non-Error JSON failure by its string value", () => {
+    vi.spyOn(JSON, "parse").mockImplementationOnce(() => {
+      throw "boom";
+    });
+    expect(parseRecipe("{}")).toEqual({ ok: false, error: "This file is not valid JSON (boom)." });
+  });
+
+  it("uses the global localStorage when no storage is passed", () => {
+    const s = fakeStorage();
+    vi.stubGlobal("localStorage", s);
+    saveAutosave(sampleRecipe);
+    expect(s.data.has(AUTOSAVE_KEY)).toBe(true);
+    expect(loadAutosave()).toEqual(sampleRecipe);
+  });
+
+  it("treats a localStorage getter that throws as no storage", () => {
+    const desc = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      get() {
+        throw new Error("SecurityError");
+      },
+    });
+    try {
+      expect(loadAutosave()).toBeNull();
+      expect(() => saveAutosave(sampleRecipe)).not.toThrow();
+    } finally {
+      if (desc) Object.defineProperty(globalThis, "localStorage", desc);
+      else delete (globalThis as { localStorage?: Storage }).localStorage;
+    }
   });
 });

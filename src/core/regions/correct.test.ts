@@ -279,3 +279,75 @@ describe("pickPrimary", () => {
     expect(a[0]?.primary?.channelId).toBe("ABC.us");
   });
 });
+
+describe("LB-58: pickPrimary tie-breaks and fallbacks", () => {
+  const empty: Corrections = { cityDma: {}, stations: {} };
+
+  it("orders feeds sharing a channel id by feed id, in either input order", () => {
+    const a = feed("WAAA", "AntennaTV.us", { feedId: "a", isMain: true, key: "WAAA/a" });
+    const b = feed("WAAA", "AntennaTV.us", { feedId: "b", isMain: true, key: "WAAA/b" });
+    for (const feeds of [
+      [b, a],
+      [a, b],
+    ]) {
+      const s = one(pickPrimary([station("WAAA", feeds)], empty, channels, 501));
+      expect(s.primary?.feedId).toBe("a");
+      expect(s.subchannels.map((f) => f.feedId)).toEqual(["b"]);
+    }
+  });
+
+  it("first channel wins on a duplicate id, and the lowest id wins on a folded-name clash", () => {
+    const list = [
+      ch("CBS2.us", "Cbs "),
+      ch("CBS.us", "CBS", ["news"]),
+      ch("CBS.us", "CBS Duplicate", ["other"]),
+    ];
+    const raw = [station("WAAA", [feed("WAAA", "correction:cbs")])];
+    const s = one(pickPrimary(raw, empty, list, 501));
+    expect(s.primary?.channelId).toBe("CBS.us");
+    expect(s.primary?.key).toBe("WAAA/CBS.us");
+    expect(s.network).toBe("CBS");
+    expect(s.categories).toEqual(["news"]);
+  });
+
+  it("an isMain feed with an unknown channel id has no network or categories", () => {
+    const raw = [station("WAAA", [feed("WAAA", "Unknown.us", { isMain: true })])];
+    const s = one(pickPrimary(raw, empty, channels, 501));
+    expect(s.primary?.channelId).toBe("Unknown.us");
+    expect(s.network).toBeNull();
+    expect(s.categories).toEqual([]);
+  });
+
+  it("a primaryChannel the station lacks falls through to the major-network pick", () => {
+    const c: Corrections = { cityDma: {}, stations: { WAAA: { primaryChannel: "Missing.us" } } };
+    const raw = [station("WAAA", [feed("WAAA", "AntennaTV.us"), feed("WAAA", "ABC.us")])];
+    const s = one(pickPrimary(raw, c, channels, 501));
+    expect(s.primary?.channelId).toBe("ABC.us");
+    expect(s.network).toBe("ABC");
+  });
+
+  it("flagged addFeeds the station lacks are skipped until one matches", () => {
+    const c: Corrections = {
+      cityDma: {},
+      stations: {
+        WAAA: {
+          addFeeds: [
+            { channel: "Missing.us", primary: true },
+            { channel: "AntennaTV.us", primary: true },
+          ],
+        },
+      },
+    };
+    const raw = [station("WAAA", [feed("WAAA", "ABC.us"), feed("WAAA", "AntennaTV.us")])];
+    expect(one(pickPrimary(raw, c, channels, 501)).primary?.channelId).toBe("AntennaTV.us");
+  });
+
+  it("no flagged addFeed present falls back to the major network", () => {
+    const c: Corrections = {
+      cityDma: {},
+      stations: { WAAA: { addFeeds: [{ channel: "Missing.us", primary: true }] } },
+    };
+    const raw = [station("WAAA", [feed("WAAA", "AntennaTV.us"), feed("WAAA", "NBC.us")])];
+    expect(one(pickPrimary(raw, c, channels, 501)).primary?.channelId).toBe("NBC.us");
+  });
+});

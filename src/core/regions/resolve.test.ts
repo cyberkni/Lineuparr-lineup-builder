@@ -217,3 +217,41 @@ describe("determinism", () => {
     }
   });
 });
+
+describe("LB-58: resolveRegion fallbacks", () => {
+  const iptvFeed = (channel: string, isMain: boolean): IptvFeed => ({
+    channel,
+    id: "WTST",
+    name: "WTST",
+    alt_names: [],
+    is_main: isMain,
+    broadcast_area: ["ct/USTST"],
+    timezones: ["America/New_York"],
+    languages: ["eng"],
+    format: "1080i",
+  });
+  const tiny: RegionData = {
+    zipDma: { "12345": 700 },
+    dmas: { "700": { name: "Testville", cities: ["USTST"], states: ["US-XX"] } },
+    feeds: [iptvFeed("NBC.us", true), iptvFeed("Mystery.us", false)],
+    channels: [
+      { id: "NBC.us", name: "NBC", alt_names: [], network: null, owners: [], country: "US", categories: [] },
+    ],
+    corrections: { cityDma: {}, stations: {} },
+  };
+  const tinyRegion = (over: Partial<Region> = {}): Region => ({
+    ...newRegion("12345", { existing: [], baseNumbers: [], dmaName: "Testville" }),
+    ...over,
+  });
+
+  it("keeps a callsign-shaped subchannel name when iptv-org has no channel for it", () => {
+    const res = resolveRegion(tinyRegion({ includeSubchannels: ["WTST/Mystery.us"] }), tiny);
+    expect(res.dmaName).toBe("Testville");
+    expect(res.channels.map((c) => c.name)).toEqual(["WTST (NBC)", "WTST Mystery"]);
+  });
+
+  it("a dmaOverride with no DMA entry resolves with no cities and no name", () => {
+    const res = resolveRegion(tinyRegion({ dmaOverride: 999 }), tiny);
+    expect(res).toEqual({ regionId: "testville", dma: 999, dmaName: null, rows: [], channels: [] });
+  });
+});
