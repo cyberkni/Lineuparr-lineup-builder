@@ -355,8 +355,9 @@ Wave 4 merged to `main` at `507db7b`. These override the spec and earlier cards 
   plain `npm run test:e2e` fails at launch. Every agent and the orchestrator ran e2e through an untracked
   config outside the repo that mirrors `playwright.config.ts` and adds
   `launchOptions.executablePath: "/opt/pw-browsers/chromium"`. CI (`npx playwright install`) is
-  unaffected. `playwright.config.ts` is still LB-01's frozen file. **Open owner decision:** let it read
-  an optional `PW_CHROMIUM_PATH` env var, or keep the scratch-config workaround.
+  unaffected. **Owner decision (2026-11-29):** `playwright.config.ts` now reads an optional
+  `PW_CHROMIUM_PATH` and passes it as `launchOptions.executablePath`. In a sandbox, run
+  `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e -- --trace off`. No scratch config needed.
 - **actionlint in sandboxes:** the command guard refuses the `github.com` release download from LB-11. Use
   `uvx --from actionlint-py actionlint .github/workflows/*.yml` (bundles the binary; nothing committed).
 - **Drag and drop (LB-50).**
@@ -665,7 +666,7 @@ asks for it under "Blocked / contract change needed".
 - **Wave 4 status:** LB-56, LB-50, LB-57, LB-53, LB-51 merged to `main` at `507db7b` (2026-11-29), in that
   order. The wave gate is green: 378 unit and 91 integration tests, pytest 29 passed, contract 9 passed,
   `npm run build` OK, and e2e 13 passed with 1 skipped (docker smoke without `BASE_URL`). Locally, e2e ran
-  through the `executablePath` workaround (see *Wave 4 findings*).
+  through the `executablePath` workaround, now `PW_CHROMIUM_PATH` (see *Wave 4 findings*).
   - Returned once each: LB-50 (real-time sleep in tests), LB-57 (row styles broke on LB-50's markup), LB-53
     (nginx temp paths) and LB-51 (board drag against LB-50's drop targets).
   - On GitHub, CI and Docker are green, and Pages waits on the repo setting.

@@ -66,7 +66,7 @@ Offline runs (no `LIVE`) must be unchanged: `npm run test:e2e` gives the same re
 - `actionlint` clean (command in LB-11; in an agent sandbox that download is refused, so use
   `uvx --from actionlint-py actionlint .github/workflows/canary.yml`).
 - `npm run build && npm run test:e2e -- --trace off` still green offline (in a sandbox, run it through the
-  `executablePath` config described in plan README *Wave 4 findings*).
+  `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium`, see plan README *Wave 4 findings*).
 
 ## Out of scope
 

@@ -47,6 +47,12 @@ npm run ci
 npm run test:e2e
 ```
 
+In an agent sandbox, Playwright's own browser download is missing. Point it at the pre-installed one:
+
+```bash
+PW_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e -- --trace off
+```
+
 ```bash
 uv run --project tools pytest
 ```

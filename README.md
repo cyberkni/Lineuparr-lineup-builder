@@ -25,6 +25,7 @@ Open the printed local URL.
 ```bash
 npm run ci                              # lint, typecheck, unit and integration tests
 npm run test:e2e                        # Playwright journeys (run `npm run build` first)
+                                        # PW_CHROMIUM_PATH=/path/to/chromium uses an installed Chromium
 uv run --project tools pytest           # Python tools (uv only; no pip or venv)
 ```
 

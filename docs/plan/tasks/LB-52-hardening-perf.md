@@ -61,9 +61,8 @@ its `e2e/layout.spec.ts` green).
   - Counts aren't pluralised ("1 channels").
   - `Modal` in `DownloadDialog.tsx` uses inline styles that force `!important` in `layout.css`; move them
     into the stylesheet.
-- **Running e2e in an agent sandbox:** plain `npm run test:e2e` cannot launch Chromium there. Run through
-  an untracked config outside the repo that mirrors `playwright.config.ts` and adds
-  `launchOptions: { executablePath: "/opt/pw-browsers/chromium" }`. Never commit it.
+- **Running e2e in an agent sandbox:** plain `npm run test:e2e` cannot launch Chromium there. Run
+  `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e -- --trace off`.
 - No timing-dependent tests without fake timers. The perf budget reads `performance.measure`, not
   wall-clock sleeps.
 
