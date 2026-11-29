@@ -1,0 +1,45 @@
+name: Docker
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build image
+        run: docker build -t lineup-builder .
+      - name: Run container on 8080
+        run: docker run -d --name lineup-builder -p 8080:8080 lineup-builder
+      - name: Wait for the server
+        run: |
+          for _ in $(seq 1 30); do
+            if curl -fsS localhost:8080/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          echo "server did not answer on 8080" >&2
+          exit 1
+      - name: Check index and data
+        run: |
+          curl -fsS localhost:8080/ > /dev/null
+          curl -fsS localhost:8080/data/dmas.json > /dev/null
+          curl -fsS -D - -o /dev/null localhost:8080/data/zip-dma.json | grep -i '^content-type: application/json'
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Docker smoke spec
+        env:
+          BASE_URL: http://localhost:8080
+        run: npx playwright test e2e/docker-smoke.spec.ts --trace off
+      - name: Container logs
+        if: failure()
+        run: docker logs lineup-builder
+      - name: Stop container
+        if: always()
+        run: docker rm -f lineup-builder || true
