@@ -109,8 +109,8 @@ export function RegionsDrawer() {
           + Add region
         </button>
       )}
-      {regions.map((r) => (
-        <RegionCard key={r.id} region={r} />
+      {regions.map((r, i) => (
+        <RegionCard key={r.id} region={r} index={i} count={regions.length} />
       ))}
     </section>
   );

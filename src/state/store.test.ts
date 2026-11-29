@@ -326,6 +326,62 @@ describe("regions and stale ops", () => {
     expect(useStore.getState().recipe?.regions).toEqual([]);
   });
 
+  describe("moveRegion", () => {
+    const ids = () => useStore.getState().recipe!.regions.map((r) => r.id);
+    const addThree = () => {
+      for (const zip of ["07036", "80205", "60601"]) useStore.getState().addRegion(zip);
+      return ids();
+    };
+
+    it("moves first to last and last to first, never touching numberStart", () => {
+      const [a, b, c] = addThree() as [string, string, string];
+      const starts = Object.fromEntries(useStore.getState().recipe!.regions.map((r) => [r.id, r.numberStart]));
+      useStore.getState().moveRegion(a, 2);
+      expect(ids()).toEqual([b, c, a]);
+      useStore.getState().moveRegion(a, 0);
+      expect(ids()).toEqual([a, b, c]);
+      const after = Object.fromEntries(useStore.getState().recipe!.regions.map((r) => [r.id, r.numberStart]));
+      expect(after).toEqual(starts);
+    });
+
+    it("clamps out-of-range indexes", () => {
+      const [a, b, c] = addThree() as [string, string, string];
+      useStore.getState().moveRegion(a, 99);
+      expect(ids()).toEqual([b, c, a]);
+      useStore.getState().moveRegion(a, -5);
+      expect(ids()).toEqual([a, b, c]);
+    });
+
+    it("is a no-op for the same index or an unknown id", () => {
+      const [a] = addThree() as [string];
+      const before = data();
+      useStore.getState().moveRegion(a, 0);
+      useStore.getState().moveRegion("nope", 1);
+      useStore.getState().moveRegion(a, -3);
+      expect(data()).toEqual(before);
+    });
+
+    it("is a no-op without a recipe", () => {
+      resetStore();
+      useStore.getState().moveRegion("x", 1);
+      expect(useStore.getState().canUndo).toBe(false);
+    });
+
+    it("is one undo step and derived output follows the new order", () => {
+      const [a, b, c] = addThree() as [string, string, string];
+      const cats = () => Object.keys(useStore.getState().derived.exported!.categories);
+      const regionCats = () => useStore.getState().recipe!.regions.map((r) => r.category);
+      const original = [...regionCats()];
+      useStore.getState().moveRegion(a, 2);
+      expect(ids()).toEqual([b, c, a]);
+      expect(useStore.getState().derived.regions.map((r) => r.regionId)).toEqual([b, c, a]);
+      expect(cats().filter((n) => original.includes(n))).toEqual(regionCats());
+      useStore.getState().undo();
+      expect(ids()).toEqual([a, b, c]);
+      expect(cats().filter((n) => original.includes(n))).toEqual(original);
+    });
+  });
+
   it("ignores an invalid zip", () => {
     useStore.getState().addRegion("1234");
     expect(useStore.getState().recipe?.regions).toEqual([]);

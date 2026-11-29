@@ -57,7 +57,15 @@ export function MarketSelect({
   );
 }
 
-export function RegionCard({ region }: { region: Region }) {
+export function RegionCard({
+  region,
+  index,
+  count,
+}: {
+  region: Region;
+  index: number;
+  count: number;
+}) {
   const result = useStore((s) => s.derived.regions.find((r) => r.regionId === region.id));
   const overlaps = useStore((s) => s.derived.overlaps);
   const regions = useStore((s) => s.recipe?.regions);
@@ -67,6 +75,7 @@ export function RegionCard({ region }: { region: Region }) {
   const staticError = useStore((s) => s.staticError);
   const updateRegion = useStore((s) => s.updateRegion);
   const removeRegion = useStore((s) => s.removeRegion);
+  const moveRegion = useStore((s) => s.moveRegion);
 
   const labelOf = (id: string) => regions?.find((r) => r.id === id)?.category ?? id;
   const warnings = overlaps
@@ -144,6 +153,22 @@ export function RegionCard({ region }: { region: Region }) {
           }}
         />
       </label>{" "}
+      <button
+        type="button"
+        aria-label={`Move ${region.category} up`}
+        disabled={index <= 0}
+        onClick={() => moveRegion(region.id, index - 1)}
+      >
+        ↑
+      </button>{" "}
+      <button
+        type="button"
+        aria-label={`Move ${region.category} down`}
+        disabled={index >= count - 1}
+        onClick={() => moveRegion(region.id, index + 1)}
+      >
+        ↓
+      </button>{" "}
       <button type="button" onClick={() => removeRegion(region.id)}>
         Remove region
       </button>{" "}

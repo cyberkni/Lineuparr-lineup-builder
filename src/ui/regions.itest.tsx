@@ -208,6 +208,35 @@ describe("RegionsDrawer", () => {
     }
   });
 
+  it("reorders regions with the up and down buttons", async () => {
+    const user = userEvent.setup();
+    await openApp();
+    useStore.getState().addRegion("07036");
+    useStore.getState().addRegion("80205");
+    const [a, b] = regions() as [Recipe["regions"][number], Recipe["regions"][number]];
+    const orig = useStore.getState().moveRegion;
+    const moveRegion = vi.fn(orig);
+    useStore.setState({ moveRegion });
+    render(<RegionsDrawer />);
+
+    const titles = () => screen.getAllByTestId("RegionCard").map((c) => c.getAttribute("aria-label"));
+    expect(titles()).toEqual([`Region ${a.category}`, `Region ${b.category}`]);
+    expect(screen.getByRole("button", { name: `Move ${a.category} up` })).toBeDisabled();
+    expect(screen.getByRole("button", { name: `Move ${a.category} down` })).toBeEnabled();
+    expect(screen.getByRole("button", { name: `Move ${b.category} up` })).toBeEnabled();
+    expect(screen.getByRole("button", { name: `Move ${b.category} down` })).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: `Move ${a.category} down` }));
+    expect(moveRegion.mock.calls).toEqual([[a.id, 1]]);
+    expect(regions().map((r) => r.id)).toEqual([b.id, a.id]);
+    expect(titles()).toEqual([`Region ${b.category}`, `Region ${a.category}`]);
+
+    useStore.getState().undo();
+    expect(regions().map((r) => r.id)).toEqual([a.id, b.id]);
+    expect(await screen.findAllByTestId("RegionCard")).toHaveLength(2);
+    expect(titles()).toEqual([`Region ${a.category}`, `Region ${b.category}`]);
+  });
+
   it("shows the cached-data notice when offline", async () => {
     await openApp();
     useStore.getState().addRegion("07036");

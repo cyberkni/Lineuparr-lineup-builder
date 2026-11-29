@@ -66,6 +66,8 @@ export type AppState = {
   addRegion(zip: string): void;
   updateRegion(id: string, patch: Partial<Region>): void;
   removeRegion(id: string): void;
+  /** reorder recipe.regions; one undo step; toIndex clamped */
+  moveRegion(id: string, toIndex: number): void;
   setRegionPlacement(p: Recipe["regionPlacement"]): void;
   importRecipe(text: string): Promise<{ ok: true } | { ok: false; error: string }>;
   exportRecipeText(): string;
@@ -397,6 +399,19 @@ export const useStore = create<AppState>()((set, get) => {
     removeRegion(id) {
       const cur = get().recipe;
       if (cur) change({ ...cur, regions: cur.regions.filter((r) => r.id !== id) });
+    },
+
+    moveRegion(id, toIndex) {
+      const cur = get().recipe;
+      if (!cur) return;
+      const from = cur.regions.findIndex((r) => r.id === id);
+      if (from < 0) return;
+      const to = Math.max(0, Math.min(Math.trunc(toIndex) || 0, cur.regions.length - 1));
+      if (to === from) return;
+      const next = [...cur.regions];
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved!);
+      change({ ...cur, regions: next });
     },
 
     setRegionPlacement(p) {
