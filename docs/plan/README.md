@@ -229,6 +229,57 @@ the cards named below were updated to match.
   because a shopping channel is not part of the worked example, not because it is a duplicate.
   WTBY-TV (TBN) has no primary and network `null` (TBN is not in `MAJOR_NETWORKS`, no `is_main`).
 
+## Wave 2 findings (2026-11-29)
+
+Wave 2 merged to `main` at `958b431`. These override the spec and earlier cards where they conflict.
+
+- **07036 result (LB-30, fixtures + real `corrections.json`).** Kept: WABC, WCBS, WNBC, WNET, WNYW, WPIX,
+  WPXN, WWOR. Excluded: WNJB by dedupe → WNET; WNJU, WXTV, WFUT by rule 0 (WFUT's `"UniMas"` via `fold`);
+  WTBY, WRNN by `manual`; W41DO, WKOB, WMBQ, WNMF, WNWT, WNYN, WNYX, WXNY by `lowPower`. WWOR wins MNT
+  on its own; no station loses a dedupe to WRNN.
+- **Subchannel names come from `resolve.ts`, not `channels.ts`.** iptv-org names most subchannel feeds
+  after the parent callsign (`WPIX/AntennaTV.us` has feed name `"WPIX"`), so LB-18's `regionChannels`
+  alone would print `"WPIX AntennaTV"`. LB-30 adds a private step in `resolve.ts`: a subchannel feed whose
+  name is callsign-shaped takes its iptv-org channel name (`"Antenna TV"`), giving `"WPIX Antenna TV"`
+  (decision 13). It works; the cleaner home is `channels.ts` (LB-18). Follow-up, not a blocker.
+- **The MSW corrections fixture is empty.** `src/test/msw/fixtures.ts` (LB-19) serves
+  `{ cityDma: {}, stations: {} }` for `data/corrections.json`. Any test that resolves a region through the
+  store gets *uncorrected* NYC: WNBC = Telemundo, WPIX = ABC, WRNN beats WWOR for MNT, WPIX and WWOR
+  missing. Checked after the merges: with the real `public/data/corrections.json` served, LB-32's store
+  produces the same NYC stations as LB-30. **Until the fixture is fixed**, a UI or e2e test that asserts
+  station names (LB-42, LB-51) overrides that handler in its own test file with
+  `server.use(http.get("*/data/corrections.json", …))` serving the real file. Fixing the shared fixture is
+  an LB-19-owned follow-up; LB-19's sources test currently expects the empty object.
+- **Denver and Bay Area goldens snapshot uncorrected data.** There are no corrections outside NYC, and
+  dedupe breaks ties A→Z, so `tests/goldens/region-denver.json` and `region-bay-area.json` contain known-wrong
+  stations: Denver keeps KCDO-TV as ABC (real: KMGH-TV) and KBDI as PBS (main PBS: KRMA-TV); Bay Area labels
+  KTVU `"The CW"` (it is the Fox O&O), gives KRON-TV an `ABC.us` feed (it has been The CW since 2023; KGO
+  is ABC), and KDTV-DT (Univision) has no network. Verify each against Wikipedia before writing corrections. These goldens lock *pipeline behavior*, not a correct lineup. Adding Denver/Bay Area
+  corrections will change them on purpose; the change must name these goldens in its report.
+- **Store behavior the UI must respect (LB-32).**
+  - `derived.exported` is `null` while a recipe has regions but iptv or static data is not loaded, so
+    regions never silently drop out of a download. The download button must handle `null`.
+  - `latestSha` is set only when the fetched sha differs from the pinned one (the card said "= fetched
+    sha"); `acceptBaseUpdate` and `usePinnedBase` clear it. "Update available" = `latestSha !== undefined`.
+  - New optional `AppState` fields `iptvError` and `staticError` (additive) flag failed loads; the board
+    stays usable.
+  - `init` keeps a recipe already in the store when there is no `?recipe=` (the App itest relies on it);
+    a failed `?recipe=` fetch/parse sets `status: "error"` and leaves the autosave alone.
+  - `acceptBaseUpdate` and a successful `importRecipe` are one undo step each; `usePinnedBase` is none
+    (it changes no recipe). `importRecipe` fetches the base before changing state, so any failure changes
+    nothing. `changeBase` keeps the old base and sets `error` if the fetch fails.
+  - Extra exports for tests and UI: `resetStore`, `setClock`, `BACKUP_KEY`, `HISTORY_LIMIT`,
+    `AUTOSAVE_DELAY_MS` (store); `deriveState`, `createRegionCache`, `baseNumbersOf`, `localToday`,
+    `EMPTY_DERIVED` (derive).
+- **`ExclusionReason.ruleIndex` is 0-based.** The UI shows it 1-based: LB-42's "excluded: rule 1" is
+  `ruleIndex: 0`.
+- **Zip edge cases (LB-30).** A malformed zip string (`"7036"`) resolves as `error: "unknown-zip"`. A
+  `dmaOverride` naming a DMA missing from `dmas` resolves with `dmaName: null` and no rows, not an error.
+- **Property tests (LB-31).** Fixed fast-check seed 31, override with `FC_SEED=<n>`. "Untouched channel"
+  means its category is named by no `removeCategory` or `renameCategory` op and no op references the
+  channel. Stale sets compare by op content, since compaction renumbers ops. Coverage now:
+  `core/export` 100 % lines / 93.75 % branches, `core/recipe` 97.46 % / 94.71 %.
+
 ---
 
 ## Frozen contracts
@@ -420,6 +471,10 @@ useStore: UseBoundStore<StoreApi<AppState>>
   LB-04 (fixture follow-ups) must merge before Wave 1 starts, because LB-15/19/22 read the fixtures.
 - **Wave 1 status:** LB-10–LB-22 merged to `main` at `5a8e471` (2026-11-29); wave gate green
   (284 unit + 2 integration tests, pytest 29 passed, contract 3 passed).
+- **Wave 2 status:** LB-30, LB-31, LB-32 merged to `main` at `958b431` (2026-11-29); wave gate green
+  (360 unit + 2 integration tests, pytest 29 passed, contract 8 passed). Checkpoint after Wave 2 passed
+  (07036 exact set 6/6, base-only golden 2/2); LB-32's store tests also pass with the real `resolveRegion`
+  (only the mock-specific channel-count assertion differs).
 - **Who merges:** an orchestrator verifies each task branch and merges it; implementing agents stop at a
   green, committed branch (see AGENT_BRIEF).
 - **Checkpoint after Wave 2:** run the 07036 exact-set test (LB-30) and the base-only golden (LB-14)
