@@ -77,6 +77,8 @@ export type AppState = {
   acceptBaseUpdate(): Promise<void>;
   /** go back to the pinned sha */
   usePinnedBase(): Promise<void>;
+  /** retry loading the iptv-org and market data after a failure (added by LB-52; additive) */
+  reloadData(): Promise<void>;
 };
 
 // ---- module-level machinery ------------------------------------------------------------------
@@ -463,6 +465,11 @@ export const useStore = create<AppState>()((set, get) => {
         { ...recipe, base: { ...recipe.base, sha: latestSha } },
         { baseSha: latestSha, latestSha: undefined },
       );
+    },
+
+    async reloadData() {
+      if (!get().recipe) return;
+      await loadData(generation);
     },
 
     async usePinnedBase() {
