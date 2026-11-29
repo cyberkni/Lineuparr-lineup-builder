@@ -1,3 +1,206 @@
+import { useMemo, useState } from "react";
+import type { Channel, ChannelRef, Op } from "../core/types.ts";
+import { useStore } from "../state/store.ts";
+import {
+  AddCategoryDialog,
+  DeleteCategoryDialog,
+  RemoveSpanishDialog,
+} from "./CategoryDialogs.tsx";
+import { CategorySection } from "./CategorySection.tsx";
+import { ChannelRow, type Target } from "./ChannelRow.tsx";
+import { SearchBox } from "./SearchBox.tsx";
+
+const SPANISH = /spanish|español|latino/i;
+
+type Entry = { name: string; channels: Channel[]; regionId: string | null };
+type Dialog =
+  | null
+  | { kind: "add"; position: "top" | "bottom" }
+  | { kind: "delete"; name: string }
+  | { kind: "spanish" };
+
+const refOf = (cat: string, c: Channel): ChannelRef => ({ cat, name: c.name, number: c.number });
+const apply = (op: Op): void => useStore.getState().applyOp(op);
+
 export function LineupBoard() {
-  return <section data-testid="LineupBoard" />;
+  const recipe = useStore((s) => s.recipe);
+  const derived = useStore((s) => s.derived);
+  const [query, setQuery] = useState("");
+  const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
+  const [highlight, setHighlight] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<Dialog>(null);
+
+  const base = derived.lineup.categories;
+  const placement = recipe?.regionPlacement ?? "end";
+  const regionList = recipe?.regions;
+
+  // Final export order: base categories with region categories spliced in per the placement.
+  const entries = useMemo<Entry[]>(() => {
+    const out: Entry[] = base.map((c) => ({ name: c.name, channels: c.channels, regionId: null }));
+    const regions: Entry[] = (regionList ?? []).map((r, i) => ({
+      name: r.category,
+      channels: derived.regions[i]?.channels ?? [],
+      regionId: r.id,
+    }));
+    let at = out.length;
+    if (placement !== "end") {
+      const i = out.findIndex((c) => c.name === placement.after);
+      if (i >= 0) at = i + 1;
+    }
+    out.splice(at, 0, ...regions);
+    return out;
+  }, [base, regionList, derived.regions, placement]);
+
+  const counts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const e of entries) {
+      for (const n of new Set(e.channels.map((c) => c.name))) m.set(n, (m.get(n) ?? 0) + 1);
+    }
+    return m;
+  }, [entries]);
+
+  const targets = useMemo<Target[]>(
+    () => base.map((c) => ({ name: c.name, names: new Set(c.channels.map((ch) => ch.name)) })),
+    [base],
+  );
+  const allNames = entries.map((e) => e.name);
+  const spanish = base.filter((c) => SPANISH.test(c.name)).map((c) => c.name);
+  const q = query.trim().toLowerCase();
+  const matchesQuery = (c: Channel): boolean =>
+    q === "" ||
+    c.name.toLowerCase().includes(q) ||
+    (c.aliases ?? []).some((a) => a.toLowerCase().includes(q));
+
+  const toggle = (name: string): void =>
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      if (next.has(name)) next.delete(name);
+      else next.add(name);
+      return next;
+    });
+
+  const rename = (e: Entry, to: string): string | null => {
+    const n = to.trim();
+    if (n === e.name) return null;
+    if (n === "") return "Enter a category name";
+    if (allNames.includes(n)) return "A category with this name already exists";
+    if (e.regionId !== null) useStore.getState().updateRegion(e.regionId, { category: n });
+    else apply({ op: "renameCategory", from: e.name, to: n });
+    return null;
+  };
+
+  const toolbar = (position: "top" | "bottom") => (
+    <div>
+      <button
+        type="button"
+        data-testid={`add-category-${position}`}
+        onClick={() => setDialog({ kind: "add", position })}
+      >
+        + Add category
+      </button>
+      {position === "top" && (
+        <button
+          type="button"
+          data-testid="remove-spanish"
+          disabled={spanish.length === 0}
+          onClick={() => setDialog({ kind: "spanish" })}
+        >
+          Remove Spanish categories
+        </button>
+      )}
+    </div>
+  );
+
+  let deleteDialog = null;
+  if (dialog?.kind === "delete") {
+    const name = dialog.name;
+    deleteDialog = (
+      <DeleteCategoryDialog
+        name={name}
+        count={base.find((c) => c.name === name)?.channels.length ?? 0}
+        targets={base.filter((c) => c.name !== name).map((c) => c.name)}
+        onCancel={() => setDialog(null)}
+        onConfirm={(channels) => {
+          setDialog(null);
+          apply({ op: "removeCategory", name, channels });
+        }}
+      />
+    );
+  }
+
+  return (
+    <section data-testid="LineupBoard">
+      {toolbar("top")}
+      <SearchBox value={query} onChange={setQuery} />
+      {entries.map((e) => {
+        const isRegion = e.regionId !== null;
+        const baseIndex = base.findIndex((c) => c.name === e.name);
+        const shown = e.channels.filter(matchesQuery);
+        return (
+          <CategorySection
+            key={`${isRegion ? "r" : "b"}:${e.regionId ?? e.name}`}
+            name={e.name}
+            region={isRegion}
+            total={e.channels.length}
+            matches={q === "" ? null : shown.length}
+            collapsed={q !== "" ? shown.length === 0 : collapsed.has(e.name)}
+            canMoveUp={baseIndex > 0}
+            canMoveDown={baseIndex >= 0 && baseIndex < base.length - 1}
+            onRename={(to) => rename(e, to)}
+            onMove={(d) => apply({ op: "moveCategory", name: e.name, index: baseIndex + d })}
+            onDelete={() => setDialog({ kind: "delete", name: e.name })}
+            onToggle={() => toggle(e.name)}
+          >
+            {shown.map((c, i) => (
+              <ChannelRow
+                key={`${c.name}:${i}`}
+                cat={e.name}
+                channel={c}
+                readOnly={isRegion}
+                targets={targets}
+                dupCount={counts.get(c.name) ?? 1}
+                highlighted={highlight === c.name}
+                onToggleHighlight={() => setHighlight((h) => (h === c.name ? null : c.name))}
+                onMove={(to) => apply({ op: "moveChannel", ch: refOf(e.name, c), to })}
+                onCopy={(to) => apply({ op: "copyChannel", ch: refOf(e.name, c), to })}
+                onRemove={() => apply({ op: "removeChannel", ch: refOf(e.name, c) })}
+              />
+            ))}
+          </CategorySection>
+        );
+      })}
+      {toolbar("bottom")}
+
+      {dialog?.kind === "add" && (
+        <AddCategoryDialog
+          position={dialog.position}
+          existing={allNames}
+          onCancel={() => setDialog(null)}
+          onAdd={(name, position) => {
+            setDialog(null);
+            apply(
+              position === "top"
+                ? { op: "addCategory", name, index: 0 }
+                : { op: "addCategory", name },
+            );
+          }}
+        />
+      )}
+      {deleteDialog}
+      {dialog?.kind === "spanish" && (
+        <RemoveSpanishDialog
+          names={spanish}
+          onCancel={() => setDialog(null)}
+          onConfirm={() => {
+            setDialog(null);
+            useStore
+              .getState()
+              .applyOps(
+                spanish.map((name): Op => ({ op: "removeCategory", name, channels: "delete" })),
+              );
+          }}
+        />
+      )}
+    </section>
+  );
 }
