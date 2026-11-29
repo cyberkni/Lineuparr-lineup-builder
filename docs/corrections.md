@@ -66,6 +66,9 @@ FCC LMS and the FCC TV query were not consulted; Wikipedia articles were used.
 | WFUT | (none) | keeps UniMas.us as primary | https://en.wikipedia.org/wiki/WFUT-DT | 2026-11-28 |
 | WRNN | dropFeeds | MNT.us, Buzzr.us, HeroesIcons.us (copied from WWOR; WRNN-TV is Shop LC, virtual 48, with Roar on 48.2) | https://en.wikipedia.org/wiki/WRNN-TV | 2026-11-28 |
 | WRNN | addFeeds | ShopLC.us primary | https://en.wikipedia.org/wiki/WRNN-TV | 2026-11-28 |
+| WNBC | languages | eng (NBC, English-language; iptv-org feeds tagged eng) | https://en.wikipedia.org/wiki/WNBC | 2026-11-29 |
+| WPIX | languages | eng (The CW, English-language; iptv-org feeds tagged eng) | https://en.wikipedia.org/wiki/WPIX | 2026-11-29 |
+| WRNN | languages | eng (Shop LC, English-language; iptv-org feeds tagged eng) | https://en.wikipedia.org/wiki/WRNN-TV | 2026-11-29 |
 | WWOR | (none) | network resolves to "MNT" (name of MNT.us); left as is. Independent with MyNetworkTV secondary, Secaucus NJ, virtual 9 | https://en.wikipedia.org/wiki/WWOR-TV | 2026-11-28 |
 | WPXN | (none) | ION, New York NY, virtual 31; IONTV.us correct | https://en.wikipedia.org/wiki/WPXN-TV | 2026-11-28 |
 | WTBY | (none) | TBN, Jersey City NJ, virtual 54; TBN.us correct | https://en.wikipedia.org/wiki/WTBY-TV | 2026-11-28 |

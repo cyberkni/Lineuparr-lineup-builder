@@ -83,6 +83,16 @@ describe("shipped corrections.json", () => {
     }
   });
 
+  it("sets languages on every station whose primary feed is corrected", () => {
+    for (const [cs, s] of Object.entries(parsed.stations)) {
+      const ownIds = feedsByCallsign.get(cs) ?? new Set<string>();
+      const corrected =
+        (s.addFeeds ?? []).some((a) => a.primary) ||
+        (typeof s.primaryChannel === "string" && !ownIds.has(s.primaryChannel));
+      if (corrected) expect(s.languages?.length ?? 0, `${cs} languages`).toBeGreaterThan(0);
+    }
+  });
+
   it("never uses add for a callsign that already has feeds", () => {
     for (const [cs, s] of Object.entries(parsed.stations)) {
       if (s.add) expect(feedsByCallsign.has(cs), `${cs} already exists`).toBe(false);

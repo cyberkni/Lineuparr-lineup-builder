@@ -4,16 +4,19 @@
     "WFUT": { "languages": ["spa"] },
     "WNBC": {
       "addFeeds": [{ "channel": "NBC.us", "primary": true }],
-      "dropFeeds": ["Telemundo.us"]
+      "dropFeeds": ["Telemundo.us"],
+      "languages": ["eng"]
     },
     "WNJU": { "languages": ["spa"] },
     "WPIX": {
       "addFeeds": [{ "channel": "TheCW.us", "primary": true }],
-      "dropFeeds": ["ABC.us"]
+      "dropFeeds": ["ABC.us"],
+      "languages": ["eng"]
     },
     "WRNN": {
       "addFeeds": [{ "channel": "ShopLC.us", "primary": true }],
-      "dropFeeds": ["Buzzr.us", "HeroesIcons.us", "MNT.us"]
+      "dropFeeds": ["Buzzr.us", "HeroesIcons.us", "MNT.us"],
+      "languages": ["eng"]
     },
     "WXTV": {
       "addFeeds": [{ "channel": "Univision.us", "primary": true }],
