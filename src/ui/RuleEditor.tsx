@@ -73,36 +73,40 @@ function RuleRow({ id, index, count, rule, onChange, onMove, onRemove }: RowProp
           </option>
         ))}
       </select>{" "}
-      <input
-        key={rule.match.join("\u0000")}
-        type="text"
-        aria-label={`Rule ${n} match`}
-        placeholder="comma-separated"
-        defaultValue={rule.match.join(", ")}
-        onBlur={(e) => {
-          const match = parseMatch(e.target.value);
-          if (match.join("\u0000") !== rule.match.join("\u0000")) onChange({ ...rule, match });
-        }}
-      />{" "}
-      <button
-        type="button"
-        aria-label={`Move rule ${n} up`}
-        disabled={index === 0}
-        onClick={() => onMove(index - 1)}
-      >
-        ↑
-      </button>
-      <button
-        type="button"
-        aria-label={`Move rule ${n} down`}
-        disabled={index === count - 1}
-        onClick={() => onMove(index + 1)}
-      >
-        ↓
-      </button>
-      <button type="button" aria-label={`Remove rule ${n}`} onClick={onRemove}>
-        Remove
-      </button>
+      <div>
+        <input
+          key={rule.match.join("\u0000")}
+          type="text"
+          aria-label={`Rule ${n} match`}
+          placeholder="comma-separated"
+          defaultValue={rule.match.join(", ")}
+          onBlur={(e) => {
+            const match = parseMatch(e.target.value);
+            if (match.join("\u0000") !== rule.match.join("\u0000")) onChange({ ...rule, match });
+          }}
+        />
+        <span role="group" aria-label={`Rule ${n} actions`}>
+          <button
+            type="button"
+            aria-label={`Move rule ${n} up`}
+            disabled={index === 0}
+            onClick={() => onMove(index - 1)}
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            aria-label={`Move rule ${n} down`}
+            disabled={index === count - 1}
+            onClick={() => onMove(index + 1)}
+          >
+            ↓
+          </button>
+          <button type="button" aria-label={`Remove rule ${n}`} onClick={onRemove}>
+            Remove
+          </button>
+        </span>
+      </div>
     </li>
   );
 }

@@ -557,9 +557,25 @@ button[aria-label^="Drag "] {
   white-space: nowrap;
 }
 
+/* Value and reorder/remove share the line after the header; the controls never split. */
+[data-testid="RuleRow"] > div {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 [data-testid="RuleRow"] input[type="text"] {
-  flex: 1 1 9rem;
+  flex: 1 1 12rem;
   min-width: 0;
+}
+
+[data-testid="RuleEditor"] [data-testid="RuleRow"] [role="group"] {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin-left: auto;
 }
 
 @media (max-width: 560px) {
