@@ -346,6 +346,89 @@ Wave 3 merged to `main` at `8eda143`. These override the spec and earlier cards 
   WNET, eight low-power stations excluded, everything else kept; the board shows `📍 Local – New York`
   with 13 channels at the end. No page errors.
 
+## Wave 4 findings (2026-11-29)
+
+Wave 4 merged to `main` at `507db7b`. These override the spec and earlier cards where they conflict.
+
+- **Playwright cannot launch its default browser in agent sandboxes.** The installed Playwright (1.65.1)
+  wants `chromium_headless_shell-1255`, but the sandbox has `/opt/pw-browsers/chromium` (build 1243), so a
+  plain `npm run test:e2e` fails at launch. Every agent and the orchestrator ran e2e through an untracked
+  config outside the repo that mirrors `playwright.config.ts` and adds
+  `launchOptions.executablePath: "/opt/pw-browsers/chromium"`. CI (`npx playwright install`) is
+  unaffected. `playwright.config.ts` is still LB-01's frozen file. **Open owner decision:** let it read
+  an optional `PW_CHROMIUM_PATH` env var, or keep the scratch-config workaround.
+- **actionlint in sandboxes:** the command guard refuses the `github.com` release download from LB-11. Use
+  `uvx --from actionlint-py actionlint .github/workflows/*.yml` (bundles the binary; nothing committed).
+- **Drag and drop (LB-50).**
+  - Each non-region row has a handle button `Drag <name>`, and each base category header has
+    `Drag category <name>`. The keyboard sensor starts only from a handle. A pointer drag starts anywhere
+    on the row after 6 px of movement.
+  - Drop targets are rows and collapsed or empty category sections. An expanded `<section>` is not a
+    target. A cross-category drop on a row inserts **before** that row. A drop on a collapsed or empty
+    section appends.
+  - Alt within one category is a plain reorder, since a copy there would be stale. Alt is read from a
+    window-level key/pointer listener, because `DragEndEvent` carries no modifiers.
+  - A multi-row drag or bulk action is refused as a whole if any selected name already exists in the
+    target. Selection clears on any lineup change, search change, Esc, or after an emitting drop.
+  - A single-row drop emits one `applyOp`. A selection of 2 or more is one `applyOps` batch (one undo step).
+  - `data-selected` / `data-dragging` are always `"true"` / `"false"` on rows. `data-drop` is absent
+    unless a drag is over the section.
+  - Integration tests mock `getBoundingClientRect` (jsdom has no layout) and wait with `waitFor`, never
+    a real-time sleep. LB-50 was returned once to remove a `setTimeout(5)` tick.
+- **Stylesheet (LB-57).**
+  - Rows are styled by root plus `button[aria-label^="Drag "]`, `:has([data-testid^="menu-"])` and
+    `:not([data-testid])` spans, not positional chains. Its first version used `li > span:first-child`,
+    which broke once LB-50 added the handle, so LB-57 was returned once.
+  - **Clarification of the hooks contract:** element, attribute and `:has()` selectors are allowed;
+    positional chains (`:first-child`, `nth-child`) are not.
+  - `Modal` (DownloadDialog.tsx) sets inline styles, so the dialog rules use `!important`. LB-52 may move
+    those inline styles into `layout.css`.
+  - The drawer's sticky offset is a fixed `--topbar-h: 6.25rem`. A top bar that wraps to three rows
+    misaligns it slightly.
+  - Known cosmetic gaps, for LB-52:
+    - The rule rows in `RuleEditor` wrap awkwardly, and there is a blank gap above Rule 1.
+    - The station table is cramped in the 320–420 px drawer (callsigns wrap to three lines).
+    - Counts aren't pluralised ("1 channels").
+- **Region reorder (LB-56):** `moveRegion` clamps, treats a non-finite `toIndex` as 0, and no-ops (no
+  history) on an unknown id or the same index. ↑↓ are labelled `Move <category> up/down`.
+- **Journeys (LB-51).**
+  - `e2e/support/routes.ts` exports `mockUpstream(page, { latestSha?, rawOverrides?, files? })`. `files`
+    is an addition, used to serve the `?recipe=` URL. It also exports the shared helpers `startBoard`,
+    `downloadLineup`, `exportRecipe`, `withoutDate`, `renameCategory`, `addCategoryTop`,
+    `copyChannelTo`, `addRegion` and `fixClock`.
+  - The journeys freeze the clock (`page.clock.setFixedTime`), because the export's `source` contains the
+    iptv-org date and only `date` is excluded from the golden.
+  - The board drag collapses everything but Sports and drops on the collapsed `Favorites` (append).
+  - The regions journey compares the eight stations as a sorted set, because the board lists them by
+    channel number.
+  - The reload test polls localStorage for the debounced autosave.
+  - `tests/goldens/journey-board.json` is staged by LB-22's contract test as
+    `US_Golden-journey-board_lineup.json` (contract 8 → 9).
+  - **Under `LIVE=1` (LB-54) several assertions are fixture-bound:** the board golden, the variant
+    stale-op test (`rawOverrides`) and the `?recipe=` test (`files`). `mockUpstream` does nothing
+    live, so those can't pass against real upstream.
+- **Deploy (LB-53).**
+  - The sandbox has the `docker` CLI but no daemon, and no nginx binary, so the image, the curls, `nginx -t`
+    and Lighthouse could not run here.
+  - **On GitHub, `docker.yml` passed** on `b352a29` and `507db7b`: image build, curls and smoke spec.
+    `pages.yml` builds, but its deploy job fails with 404 until **Pages is enabled in repo settings**
+    (owner action).
+  - Lighthouse against the container is still unmeasured. Against `vite preview` it scored 97.
+  - The smoke spec asserts the start-screen base section. The TopBar `BasePicker` only renders after a
+    recipe loads, and the start screen's list comes from `api.github.com`, which the spec aborts.
+  - It skips when `BASE_URL` is unset or unreachable.
+  - nginx moves every temp path (client body, proxy, fastcgi, uwsgi, scgi) and the pid file under `/tmp`
+    for `USER nginx`. LB-53 was returned once for the four temp paths it had missed.
+- **Checkpoint after Wave 4 (built app via `vite preview`, all upstream routed to fixtures).** All three
+  acceptance journeys were run by hand, with no page errors and no unmocked requests:
+  - **Board:** on All 11743, rename `Local` → `NJ Locals`, add `Favorites`, copy `ESPN` via the menu, and
+    mouse-drag `CNN` onto the collapsed `Favorites`. The download has `Favorites: [ESPN, CNN]`, News
+    without CNN, and NJ Locals in place.
+  - **Recipe:** export, then import in a fresh context. The second download is identical except `date`.
+  - **Regions:** 07036 with No Spanish, WNET for PBS, and WTBY/WRNN unchecked gives exactly the eight
+    expected stations. 80205 and 94040 add Denver and San Francisco at the end, with no alerts or overlap
+    text.
+
 ---
 
 ## Frozen contracts
@@ -548,6 +631,9 @@ useStore: UseBoundStore<StoreApi<AppState>>
 - A component **root** listed above that has nothing to show keeps rendering with the `hidden` attribute,
   never `null` (App.itest relies on the roots). Menus, dialogs and other inner parts may unmount.
   `layout.css` keeps `[hidden] { display: none !important; }`.
+- Inside a hooked root, plain element, attribute (`button[aria-label^="Drag "]`) and `:has()` selectors are
+  fine. Positional chains (`:first-child`, `nth-child`, `li > span:first-child`) are not, because they
+  break when a card adds a child (Wave 4: LB-50's drag handle).
 
 A card that removes or renames one of these hooks must say so in its report; a card that needs a new hook
 asks for it under "Blocked / contract change needed".
@@ -576,6 +662,14 @@ asks for it under "Blocked / contract change needed".
   LB-50 and LB-56 so its layout spec runs against their markup; LB-51 merges after everything so its
   journeys run against the final styled board. The Wave 4 gate adds `npm run test:e2e` to the usual
   commands.
+- **Wave 4 status:** LB-56, LB-50, LB-57, LB-53, LB-51 merged to `main` at `507db7b` (2026-11-29), in that
+  order. The wave gate is green: 378 unit and 91 integration tests, pytest 29 passed, contract 9 passed,
+  `npm run build` OK, and e2e 13 passed with 1 skipped (docker smoke without `BASE_URL`). Locally, e2e ran
+  through the `executablePath` workaround (see *Wave 4 findings*).
+  - Returned once each: LB-50 (real-time sleep in tests), LB-57 (row styles broke on LB-50's markup), LB-53
+    (nginx temp paths) and LB-51 (board drag against LB-50's drop targets).
+  - On GitHub, CI and Docker are green, and Pages waits on the repo setting.
+  - The checkpoint after Wave 4 passed (see *Wave 4 findings*).
 - **Who merges:** an orchestrator verifies each task branch and merges it; implementing agents stop at a
   green, committed branch (see AGENT_BRIEF).
 - **Checkpoint after Wave 2:** run the 07036 exact-set test (LB-30) and the base-only golden (LB-14)

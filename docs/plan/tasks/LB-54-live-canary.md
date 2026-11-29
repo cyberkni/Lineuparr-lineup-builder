@@ -14,7 +14,27 @@ blocking a commit.
 
 ## Owns
 
-`.github/workflows/canary.yml`, `tools/tests/live/**`.
+`.github/workflows/canary.yml`, `tools/tests/live/**`. Also, narrowly: the LIVE guards in LB-51's
+`e2e/journey-*.spec.ts` (see *Live journeys* below). Change nothing else in those specs, and don't
+touch `e2e/support/routes.ts`.
+
+## Live journeys (Wave 4 finding)
+
+`mockUpstream` does nothing under `LIVE=1`, but some LB-51 assertions are bound to fixtures and can never
+pass against real upstream:
+- the board journey's equality with `tests/goldens/journey-board.json`;
+- the recipe journey's stale-op test (it serves a variant base through `rawOverrides`);
+- the `?recipe=` test (it serves the recipe through `files`).
+
+Guard these with `process.env.LIVE === "1"`:
+- In the board journey, keep every UI step. Under LIVE, replace the golden equality with structural checks:
+  the download parses, `Favorites` holds `ESPN` then `ACC Network`, `NJ Locals` exists and `Local` doesn't,
+  and `validateLineup`-style basics hold (non-empty categories, unique names per category).
+- Skip the two fixture-served recipe tests with `test.skip(process.env.LIVE === "1", "fixture-served")`.
+- Keep the regions journey's exact eight-station set live. Drift there is exactly what the canary should
+  report.
+
+Offline runs (no `LIVE`) must be unchanged: `npm run test:e2e` gives the same results as before.
 
 ## Exact requirements
 
@@ -43,7 +63,10 @@ blocking a commit.
 ## Tests (acceptance)
 
 - `uv run --project tools pytest -m live` passes from a machine with internet access (record output).
-- `actionlint` clean (command in LB-11).
+- `actionlint` clean (command in LB-11; in an agent sandbox that download is refused, so use
+  `uvx --from actionlint-py actionlint .github/workflows/canary.yml`).
+- `npm run build && npm run test:e2e -- --trace off` still green offline (in a sandbox, run it through the
+  `executablePath` config described in plan README *Wave 4 findings*).
 
 ## Out of scope
 

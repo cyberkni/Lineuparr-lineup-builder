@@ -38,7 +38,34 @@ its `e2e/layout.spec.ts` green).
 - `e2e/offline.spec.ts`: first visit primes the IndexedDB cache; second context with iptv routes aborted
   and the same storage state → offline notice, 07036 region still resolves.
 - `states.itest.tsx`: each state renders its message and retry calls the right store action.
-- All earlier e2e journeys still pass.
+- All earlier e2e specs still pass: LB-51's journeys, `e2e/layout.spec.ts` (LB-57) and
+  `e2e/docker-smoke.spec.ts` (skips without `BASE_URL`).
+
+## Notes from Wave 4 (see plan README *Wave 4 findings*)
+
+- Route upstream in `perf.spec.ts` and `offline.spec.ts` with LB-51's `mockUpstream(page, opts)` from
+  `e2e/support/routes.ts` (serve the generated 1,000-channel lineup through `opts.rawOverrides` or
+  `opts.files`). Don't write a second route helper. Don't edit `routes.ts`; if it lacks something,
+  report it.
+- **Virtualization vs LB-50:** the `DndContext`, selection and drop planning live in `LineupBoard.tsx`
+  (`src/ui/dnd/*`, `selection.ts`). Rows and collapsed or empty sections are the drop targets, and handles
+  are `Drag <name>` / `Drag category <name>`. Virtualized rows must stay valid drop targets.
+  Shift-range selection works on visible rows, and the keyboard drag must scroll the target into view.
+  `src/ui/dnd.itest.tsx` must stay green; it mocks `getBoundingClientRect`, so adapt the mock rather than
+  delete assertions.
+- **Styling:** follow the hooks contract, including its rule against positional selectors. LB-51's board
+  journey collapses categories and drops on a collapsed header, so keep collapsed sections compact.
+- **Cosmetic gaps LB-57 left (fix them in `layout.css`, or in markup where the hook is missing):**
+  - `RuleEditor` rule rows wrap awkwardly, with a blank gap above Rule 1.
+  - The station table is cramped in the drawer.
+  - Counts aren't pluralised ("1 channels").
+  - `Modal` in `DownloadDialog.tsx` uses inline styles that force `!important` in `layout.css`; move them
+    into the stylesheet.
+- **Running e2e in an agent sandbox:** plain `npm run test:e2e` cannot launch Chromium there. Run through
+  an untracked config outside the repo that mirrors `playwright.config.ts` and adds
+  `launchOptions: { executablePath: "/opt/pw-browsers/chromium" }`. Never commit it.
+- No timing-dependent tests without fake timers. The perf budget reads `performance.measure`, not
+  wall-clock sleeps.
 
 ## Out of scope
 
