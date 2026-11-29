@@ -127,6 +127,9 @@ cross-cutting infrastructure.
 | LB-52 | Loading/empty/error/offline states + perf budget | 5 | Sonnet | LB-51 | [card](tasks/LB-52-hardening-perf.md) |
 | LB-54 | Nightly live canary | 5 | Haiku | LB-51, LB-22 | [card](tasks/LB-54-live-canary.md) |
 | LB-55 | Final CI gates: coverage thresholds, required checks | 5 | Haiku | all core tasks | [card](tasks/LB-55-ci-gates.md) |
+| LB-58 | Core branch coverage: tie-breaks and fallbacks | 6 | Sonnet | LB-55 | [card](tasks/LB-58-core-branch-coverage.md) |
+| LB-59 | Start screen: no layout shift when the base list arrives | 6 | Haiku | LB-52 | [card](tasks/LB-59-start-screen-cls.md) |
+| LB-60 | Tests: Delete (🗑) on a base category | 6 | Sonnet | LB-41, LB-32 | [card](tasks/LB-60-delete-category-tests.md) |
 
 **Model choice.** Sonnet gets tasks with judgment calls (algorithms with subtle semantics, research,
 UI interaction design, anything touching several layers). Haiku gets tasks whose card fully
@@ -696,6 +699,8 @@ type AppState = {
   recipe: Recipe | null; base: Lineup | null; baseSha?: string; latestSha?: string;
   iptv: { channels; feeds; fetchedAt; fromCache; offline } | null;
   staticData: { zipDma; dmas; corrections } | null;
+  iptvError?: string;    // iptv-org load failed; the board stays usable without regions (LB-32; documented Wave 6)
+  staticError?: string;  // zip/market tables failed to load (LB-32; documented Wave 6)
   derived: Derived; canUndo: boolean; canRedo: boolean;
   // actions
   init(opts?: { search?: string }): Promise<void>;                 // autosave → ?recipe= → start screen
