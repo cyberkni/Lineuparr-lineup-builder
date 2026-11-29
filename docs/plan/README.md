@@ -430,6 +430,99 @@ Wave 4 merged to `main` at `0776751`. These override the spec and earlier cards 
     expected stations. 80205 and 94040 add Denver and San Francisco at the end, with no alerts or overlap
     text.
 
+## Wave 5 findings (2026-11-29)
+
+Wave 5 merged to `main` at `c491c65`. These override the spec and earlier cards where they conflict.
+
+- **Parallel e2e in worktrees share port 4173.** `playwright.config.ts` serves `vite preview` on 4173 with
+  `reuseExistingServer` unless `CI` is set, so an agent's e2e run can silently test another worktree's
+  build. From Wave 5 on, agents and the orchestrator run e2e as
+  `CI=1 PW_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e -- --trace off`. `CI=1` makes
+  Playwright refuse a server it didn't start, and it also turns on one retry, so report any test that only
+  passed on retry. Check that the port is free first:
+  `bash -c 'exec 3<>/dev/tcp/127.0.0.1/4173' 2>/dev/null && echo BUSY || echo FREE` (`ss` isn't installed).
+  Back-to-back runs can hit "Found another Vite preview process" while the previous preview shuts down. In
+  that case no test ran; rerun it.
+- **CI gates (LB-55).**
+  - Coverage covers `src/core` only, with a gate of 90 % lines and 90 % branches. At merge it stood at
+    99.47 % lines and 90.38 % branches, so the branch margin is thin.
+  - Several files are under 90 % branches on their own: `lineup.ts` 75 %, `regions/channels.ts` 75.3 %,
+    `regions/resolve.ts` 78.6 %, `regions/correct.ts` 88.3 %, `export/validate.ts` 88.9 %,
+    `recipe/io.ts` 88.5 %. The gate is global, so they don't fail it yet; they are follow-up test work.
+  - The `unit` job uploads the whole `coverage/` directory as `coverage-summary`.
+  - `gate` needs lint, unit, integration, e2e, pytest and contract, and is the single check to watch.
+    `CONTRIBUTING.md` records the merge rules.
+- **Live canary (LB-54).**
+  - `canary.yml` runs at 07:41 UTC and on demand, never on push or pull request. It has three jobs:
+    - `live-python`: `pytest -m live`, then the contract tests with `LINEUPARR_REF=main`.
+    - `live-e2e`: the journeys under `LIVE=1`.
+    - `report`: opens `Canary failed: <date>`, or comments on the open `canary` issue.
+  - `tools/tests/live/conftest.py` deselects `live` unless `-m` is given. Without it, tools/pyproject's
+    `addopts` isn't read from the repo root and the offline `pytest` would hit the network.
+  - **Live results from an agent sandbox:**
+    - Passed: iptv-org feeds and channels (API host), the NYC callsigns WCBS/WABC/WNYW, and every corrections
+      channel id. `LINEUPARR_REF=main` contract: 9 passed.
+    - The two Lineuparr listing tests error with `api.github.com` 403, which is expected in a sandbox (no git
+      fallback, by design).
+    - The `LIVE=1` journeys fail here at `startBoard`, because the start screen lists bases through
+      `api.github.com`. They are unverified until the first CI canary run.
+  - Under `LIVE=1`, the board journey checks structure instead of the golden, and the two fixture-served
+    recipe tests skip. The regions journey's exact eight-station set stays live.
+- **Hardening and perf (LB-52).**
+  - **Owner decision (2026-11-29):** the store gains `reloadData()` (additive; see *Frozen contracts →
+    Store*). It retries the iptv-org and market-data load without refetching the base. No other action
+    could, so the drawer's Retry needs it. LB-52 added it without asking first; it landed as its own commit.
+  - Shared `Loading`, `EmptyState` and `ErrorState` live in `src/ui/states/`, with new test ids of the same
+    names. They cover:
+    - the start screen: base load failed, with Retry;
+    - the listing failure: Retry, plus "Enter a URL instead";
+    - the BasePicker: a failed `changeBase` with Retry;
+    - the drawer: station data loading or failed, with Retry → `reloadData`;
+    - an empty board.
+  - Offline with a cache, the drawer shows "Station data is from <age> ago (offline)". A cache under 24 h
+    never goes to the network, so `offline.spec.ts` sets the clock two days ahead.
+  - Categories over 150 rows render through `VirtualRows` (a window about 28rem tall). Dragged rows stay
+    mounted, every mounted row is a drop target, and shift-range selection works from row indexes.
+  - `board:start` is marked when the base lands in the store. `board:ready` and `measure("board")` come from
+    a layout effect.
+  - **Perf medians (1,000 channels, 12 categories):**
+    - 60–67 ms with the perf spec run alone;
+    - 78–93 ms in the parallel full suite here;
+    - 82.1 ms in GitHub CI.
+
+    One sandbox sample hit 122.8 ms, and the budget is 100 ms. If CI ever flakes, run `perf.spec.ts` in its
+    own serial project rather than raise the budget.
+  - **Cosmetic gaps from Wave 4, all fixed:**
+    - Counts are pluralised.
+    - `Modal`'s inline styles moved to `layout.css`, so its `!important`s are gone.
+    - At 1280, the station table fits the drawer (now `minmax(320px, 520px)`) without horizontal scroll. At
+      ≤ 560 px each station stacks into three lines, with the column headings hidden.
+    - Every RuleRow lays out the same way at any width. The value input and the `role="group"` "Rule N
+      actions" (↑ ↓ Remove) share a wrapper `div`, so the controls wrap as one unit.
+  - The channel number is now a `<data value>` element, styled as `[data-testid^="channel-"] > data`.
+    LB-52 was returned once to drop an adjacent-sibling (`+`) selector. The hooks contract now bans `+` and
+    `~` with the positional chains.
+  - Returned twice: the first time for the `+` selector, the cramped station table, the RuleEditor wrap at
+    375 px, and to split `reloadData` into its own commit; the second time for Rule 1's controls wrapping
+    differently at 1280.
+- **Flake watch:** the offline board journey once passed only on retry on `main` under `CI=1` (seen by
+  LB-54). It hasn't recurred in later runs, here or in CI.
+- **Checkpoint after Wave 5 (built app via `vite preview`, all upstream routed to fixtures, one worker).**
+  All passed, with no page errors and no unmocked requests. The only console errors are the 500 and the
+  aborted iptv requests the checks inject.
+  - **Board:** the same steps as the Wave 4 checkpoint give `Favorites: [ESPN, CNN]`, News without CNN,
+    and NJ Locals in place of Local.
+  - **Recipe:** export, then import in a fresh context. The second download is identical except `date`.
+  - **Regions:** 07036 with No Spanish, WNET for PBS, and WTBY/WRNN unchecked gives the eight stations.
+    80205 and 94040 follow, with no alerts and no overlap text.
+  - **Base load failure:** the raw base served as 500 shows "Could not load the base file: the server
+    answered HTTP 500. Retry, or pick another base lineup." Retry then loads the board.
+  - **iptv-org offline with a cache:** a second page in the same context, with the clock two days ahead
+    and iptv-org aborted, restores the region and shows "Station data is from 2 d ago (offline)". WNET is
+    still listed.
+  - **1,000 channels:** 400 + 300 + 10 × 30. `board` measured 60.9 ms, and only 23 rows of the 400-row
+    category were mounted. Search finds row 399.
+
 ---
 
 ## Frozen contracts
@@ -597,6 +690,7 @@ type AppState = {
   acceptBaseUpdate(): Promise<void>;                               // re-pin base.sha to latest
   usePinnedBase(): Promise<void>;                                  // go back to the pinned sha
   moveRegion(id: string, toIndex: number): void;                   // added by LB-56 (Wave 4); one undo step
+  reloadData(): Promise<void>;                                     // added by LB-52 (Wave 5); retry iptv-org + market data, no-op without a recipe
 };
 useStore: UseBoundStore<StoreApi<AppState>>
 ```
@@ -613,7 +707,8 @@ useStore: UseBoundStore<StoreApi<AppState>>
 | `StartScreen.tsx`, `StatusChips.tsx`, `BaseUpdatedBanner.tsx`, `NeedsAttention.tsx` | LB-43 |
 | `dnd/*`, `selection.ts`, `BulkBar.tsx` (+ edits to `LineupBoard.tsx`, `CategorySection.tsx`, `ChannelRow.tsx`) | LB-50 |
 
-`src/state/store.ts` and `store.test.ts` (LB-32) are edited by **LB-56** in Wave 4, for `moveRegion` only.
+`src/state/store.ts` and `store.test.ts` (LB-32) are edited by **LB-56** in Wave 4, for `moveRegion` only,
+and by **LB-52** in Wave 5, for `reloadData` only (owner decision).
 
 ### UI styling hooks (Wave 4; LB-57 styles them, every UI card keeps them)
 
@@ -624,8 +719,9 @@ useStore: UseBoundStore<StoreApi<AppState>>
 - Classes: `app`, `app-body` (App), `chip` (StatusChips), `modal-backdrop` (DownloadDialog).
 - Test ids: the component roots (`TopBar`, `BasePicker`, `StatusChips`, `BaseUpdatedBanner`,
   `NeedsAttention`, `LineupBoard`, `SearchBox`, `RegionsDrawer`, `RegionCard`, `RuleEditor`, `RuleRow`,
-  `StationTable`, `ZipResult`, `StartScreen`, `BulkBar`) and the board prefixes `category-`, `channel-`,
-  `count-`, `aliases-`, `dup-`, `menu-`, `add-category-`.
+  `StationTable`, `ZipResult`, `StartScreen`, `BulkBar`), the shared states `Loading`, `EmptyState`,
+  `ErrorState` (Wave 5), and the board prefixes `category-`, `channel-`, `count-`, `aliases-`, `dup-`,
+  `menu-`, `add-category-`.
 - State attributes: `data-region` (category section), `data-highlighted`, `data-selected`,
   `data-dragging` (channel row; `data-dragging` also on a dragged category), `data-drop="ok" | "refused"`
   (category section during a drag). Values are `"true"` / `"false"` except `data-drop`.
@@ -633,8 +729,9 @@ useStore: UseBoundStore<StoreApi<AppState>>
   never `null` (App.itest relies on the roots). Menus, dialogs and other inner parts may unmount.
   `layout.css` keeps `[hidden] { display: none !important; }`.
 - Inside a hooked root, plain element, attribute (`button[aria-label^="Drag "]`) and `:has()` selectors are
-  fine. Positional chains (`:first-child`, `nth-child`, `li > span:first-child`) are not, because they
-  break when a card adds a child (Wave 4: LB-50's drag handle).
+  fine, and so is the child combinator `>`. Positional chains (`:first-child`, `nth-child`,
+  `li > span:first-child`) and the sibling combinators `+` and `~` are not, because they break when a card
+  adds a child (Wave 4: LB-50's drag handle; Wave 5: LB-52 was returned for a `+` rule).
 
 A card that removes or renames one of these hooks must say so in its report; a card that needs a new hook
 asks for it under "Blocked / contract change needed".
@@ -671,6 +768,21 @@ asks for it under "Blocked / contract change needed".
     (nginx temp paths) and LB-51 (board drag against LB-50's drop targets).
   - On GitHub, CI and Docker are green, and Pages waits on the repo setting.
   - The checkpoint after Wave 4 passed (see *Wave 4 findings*).
+- **Wave 5 merge order:** LB-55, LB-54, then **LB-52 last**. LB-55 and LB-54 touch only config, workflows
+  and tests. LB-52 rewrites UI and rebased onto LB-54's LIVE guards. Each rebase reran the full command set
+  with e2e under `CI=1` (see *Wave 5 findings*).
+- **Wave 5 status:** LB-55, LB-54 and LB-52 merged to `main` at `c491c65` (2026-11-29), in that order.
+  LB-55 and LB-54 merged while LB-52 was out for its final fix. The wave gate on `main` is green:
+  - 378 unit and 104 integration tests;
+  - coverage on `src/core` of 99.47 % lines and 90.38 % branches;
+  - pytest 29 passed, contract 9 passed;
+  - `npm run build` OK and actionlint clean;
+  - e2e 18 passed with 1 skipped, and a perf median of 78 ms.
+
+  LB-52 was returned twice (see *Wave 5 findings*); LB-55 and LB-54 passed first time. On GitHub, CI
+  (with `gate`) and Docker are green for `ea80b41`, `e28ee5b` and `c491c65`, and Pages still waits on the
+  repo setting. The canary hasn't run yet; the first scheduled run is 07:41 UTC. The checkpoint after
+  Wave 5 passed (see *Wave 5 findings*).
 - **Who merges:** an orchestrator verifies each task branch and merges it; implementing agents stop at a
   green, committed branch (see AGENT_BRIEF).
 - **Checkpoint after Wave 2:** run the 07036 exact-set test (LB-30) and the base-only golden (LB-14)
