@@ -81,10 +81,7 @@ const row = (cat: string, name: string): HTMLElement =>
   screen.getByTestId(`channel-${cat}-${name}`);
 const section = (cat: string): HTMLElement => screen.getByTestId(`category-${cat}`);
 const handle = (name: string): HTMLElement => screen.getByRole("button", { name: `Drag ${name}` });
-const tick = (): Promise<void> =>
-  act(async () => {
-    await new Promise((r) => setTimeout(r, 5));
-  });
+const tick = (): Promise<void> => act(async () => {});
 const names = (): string[] =>
   screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent ?? "");
 const ch = (cat: string, c: { name: string; number?: string | number }) => ({
@@ -183,17 +180,17 @@ describe("keyboard drag and drop", () => {
   it("moves a row to another category: one moveChannel, with drag and drop markers", async () => {
     const { applyOp } = spy();
     await u.click(screen.getByRole("button", { name: `Collapse ${SPORTS}` }));
-    expect(row(NEWS, N0.name)).toHaveAttribute("data-dragging", "false");
-    expect(section(SPORTS)).not.toHaveAttribute("data-drop");
+    await waitFor(() => expect(row(NEWS, N0.name)).toHaveAttribute("data-dragging", "false"));
+    await waitFor(() => expect(section(SPORTS)).not.toHaveAttribute("data-drop"));
 
     await lift(handle(N0.name), newsRows.length);
-    expect(row(NEWS, N0.name)).toHaveAttribute("data-dragging", "true");
-    expect(section(SPORTS)).toHaveAttribute("data-drop", "ok");
+    await waitFor(() => expect(row(NEWS, N0.name)).toHaveAttribute("data-dragging", "true"));
+    await waitFor(() => expect(section(SPORTS)).toHaveAttribute("data-drop", "ok"));
     expect(applyOp).not.toHaveBeenCalled();
 
     await u.keyboard(" ");
     await tick();
-    expect(applyOp).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(applyOp).toHaveBeenCalledTimes(1));
     expect(applyOp).toHaveBeenCalledWith({
       op: "moveChannel",
       ch: ch(NEWS, N0),
@@ -203,7 +200,7 @@ describe("keyboard drag and drop", () => {
     expect(useStore.getState().derived.lineup.categories[0]!.channels).toHaveLength(
       newsRows.length - 1,
     );
-    expect(section(SPORTS)).not.toHaveAttribute("data-drop");
+    await waitFor(() => expect(section(SPORTS)).not.toHaveAttribute("data-drop"));
   });
 
   it("Alt held at the drop copies instead of moving", async () => {
@@ -212,7 +209,7 @@ describe("keyboard drag and drop", () => {
     await lift(handle(N0.name), newsRows.length);
     await u.keyboard("{Alt>}{ }{/Alt}");
     await tick();
-    expect(applyOp).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(applyOp).toHaveBeenCalledTimes(1));
     expect(applyOp).toHaveBeenCalledWith({
       op: "copyChannel",
       ch: ch(NEWS, N0),
@@ -226,10 +223,10 @@ describe("keyboard drag and drop", () => {
   it("reorders within a category with one reorderChannel at the target index", async () => {
     const { applyOp } = spy();
     await lift(handle(N0.name), 2);
-    expect(section(NEWS)).toHaveAttribute("data-drop", "ok");
+    await waitFor(() => expect(section(NEWS)).toHaveAttribute("data-drop", "ok"));
     await u.keyboard(" ");
     await tick();
-    expect(applyOp).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(applyOp).toHaveBeenCalledTimes(1));
     expect(applyOp).toHaveBeenCalledWith({ op: "reorderChannel", ch: ch(NEWS, N0), index: 2 });
     expect(
       useStore
@@ -249,7 +246,7 @@ describe("keyboard drag and drop", () => {
     await tick();
     expect(applyOp).not.toHaveBeenCalled();
     expect(applyOps).not.toHaveBeenCalled();
-    expect(row(NEWS, N0.name)).toHaveAttribute("data-dragging", "false");
+    await waitFor(() => expect(row(NEWS, N0.name)).toHaveAttribute("data-dragging", "false"));
   });
 
   it("reorders a category header with one moveCategory", async () => {
@@ -259,11 +256,11 @@ describe("keyboard drag and drop", () => {
     // Collapse nothing: category targets are the sections, listed in order.
     await u.keyboard("{ArrowDown}");
     await tick();
-    expect(section(NEWS)).toHaveAttribute("data-dragging", "true");
-    expect(section(SPORTS)).toHaveAttribute("data-drop", "ok");
+    await waitFor(() => expect(section(NEWS)).toHaveAttribute("data-dragging", "true"));
+    await waitFor(() => expect(section(SPORTS)).toHaveAttribute("data-drop", "ok"));
     await u.keyboard(" ");
     await tick();
-    expect(applyOp).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(applyOp).toHaveBeenCalledTimes(1));
     expect(applyOp).toHaveBeenCalledWith({ op: "moveCategory", name: NEWS, index: 1 });
     expect(names().slice(0, 3)).toEqual([SPORTS, NEWS, REGIONAL]);
   });
@@ -273,13 +270,13 @@ describe("keyboard drag and drop", () => {
     const { applyOp, applyOps } = spy();
     await u.click(screen.getByRole("button", { name: `Collapse ${SPORTS}` }));
     await lift(handle(N0.name), newsRows.length);
-    expect(section(SPORTS)).toHaveAttribute("data-drop", "refused");
+    await waitFor(() => expect(section(SPORTS)).toHaveAttribute("data-drop", "refused"));
     await u.keyboard(" ");
     await tick();
     expect(applyOp).not.toHaveBeenCalled();
     expect(applyOps).not.toHaveBeenCalled();
-    expect(section(SPORTS)).not.toHaveAttribute("data-drop");
-    expect(row(NEWS, N0.name)).toHaveAttribute("data-dragging", "false");
+    await waitFor(() => expect(section(SPORTS)).not.toHaveAttribute("data-drop"));
+    await waitFor(() => expect(row(NEWS, N0.name)).toHaveAttribute("data-dragging", "false"));
   });
 
   it("dragging a selected row drags the whole selection as one batch", async () => {
@@ -292,12 +289,12 @@ describe("keyboard drag and drop", () => {
     await u.click(screen.getByRole("button", { name: `Collapse ${SPORTS}` }));
     await u.click(screen.getByRole("button", { name: `Collapse ${REGIONAL}` }));
     await lift(handle(N0.name), newsRows.length + 2);
-    expect(row(NEWS, N1.name)).toHaveAttribute("data-dragging", "true");
-    expect(section(MOVIES)).toHaveAttribute("data-drop", "ok");
+    await waitFor(() => expect(row(NEWS, N1.name)).toHaveAttribute("data-dragging", "true"));
+    await waitFor(() => expect(section(MOVIES)).toHaveAttribute("data-drop", "ok"));
     await u.keyboard(" ");
     await tick();
-    expect(applyOp).toHaveBeenCalledTimes(0);
-    expect(applyOps).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(applyOp).toHaveBeenCalledTimes(0));
+    await waitFor(() => expect(applyOps).toHaveBeenCalledTimes(1));
     expect(applyOps.mock.calls[0]![0]).toEqual([
       { op: "moveChannel", ch: ch(NEWS, N0), to: MOVIES },
       { op: "moveChannel", ch: ch(NEWS, N1), to: MOVIES },
@@ -334,7 +331,7 @@ describe("BulkBar", () => {
     await u.click(within(bar).getByRole("button", { name: "Move to…" }));
     await u.click(within(bar).getByRole("menuitem", { name: MOVIES }));
     expect(applyOp).not.toHaveBeenCalled();
-    expect(applyOps).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(applyOps).toHaveBeenCalledTimes(1));
     expect(applyOps.mock.calls[0]![0]).toEqual(
       [N0, N1, N2].map((c) => ({ op: "moveChannel", ch: ch(NEWS, c), to: MOVIES })),
     );
