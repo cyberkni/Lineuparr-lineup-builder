@@ -47,7 +47,11 @@ journeys against real upstream).
 
 ## Notes from Wave 3 (see plan README *Wave 3 findings*)
 
-- The UI is unstyled (one long column); locate elements by role, label and `data-testid`, not layout.
+- LB-57 styles the UI and LB-50 adds drag and drop in this same wave, and LB-51 merges **last** in Wave 4
+  (the orchestrator rebases it onto them and reruns `npm run test:e2e`). Locate elements by role, label
+  and `data-testid`, never by position or layout. If a step breaks only after the rebase (an element
+  covered by the sticky top bar or the BulkBar, a popover menu), fix the journey, not the app.
+- LB-56 adds `Move <category> up/down` buttons to region cards; the journeys don't need them.
 - The download dialog always opens. Fixture bases with a duplicate-number warning (US Verizon FIOS has
   `"1461-1474"` twice) show **Download anyway** instead of **Download**; match either.
 - Region rows use the full channel name in their test id: `channel-<category>-WABC-TV (ABC)`.

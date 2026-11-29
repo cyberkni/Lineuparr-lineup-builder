@@ -4,7 +4,7 @@ Source design: [`docs/design/lineup-builder-design-spec.md`](../design/lineup-bu
 (snapshot of the [live design doc](https://claude.ai/artifact/CktYGTGUkRMt8SZeMCoAme), rev 29).
 Plan written 2026-11-28.
 
-This plan turns the design's seven stages into **29 task cards**. Each card can go to a single
+This plan turns the design's seven stages into **31 task cards**. Each card can go to a single
 Sonnet or Haiku agent with no other context than:
 
 1. [`AGENT_BRIEF.md`](AGENT_BRIEF.md): rules every agent follows (git, file ownership, commands, done-definition)
@@ -75,6 +75,8 @@ flowchart LR
     LB50[LB-50 drag/drop + multi-select<br/>Sonnet]
     LB51[LB-51 Playwright journeys<br/>Sonnet]
     LB53[LB-53 Docker + Pages + README<br/>Haiku]
+    LB56[LB-56 region reorder<br/>Sonnet]
+    LB57[LB-57 stylesheet<br/>Sonnet]
   end
   subgraph W5[Wave 5 · hardening]
     LB52[LB-52 states + perf<br/>Sonnet]
@@ -86,7 +88,7 @@ flowchart LR
 
 Design stages map to tasks like this: Stage 0 = LB-03 · Stage 1 = LB-10, LB-11 · Stage 2 = LB-12–14,
 LB-20, LB-31 · Stage 3 = LB-19, LB-32, LB-40, LB-41, LB-50 · Stage 4 = LB-43 (+ LB-20, LB-32) ·
-Stage 5 = LB-15–18, LB-21, LB-30, LB-42 · Stage 6 = LB-52–55. LB-01, LB-02, LB-22, LB-51 are
+Stage 5 = LB-15–18, LB-21, LB-30, LB-42, LB-56 · Stage 6 = LB-52–55. LB-01, LB-02, LB-22, LB-51, LB-57 are
 cross-cutting infrastructure.
 
 ## Task index
@@ -120,6 +122,8 @@ cross-cutting infrastructure.
 | LB-50 | Drag and drop, Alt-copy, multi-select, bulk actions | 4 | Sonnet | LB-41 | [card](tasks/LB-50-drag-drop-multiselect.md) |
 | LB-51 | Playwright journeys (stages 3–5) + route helper | 4 | Sonnet | Wave 3 | [card](tasks/LB-51-e2e-journeys.md) |
 | LB-53 | Dockerfile, GitHub Pages workflow, README | 4 | Haiku | Wave 3 | [card](tasks/LB-53-deploy.md) |
+| LB-56 | Region reorder: `moveRegion` store action + ↑↓ on region cards | 4 | Sonnet | LB-32, LB-42 | [card](tasks/LB-56-region-reorder.md) |
+| LB-57 | Base stylesheet: layout, theme, component styles (CSS only) | 4 | Sonnet | Wave 3 | [card](tasks/LB-57-stylesheet.md) |
 | LB-52 | Loading/empty/error/offline states + perf budget | 5 | Sonnet | LB-51 | [card](tasks/LB-52-hardening-perf.md) |
 | LB-54 | Nightly live canary | 5 | Haiku | LB-51, LB-22 | [card](tasks/LB-54-live-canary.md) |
 | LB-55 | Final CI gates: coverage thresholds, required checks | 5 | Haiku | all core tasks | [card](tasks/LB-55-ci-gates.md) |
@@ -290,14 +294,15 @@ Wave 3 merged to `main` at `8eda143`. These override the spec and earlier cards 
   `NeedsAttention`, `LineupBoard`, `RegionsDrawer` (and `StartScreen` when `recipe === null`). A component
   that is "hidden" renders that root empty (LB-43 uses the `hidden` attribute), never `null`. LB-50 and
   LB-52 must keep this.
-- **Open: region reorder has no store action.** LB-42's card asks for ↑↓ to reorder regions, but the store
-  has none (`updateRegion` patches one region). LB-42 shipped without the buttons. Proposed fix, pending
-  owner decision: add `moveRegion(id: string, toIndex: number)` to the store (one undo step; an additive
-  LB-32 contract change), then the buttons on `RegionCard`.
-- **Open: the UI is unstyled.** `layout.css`, `App.tsx` and `main.tsx` are frozen, so no Wave 3 card could
-  add or import CSS. The app works but renders as one long unstyled column. LB-52 (Wave 5) is the first
-  card allowed to edit `src/ui/**`, so LB-51's Wave 4 journeys run against the unstyled UI. Pending owner
-  decision: leave it to LB-52, or give one Wave 4 card ownership of `layout.css`.
+- **Region reorder had no store action** (LB-42's card asked for ↑↓, but `updateRegion` patches one
+  region, so LB-42 shipped without the buttons). **Owner decision (2026-11-29): fix in Wave 4.** New card
+  **LB-56** adds `moveRegion(id, toIndex)` to the store (one undo step; additive contract change) and the
+  ↑↓ buttons on `RegionCard`.
+- **The UI was unstyled.** `layout.css`, `App.tsx` and `main.tsx` were frozen, so no Wave 3 card could add
+  or import CSS; the app rendered as one long unstyled column. **Owner decision (2026-11-29): fix in
+  Wave 4.** New card **LB-57** takes over `layout.css` and styles the app with CSS only, through the
+  selectors in *Frozen contracts → UI styling hooks*, so it can run beside LB-50 and LB-56, which edit
+  components. LB-50 sets the drag/selection state attributes LB-57 styles.
 - **Top bar (LB-40).**
   - Package and file-name inputs keep a local draft and call `setMeta` on blur or Enter, so typing is
     one undo step, not one per keystroke. An invalid file name is still saved (with the inline
@@ -507,6 +512,7 @@ type AppState = {
   dropStaleOp(index: number): void; retargetStaleOp(index: number, op: Op): void;
   acceptBaseUpdate(): Promise<void>;                               // re-pin base.sha to latest
   usePinnedBase(): Promise<void>;                                  // go back to the pinned sha
+  moveRegion(id: string, toIndex: number): void;                   // added by LB-56 (Wave 4); one undo step
 };
 useStore: UseBoundStore<StoreApi<AppState>>
 ```
@@ -515,12 +521,36 @@ useStore: UseBoundStore<StoreApi<AppState>>
 
 | File(s) under `src/ui/` | Owner |
 | --- | --- |
-| `App.tsx`, `main.tsx`, `layout.css` | LB-01 (then frozen; LB-52 may edit) |
+| `App.tsx`, `main.tsx` | LB-01 (then frozen; LB-52 may edit) |
+| `layout.css` | LB-01, then **LB-57** (Wave 4), then LB-52 may edit |
 | `TopBar.tsx`, `BasePicker.tsx`, `DownloadDialog.tsx`, `useShortcuts.ts` | LB-40 |
 | `LineupBoard.tsx`, `CategorySection.tsx`, `ChannelRow.tsx`, `CategoryDialogs.tsx`, `SearchBox.tsx` | LB-41 |
-| `RegionsDrawer.tsx`, `RegionCard.tsx`, `RuleEditor.tsx`, `StationTable.tsx` | LB-42 |
+| `RegionsDrawer.tsx`, `RegionCard.tsx`, `RuleEditor.tsx`, `StationTable.tsx` | LB-42; `RegionsDrawer.tsx`, `RegionCard.tsx`, `regions.itest.tsx` then **LB-56** (Wave 4) |
 | `StartScreen.tsx`, `StatusChips.tsx`, `BaseUpdatedBanner.tsx`, `NeedsAttention.tsx` | LB-43 |
-| `dnd/*`, `selection.ts`, `BulkBar.tsx` | LB-50 |
+| `dnd/*`, `selection.ts`, `BulkBar.tsx` (+ edits to `LineupBoard.tsx`, `CategorySection.tsx`, `ChannelRow.tsx`) | LB-50 |
+
+`src/state/store.ts` and `store.test.ts` (LB-32) are edited by **LB-56** in Wave 4, for `moveRegion` only.
+
+### UI styling hooks (Wave 4; LB-57 styles them, every UI card keeps them)
+
+`layout.css` may select only these, so components can change inside without breaking styles:
+
+- Elements, ARIA and state: `role="dialog" | "alert" | "status" | "note" | "menu" | "menuitem" | "group"`,
+  `aria-*`, `[hidden]`, `:disabled`, `:focus-visible`.
+- Classes: `app`, `app-body` (App), `chip` (StatusChips), `modal-backdrop` (DownloadDialog).
+- Test ids: the component roots (`TopBar`, `BasePicker`, `StatusChips`, `BaseUpdatedBanner`,
+  `NeedsAttention`, `LineupBoard`, `SearchBox`, `RegionsDrawer`, `RegionCard`, `RuleEditor`, `RuleRow`,
+  `StationTable`, `ZipResult`, `StartScreen`, `BulkBar`) and the board prefixes `category-`, `channel-`,
+  `count-`, `aliases-`, `dup-`, `menu-`, `add-category-`.
+- State attributes: `data-region` (category section), `data-highlighted`, `data-selected`,
+  `data-dragging` (channel row; `data-dragging` also on a dragged category), `data-drop="ok" | "refused"`
+  (category section during a drag). Values are `"true"` / `"false"` except `data-drop`.
+- A component **root** listed above that has nothing to show keeps rendering with the `hidden` attribute,
+  never `null` (App.itest relies on the roots). Menus, dialogs and other inner parts may unmount.
+  `layout.css` keeps `[hidden] { display: none !important; }`.
+
+A card that removes or renames one of these hooks must say so in its report; a card that needs a new hook
+asks for it under "Blocked / contract change needed".
 
 ---
 
@@ -539,7 +569,13 @@ useStore: UseBoundStore<StoreApi<AppState>>
 - **Wave 3 status:** LB-40, LB-41, LB-42, LB-43 merged to `main` at `8eda143` (2026-11-29); wave gate green
   (360 unit + 77 integration tests, pytest 29 passed, contract 8 passed, `npm run build` OK). LB-42 was
   returned once to assert the subchannel on the real board after LB-41 merged. Smoke check of the built app
-  passed (see *Wave 3 findings*). Open before Wave 4: region reorder store action, styling ownership.
+  passed (see *Wave 3 findings*). Both open items (region reorder, styling) are scheduled in Wave 4 as
+  LB-56 and LB-57.
+- **Wave 4 merge order** (not card-number order): LB-56, LB-50, LB-57, LB-53, then **LB-51 last**. From Wave 4 on, each rebase also
+  runs `npm run build && npm run test:e2e -- --trace off` (LB-57 and LB-53 add e2e specs). LB-57 merges after
+  LB-50 and LB-56 so its layout spec runs against their markup; LB-51 merges after everything so its
+  journeys run against the final styled board. The Wave 4 gate adds `npm run test:e2e` to the usual
+  commands.
 - **Who merges:** an orchestrator verifies each task branch and merges it; implementing agents stop at a
   green, committed branch (see AGENT_BRIEF).
 - **Checkpoint after Wave 2:** run the 07036 exact-set test (LB-30) and the base-only golden (LB-14)

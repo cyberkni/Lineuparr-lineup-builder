@@ -29,6 +29,21 @@ May edit (LB-41 is merged by now): `src/ui/LineupBoard.tsx`, `src/ui/CategorySec
 - **BulkBar** appears with ≥ 2 selected: **Move to…**, **Copy to…**, **Remove** → one `applyOps` batch
   (one undo step). Dragging a selected row drags the whole selection.
 
+## Styling hooks (contract with LB-57, same wave)
+
+LB-57 styles the app from `layout.css` alone, in parallel with this card, using the selectors in plan
+README *Frozen contracts → UI styling hooks*. So:
+
+- Keep every existing `data-testid`, `data-region` and `data-highlighted` attribute on the same elements
+  (category `<section>`, channel `<li>`), and the `BulkBar` root `data-testid="BulkBar"`.
+- Set these state attributes (value `"true"` or the named string; remove or set `"false"` otherwise):
+  `data-selected="true"` on a selected channel row; `data-dragging="true"` on the row (or category
+  section) being dragged; `data-drop="ok"` or `data-drop="refused"` on the category section under the
+  pointer or keyboard drag target while a drag is over it.
+- No CSS files and no `className`-based styling: `layout.css` is LB-57's this wave. Inline styles only
+  for what dnd-kit needs (`transform`, `transition`).
+- Integration tests assert these attributes (one assertion each: selected, dragging, drop ok, drop refused).
+
 ## Tests (acceptance)
 
 - `selection.ts` unit tests for click / shift / ctrl sequences.

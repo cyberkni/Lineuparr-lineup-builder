@@ -15,6 +15,8 @@ Make every failure mode visible and recoverable, and keep a 1,000-channel lineup
 May edit any file under `src/ui/` (no other wave-5 task touches UI). New: `src/ui/states/*`,
 `e2e/perf.spec.ts`, `e2e/offline.spec.ts`, `src/ui/states.itest.tsx`.
 Do not change `src/core/**`, `src/state/**` signatures.
+Style new states in `src/ui/layout.css` (LB-57's stylesheet; keep its *UI styling hooks* selectors and
+its `e2e/layout.spec.ts` green).
 
 ## Behavior
 
