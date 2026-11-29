@@ -36,7 +36,7 @@ test("board journey: rename, add, copy, drag, download matches the golden", asyn
     .getByRole("button", { name: /^Collapse / })
     .evaluateAll((els) => els.map((el) => (el.getAttribute("aria-label") ?? "").slice("Collapse ".length)));
   for (const name of names) {
-    if (name === "Favorites" || name === "Sports") continue;
+    if (name === "Sports") continue;
     await page.getByRole("button", { name: `Collapse ${name}`, exact: true }).click();
   }
 
@@ -45,16 +45,19 @@ test("board journey: rename, add, copy, drag, download matches the golden", asyn
   const target = page.getByTestId("category-Favorites");
   await expect(row).toBeVisible();
   await expect(target).toBeVisible();
+  await row.scrollIntoViewIfNeeded();
   const from = (await row.boundingBox())!;
   const to = (await target.boundingBox())!;
-  await page.mouse.move(from.x + 20, from.y + from.height / 2);
+  await page.mouse.move(from.x + 40, from.y + from.height / 2);
   await page.mouse.down();
-  await page.mouse.move(from.x + 24, from.y + from.height / 2 - 6, { steps: 4 });
-  // Release at the bottom edge of the target, below its last row: the channel lands at the end.
-  await page.mouse.move(to.x + to.width / 2, to.y + to.height - 3, { steps: 12 });
+  await page.mouse.move(from.x + 46, from.y + from.height / 2 - 8, { steps: 4 });
+  // Drop on the collapsed Favorites section: the channel is appended at its end.
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 });
+  await expect(target).toHaveAttribute("data-drop", "ok");
   await page.mouse.up();
-  await expect(page.getByTestId("channel-Favorites-ACC Network")).toBeVisible();
   await expect(page.getByTestId("channel-Sports-ACC Network")).toHaveCount(0);
+  await page.getByRole("button", { name: "Expand Favorites", exact: true }).click();
+  await expect(page.getByTestId("channel-Favorites-ACC Network")).toBeVisible();
 
   const text = await downloadLineup(page);
   const got = withoutDate(text);
