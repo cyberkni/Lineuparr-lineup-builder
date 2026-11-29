@@ -1,6 +1,6 @@
 # LB-02 · Test fixtures + `tools/refresh_fixtures.py`
 
-**Wave 0 · Haiku · Depends on: nothing** · **Status: merged (`d51a746`); corrected by [LB-04](LB-04-fixture-followups.md).**
+**Wave 0 · Haiku · Depends on: nothing** · **Status: merged (`c3e0770`); corrected by [LB-04](LB-04-fixture-followups.md).**
 
 ## Goal
 

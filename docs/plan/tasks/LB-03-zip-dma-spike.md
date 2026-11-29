@@ -1,6 +1,6 @@
 # LB-03 · Stage 0 spike: zip→DMA source decision
 
-**Wave 0 · Sonnet · Depends on: nothing** · **Status: merged (`e71457a`), decision GO** — see
+**Wave 0 · Sonnet · Depends on: nothing** · **Status: merged (`2ccbd18`), decision GO** — see
 [`0001-zip-dma-source.md`](../../decisions/0001-zip-dma-source.md). Census and Wikidata were blocked during
 the spike; it used the `zipcodes` PyPI package for city→zips instead, which became the chosen method.
 

@@ -134,7 +134,7 @@ override in the UI is the escape hatch.
 
 ## Update after LB-10 (2026-11-29)
 
-The real build (`tools/build_markets.py`, merged in LB-10 at `f66a250`) applies the rule above exactly
+The real build (`tools/build_markets.py`, merged in LB-10 at `3d4db4f`) applies the rule above exactly
 and adds the Wikidata P131 fallback, which was reachable this time. Its output, `public/data/build-meta.json`,
 is the source of truth; it is byte-identical under `PYTHONHASHSEED=1` and `=2`.
 

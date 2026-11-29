@@ -1,6 +1,6 @@
 # LB-01 · Scaffold, toolchain, frozen contracts, UI placeholders
 
-**Wave 0 · Sonnet · Depends on: nothing** · **Status: merged (`09b1cdf`).** Notes below record what the
+**Wave 0 · Sonnet · Depends on: nothing** · **Status: merged (`48cc436`).** Notes below record what the
 card got wrong, for anyone re-running it.
 
 ## Goal

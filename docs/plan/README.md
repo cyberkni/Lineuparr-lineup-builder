@@ -212,7 +212,7 @@ Checked against live data on 2026-11-28. Where these contradict the spec's *Data
 
 ## Wave 1 findings (2026-11-29)
 
-Wave 1 merged to `main` at `5a8e471`. These override the spec and earlier cards where they conflict;
+Wave 1 merged to `main` at `a9fd76c`. These override the spec and earlier cards where they conflict;
 the cards named below were updated to match.
 
 - **Subchannel names** follow decision 13 (`"<display> <sub>"`, no network suffix).
@@ -235,7 +235,7 @@ the cards named below were updated to match.
 
 ## Wave 2 findings (2026-11-29)
 
-Wave 2 merged to `main` at `958b431`. These override the spec and earlier cards where they conflict.
+Wave 2 merged to `main` at `1bdf376`. These override the spec and earlier cards where they conflict.
 
 - **07036 result (LB-30, fixtures + real `corrections.json`).** Kept: WABC, WCBS, WNBC, WNET, WNYW, WPIX,
   WPXN, WWOR. Excluded: WNJB by dedupe → WNET; WNJU, WXTV, WFUT by rule 0 (WFUT's `"UniMas"` via `fold`);
@@ -286,7 +286,7 @@ Wave 2 merged to `main` at `958b431`. These override the spec and earlier cards 
 
 ## Wave 3 findings (2026-11-29)
 
-Wave 3 merged to `main` at `8eda143`. These override the spec and earlier cards where they conflict.
+Wave 3 merged to `main` at `65b3068`. These override the spec and earlier cards where they conflict.
 
 - **Placeholder roots must always render.** The frozen `src/ui/App.itest.tsx` renders `App` with only
   `recipe` set (`base: null`, empty `derived`, `iptv`/`staticData` null) and expects a root element with
@@ -348,7 +348,7 @@ Wave 3 merged to `main` at `8eda143`. These override the spec and earlier cards 
 
 ## Wave 4 findings (2026-11-29)
 
-Wave 4 merged to `main` at `507db7b`. These override the spec and earlier cards where they conflict.
+Wave 4 merged to `main` at `0776751`. These override the spec and earlier cards where they conflict.
 
 - **Playwright cannot launch its default browser in agent sandboxes.** The installed Playwright (1.65.1)
   wants `chromium_headless_shell-1255`, but the sandbox has `/opt/pw-browsers/chromium` (build 1243), so a
@@ -411,7 +411,7 @@ Wave 4 merged to `main` at `507db7b`. These override the spec and earlier cards 
 - **Deploy (LB-53).**
   - The sandbox has the `docker` CLI but no daemon, and no nginx binary, so the image, the curls, `nginx -t`
     and Lighthouse could not run here.
-  - **On GitHub, `docker.yml` passed** on `b352a29` and `507db7b`: image build, curls and smoke spec.
+  - **On GitHub, `docker.yml` passed** on `1d72037` and `0776751`: image build, curls and smoke spec.
     `pages.yml` builds, but its deploy job fails with 404 until **Pages is enabled in repo settings**
     (owner action).
   - Lighthouse against the container is still unmeasured. Against `vite preview` it scored 97.
@@ -645,15 +645,15 @@ asks for it under "Blocked / contract change needed".
 
 - **Wave gate.** Before starting wave N+1, `main` must have every wave-N task merged and
   `npm run ci` + `uv run --project tools pytest` green.
-- **Wave 0 status:** LB-01, LB-02, LB-03 merged to `main` at `e71457a` (2026-11-28), LB-03 = **go**.
+- **Wave 0 status:** LB-01, LB-02, LB-03 merged to `main` at `2ccbd18` (2026-11-28), LB-03 = **go**.
   LB-04 (fixture follow-ups) must merge before Wave 1 starts, because LB-15/19/22 read the fixtures.
-- **Wave 1 status:** LB-10–LB-22 merged to `main` at `5a8e471` (2026-11-29); wave gate green
+- **Wave 1 status:** LB-10–LB-22 merged to `main` at `a9fd76c` (2026-11-29); wave gate green
   (284 unit + 2 integration tests, pytest 29 passed, contract 3 passed).
-- **Wave 2 status:** LB-30, LB-31, LB-32 merged to `main` at `958b431` (2026-11-29); wave gate green
+- **Wave 2 status:** LB-30, LB-31, LB-32 merged to `main` at `1bdf376` (2026-11-29); wave gate green
   (360 unit + 2 integration tests, pytest 29 passed, contract 8 passed). Checkpoint after Wave 2 passed
   (07036 exact set 6/6, base-only golden 2/2); LB-32's store tests also pass with the real `resolveRegion`
   (only the mock-specific channel-count assertion differs).
-- **Wave 3 status:** LB-40, LB-41, LB-42, LB-43 merged to `main` at `8eda143` (2026-11-29); wave gate green
+- **Wave 3 status:** LB-40, LB-41, LB-42, LB-43 merged to `main` at `65b3068` (2026-11-29); wave gate green
   (360 unit + 77 integration tests, pytest 29 passed, contract 8 passed, `npm run build` OK). LB-42 was
   returned once to assert the subchannel on the real board after LB-41 merged. Smoke check of the built app
   passed (see *Wave 3 findings*). Both open items (region reorder, styling) are scheduled in Wave 4 as
@@ -663,7 +663,7 @@ asks for it under "Blocked / contract change needed".
   LB-50 and LB-56 so its layout spec runs against their markup; LB-51 merges after everything so its
   journeys run against the final styled board. The Wave 4 gate adds `npm run test:e2e` to the usual
   commands.
-- **Wave 4 status:** LB-56, LB-50, LB-57, LB-53, LB-51 merged to `main` at `507db7b` (2026-11-29), in that
+- **Wave 4 status:** LB-56, LB-50, LB-57, LB-53, LB-51 merged to `main` at `0776751` (2026-11-29), in that
   order. The wave gate is green: 378 unit and 91 integration tests, pytest 29 passed, contract 9 passed,
   `npm run build` OK, and e2e 13 passed with 1 skipped (docker smoke without `BASE_URL`). Locally, e2e ran
   through the `executablePath` workaround, now `PW_CHROMIUM_PATH` (see *Wave 4 findings*).
