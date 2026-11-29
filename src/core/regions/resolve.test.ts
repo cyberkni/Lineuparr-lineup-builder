@@ -63,15 +63,25 @@ describe("resolveRegion 07036", () => {
       reason: { by: "dedupe", keptCallsign: "WNET" },
     });
     for (const cs of ["WNJU", "WXTV", "WFUT"]) {
-      const s = rowOf(res, cs).status;
-      expect(s.kind, cs).toBe("excluded");
-      if (s.kind === "excluded") expect(s.reason.by, cs).toBe("rule");
+      expect(rowOf(res, cs).status, cs).toEqual({
+        kind: "excluded",
+        reason: { by: "rule", ruleIndex: 0 },
+      });
     }
+    const fold = (x: string) => x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+    const rule0 = expandPresets("no-spanish")[0];
+    expect(rule0?.field).toBe("network");
+    expect(rule0?.action).toBe("exclude");
+    expect(rule0?.match.map(fold)).toContain("unimas");
+    expect(rowOf(res, "WFUT").station.network).toBe("UniMas");
+    expect(rule0?.match.map(fold)).toContain(fold(rowOf(res, "WFUT").station.network ?? ""));
     for (const cs of ["WTBY", "WRNN"]) {
       expect(rowOf(res, cs).status, cs).toEqual({ kind: "excluded", reason: { by: "manual" } });
     }
     const lows = res.rows.filter((r) => r.station.lowPower);
-    expect(lows.length).toBeGreaterThan(0);
+    expect(lows.map((r) => r.station.callsign).sort()).toEqual(
+      ["W41DO", "WKOB", "WMBQ", "WNMF", "WNWT", "WNYN", "WNYX", "WXNY"].sort(),
+    );
     for (const r of lows) expect(r.status).toEqual({ kind: "excluded", reason: { by: "lowPower" } });
     const reasons = new Set(["rule", "dedupe", "manual", "lowPower"]);
     for (const r of res.rows) {
