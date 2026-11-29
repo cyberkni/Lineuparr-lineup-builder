@@ -834,6 +834,21 @@ button[aria-label^="Drag "] {
   overflow: auto;
 }
 
+/* LB-59: the base list card keeps one height while loading, listed or failed, so the import card
+   below it (narrow screens) never moves when the list arrives. Its list scrolls inside. */
+[data-testid="StartScreen"] article[aria-labelledby="start-from-base"] {
+  height: calc(60vh + 4rem);
+  display: flex;
+  flex-direction: column;
+}
+
+[data-testid="StartScreen"] article[aria-labelledby="start-from-base"] > ul {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  align-content: start;
+}
+
 [data-testid="StartScreen"] article li button {
   width: 100%;
   text-align: left;
