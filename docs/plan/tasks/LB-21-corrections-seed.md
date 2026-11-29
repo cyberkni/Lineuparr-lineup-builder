@@ -1,5 +1,9 @@
 # LB-21 · Seed and verify `public/data/corrections.json`
 
+> **Merged (Wave 1).** Follow-up owned by LB-30: WNBC, WPIX and WRNN take their primary from
+> `addFeeds` but have no `languages`, so they resolve to `[]`. LB-30 adds `languages: ["eng"]` and a test
+> (README *Wave 1 findings*).
+
 **Wave 1 · Sonnet · Depends on: LB-01**
 
 ## Goal
@@ -42,7 +46,7 @@ current public source, plus a test that keeps the file well-formed.
      only if you judge the display name matters; say which you chose.
    - **WRNN** (`ct/USUXO`): its feeds are an exact copy of WWOR's, including `MNT.us`. Left alone, it wins
      MNT dedupe over WWOR. Verify what WRNN-TV actually carries and drop the copied feeds (at least
-     `MNT.us`), or set its real network.
+     `MNT.us`), or set its real network. *(Done: WRNN is Shop LC; `ShopLC.us` is its primary.)*
    - **WFUT / WXTV:** both carry the same four feeds. WFUT is normally NYC's UniMás station; keep
      `UniMas.us` on whichever station the evidence supports and drop it from the other.
    - **WPXN** (`IONTV.us`) and **WTBY** (TBN): verify and record. No correction is expected.

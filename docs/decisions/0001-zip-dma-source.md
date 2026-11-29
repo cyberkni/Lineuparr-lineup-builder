@@ -3,6 +3,8 @@
 Status: accepted (LB-03 Stage 0 spike), 2026-11-28. **Decision: GO.**
 Licence question closed by the owner on 2026-11-28: use BritCrit as-is, with attribution in
 `build-meta.json`. Source re-verified that day (reachable, sha256 unchanged).
+Numbers below are the spike's; the shipped build differs slightly — see
+[Update after LB-10](#update-after-lb-10-2026-11-29).
 
 ## Context
 
@@ -44,7 +46,8 @@ disappears: pin the Census ZCTA→county file and the county→DMA list, and add
 
 City codes (1,464 US `ct/` codes) resolve by: city name + state → zips → DMA, taking the majority DMA
 of the city's zips. Unresolved: **3 of 1,464 = 0.20 %** (threshold 5 %). Twelve more cities have zips in
-more than one DMA and need a human look (below); four of them are exact ties.
+more than one DMA and need a human look (below); four of them are exact ties in the spike's count
+(three under the final DMA-0 rule; see the update at the end).
 Output is deterministic (verified byte-identical with `PYTHONHASHSEED=1` and `=2`).
 
 ## Evidence
@@ -81,7 +84,7 @@ Substitutes used because the card's sources were blocked, and why they are accep
 - Census gazetteer place files have no county column anyway, so a place→county step would have needed
   another relationship file; the zip route avoids that.
 
-Caveats the numbers hide: a 1:1 tie (Girdwood, Harlan, Rawlins, Tucumcari) is resolved by the rule below, not by evidence, and a majority can be
+Caveats the numbers hide: a 1:1 tie (Harlan, Rawlins, Tucumcari; Girdwood only before DMA 0 was ignored) is resolved by the rule below, not by evidence, and a majority can be
 wrong (Vallejo CA votes 862 Sacramento because its zips sit in Solano County; the Bay Area stations
 may serve it, so confirm before trusting). Alaska zips in non-DMA counties come back as DMA `0`.
 
@@ -103,7 +106,8 @@ LB-10 (`tools/build_markets.py`) must:
   dict iteration order.
 - Fail the build, or warn loudly, if unresolved exceeds 5 % of cities with `ct/` feeds.
 
-Expected `cityDma` manual entries in `corrections.json` (about 15, roughly 1 % of 1,464):
+Expected `cityDma` manual entries in `corrections.json` (spike estimate, about 15; **superseded** by the
+update below, which needs at most 8 and none for the three test markets):
 
 - Unresolved: `USDEW` (DeWitt NY, Syracuse area, DMA 555), `USFPK` (Forest Park OH, Cincinnati area,
   DMA 515), `USP43` (Priceville AL, Huntsville area, DMA 691). DMA numbers here are my reading of the
@@ -127,3 +131,38 @@ override in the UI is the escape hatch.
 | zip→city (substitute) | PyPI `zipcodes==1.3.0` | MIT |
 | Census ZCTA→county (fallback B) | `https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt` | public domain; not fetched in the spike |
 | Census gazetteers (spec path) | `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip`, `..._cousubs_national.zip` | public domain; not fetched in the spike |
+
+## Update after LB-10 (2026-11-29)
+
+The real build (`tools/build_markets.py`, merged in LB-10 at `f66a250`) applies the rule above exactly
+and adds the Wikidata P131 fallback, which was reachable this time. Its output, `public/data/build-meta.json`,
+is the source of truth; it is byte-identical under `PYTHONHASHSEED=1` and `=2`.
+
+| | Spike | LB-10 build |
+| --- | --- | --- |
+| Cities with `ct/` feeds | 1,464 | 1,464 |
+| Resolved by zip / Wikidata / `cityDma` | 1,461 / – / – | 1,457 / 3 / 0 |
+| Unresolved | 3 (0.20 %): USDEW, USFPK, USP43 | **4 (0.27 %): USADQ, USDJN, USKAE, USSIT** |
+| Split cities | 12 | 12 (same list) |
+| Exact ties | 4 | **3: Harlan (531), Rawlins (751), Tucumcari (634)** |
+| DMA 501 / 751 / 807 city codes | 51 / 45 / 23 | 51 / 45 / 23 |
+| `zip-dma.json` zips (DMA 0 dropped) | – | 41,343 of 41,535; 209 DMAs |
+
+Why the numbers moved:
+
+- **The spike's three unresolved cities are resolved by Wikidata**, to the DMAs guessed above: USDEW
+  DeWitt NY → 555, USFPK Forest Park OH → 515, USP43 Priceville AL → 691. They need no `cityDma` entry.
+- **DMA-0-only cities are now unresolved.** The spike counted a city whose only zips are in non-DMA
+  counties as resolved to DMA 0. Under the rule ("ignore DMA 0 unless it is the only vote", and DMA 0 is
+  not a market) they are unresolved. These are four Alaska cities: USADQ, USDJN, USKAE, USSIT. Wikidata
+  does not help, because their counties are non-DMA. Leave them unresolved unless someone wants them in
+  a market.
+- **Girdwood is not a tie.** Its votes are `{0:1, 743:1}`; ignoring DMA 0 leaves a plain 743 win.
+
+`cityDma` review list (not scheduled in any card; none affects the NYC, Denver or Bay Area tests):
+
+- Exact ties, decided by the lowest-code rule, not evidence: **Harlan KY** (531 vs 557),
+  **Rawlins WY** (751 vs 767), **Tucumcari NM** (634 vs 790).
+- Majority picks worth a look: **Vallejo CA** (862 Sacramento; Bay Area stations may serve it),
+  Girdwood AK (743), Laurel MD (511), Los Gatos CA (807), Sebastian FL (548), Destin FL (686),
+  Bishop CA (803). Casper WY and Fairbanks AK are right on the majority.

@@ -41,7 +41,8 @@ newRegion(zip: string, opts: { existing: Region[]; baseNumbers: number[]; dmaNam
   - no `epg_ids`.
 - Subchannel channel (feed `f`, its channel name `sub` = `f.name` if it is not callsign-shaped, else the
   `channelId` without `.us`):
-  - `name`: `"<display> <sub>"`. Example `WPIX Antenna TV`.
+  - `name`: `"<display> <sub>"`. Example `WPIX Antenna TV`. No `(<network>)` suffix: this overrides the
+    spec table's `<display> <Subchannel> (<network>)` (README decision 13).
   - `aliases`: `["<callsign> <sub>"]` only (never the bare callsign).
 - `number` is an integer.
 

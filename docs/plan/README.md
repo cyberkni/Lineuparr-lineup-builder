@@ -170,6 +170,10 @@ These are binding for all tasks. Each is small; the spec owner can overturn any 
     privately (no shared helper, so no cross-task file); the exact expression above is the contract.
 12. **Deterministic tie-breaking everywhere.** Any "pick one of several" step (city→DMA vote, dedupe,
     primary feed) sorts its inputs first and states its tie rule. Never rely on set or dict iteration order.
+13. **Subchannel channel name is `"<display> <sub>"`** (e.g. `WPIX Antenna TV`), with no `(<network>)`
+    suffix. The spec's *Output generation* table says `<display> <Subchannel> (<network>)`, but its own
+    example omits the suffix, and for a diginet the suffix would only repeat `<sub>`. The spec's example
+    and LB-18's card win; LB-18 (merged) implements this.
 
 ## Wave 0 findings that override the spec
 
@@ -188,19 +192,42 @@ Checked against live data on 2026-11-28. Where these contradict the spec's *Data
   (`ct/USUXO`) and WTBY-TV (`ct/USJEC`, TBN), plus low-power stations. WRNN's four feeds are an exact copy
   of WWOR's (`MNT.us`, Buzzr, Heroes & Icons, Roar), and WXTV's are an exact copy of WFUT's — likely
   iptv-org data errors. Without a correction, MNT dedupe picks WRNN (A→Z) and **excludes WWOR**. LB-21
-  corrects the copies. **Owner decision (2026-11-28): WPXN is part of NYC** — it is kept by default and
+  corrects the copies. *(Updated after Wave 1: WRNN-TV is a real Shop LC station; see Wave 1 findings.)* **Owner decision (2026-11-28): WPXN is part of NYC** — it is kept by default and
   belongs in the 07036 target set. LB-30's 07036 test excludes only WTBY and WRNN by hand.
 - **Lineuparr at the pinned SHA has 29 lineup files, 9 of them `US_*`** (not 10).
 - **zip→DMA source** is decided in [`docs/decisions/0001-zip-dma-source.md`](../decisions/0001-zip-dma-source.md):
   the pinned BritCrit CSV, city→DMA via city+state → zips → majority DMA. The spec's Census
   place/county-subdivision join is **not** used; Wikidata P131 is the fallback; `cityDma` is last resort.
-  Unresolved at decision time: 3 / 1,464 (0.20 %). **Owner decision (2026-11-28): use the BritCrit CSV
+  Unresolved at decision time: 3 / 1,464 (0.20 %); after LB-10's build: 4 / 1,464 (0.27 %), see Wave 1 findings. **Owner decision (2026-11-28): use the BritCrit CSV
   as-is** ("find a working source"); the missing licence is noted in `build-meta.json` with attribution
   and does not block LB-10 or deploy. Re-verified the same day: URL reachable, sha256 matches,
   07036/80205/94040 → 501/751/807.
 - **Real DMA city sets are far larger than the fixture lists** (NYC 51 codes vs 8 in
   `tests/fixtures/markets/dmas.json`). Fixture-based exact-set tests are exact *with respect to the
   fixtures*, not the live market.
+
+## Wave 1 findings (2026-11-29)
+
+Wave 1 merged to `main` at `5a8e471`. These override the spec and earlier cards where they conflict;
+the cards named below were updated to match.
+
+- **Subchannel names** follow decision 13 (`"<display> <sub>"`, no network suffix).
+- **Corrected stations need explicit `languages`.** An `addFeeds` feed has `languages: []` (LB-16), so a
+  station whose primary comes from `addFeeds` ends with `languages: []` unless its correction sets
+  `languages`. On `main`, WNBC, WPIX and WRNN have this problem (their iptv-org feeds are all `eng`). It
+  is harmless for the `no-spanish` preset but wrong in the station table and for any `language` rule.
+  LB-30 adds `languages: ["eng"]` to those three and a test that enforces the rule for every correction.
+- **zip→DMA after the real build (LB-10)** — [decision record](../decisions/0001-zip-dma-source.md#update-after-lb-10-2026-11-29):
+  unresolved 4 / 1,464 (0.27 %), all Alaska cities in non-DMA counties (USADQ, USDJN, USKAE, USSIT).
+  Wikidata resolves the spike's three (USDEW 555, USFPK 515, USP43 691). Exact ties are **three**
+  (Harlan, Rawlins, Tucumcari), not four: Girdwood's DMA 0 vote is ignored, so it is a plain 743 win.
+  DMA 501/751/807 have 51/45/23 city codes. No `cityDma` entry is needed for the three test markets.
+- **WRNN-TV is a real Shop LC station** (New Rochelle NY, virtual 48; LB-21 evidence), not only a copy
+  of WWOR. LB-21's correction drops the copied `MNT.us`, `Buzzr.us`, `HeroesIcons.us`, keeps `Roar.us`,
+  and makes `ShopLC.us` primary, so WRNN is kept by default with network `"Shop LC"` and WWOR wins MNT
+  on its own. WRNN stays out of the 07036 target set: LB-30's test still excludes it by hand, now
+  because a shopping channel is not part of the worked example, not because it is a duplicate.
+  WTBY-TV (TBN) has no primary and network `null` (TBN is not in `MAJOR_NETWORKS`, no `is_main`).
 
 ---
 
@@ -391,6 +418,8 @@ useStore: UseBoundStore<StoreApi<AppState>>
   `npm run ci` + `uv run --project tools pytest` green.
 - **Wave 0 status:** LB-01, LB-02, LB-03 merged to `main` at `e71457a` (2026-11-28), LB-03 = **go**.
   LB-04 (fixture follow-ups) must merge before Wave 1 starts, because LB-15/19/22 read the fixtures.
+- **Wave 1 status:** LB-10–LB-22 merged to `main` at `5a8e471` (2026-11-29); wave gate green
+  (284 unit + 2 integration tests, pytest 29 passed, contract 3 passed).
 - **Who merges:** an orchestrator verifies each task branch and merges it; implementing agents stop at a
   green, committed branch (see AGENT_BRIEF).
 - **Checkpoint after Wave 2:** run the 07036 exact-set test (LB-30) and the base-only golden (LB-14)

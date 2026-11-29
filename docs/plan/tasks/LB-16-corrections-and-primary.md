@@ -51,7 +51,9 @@ your tests mock it with `vi.mock("./callsign", ...)` using the rule from the LB-
 4. Else the first feed with `isMain`.
 5. Else no primary.
 - `network` = `corr.network` ?? primary channel's `name` ?? `null`.
-- `languages` = `corr.languages` ?? primary feed's `languages` ?? `[]`.
+- `languages` = `corr.languages` ?? primary feed's `languages` ?? `[]`. An `addFeeds` primary has
+  `languages: []`, so a correction that adds its station's primary must also set `languages`
+  (README *Wave 1 findings*; enforced by `src/core/corrections.test.ts`, not by this function).
 - `categories` = primary channel's `categories` ?? `[]`. (Add `categories: string[]` to `Station`; this
   is in the frozen contract.)
 - `subchannels` = all feeds except the primary. `lowPower = isLowPowerCallsign(display)`. `dma` = the arg.
