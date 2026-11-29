@@ -74,6 +74,7 @@ test("recipe restore: a newer upstream base without a targeted channel shows the
   page,
   browser,
 }) => {
+  test.skip(process.env.LIVE === "1", "fixture-served");
   await fixClock(page);
   await mockUpstream(page);
   await buildEditedBoard(page);
@@ -127,6 +128,7 @@ test("recipe restore: reload restores the autosaved state", async ({ page }) => 
 });
 
 test("recipe restore: ?recipe=<url> loads a shared recipe in one step", async ({ page, browser }) => {
+  test.skip(process.env.LIVE === "1", "fixture-served");
   await fixClock(page);
   await mockUpstream(page);
   await buildEditedBoard(page);

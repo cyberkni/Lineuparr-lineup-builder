@@ -60,8 +60,30 @@ test("board journey: rename, add, copy, drag, download matches the golden", asyn
   await expect(page.getByTestId("channel-Favorites-ACC Network")).toBeVisible();
 
   const text = await downloadLineup(page);
-  const got = withoutDate(text);
 
+  // Under LIVE the base comes from real upstream, so the golden (fixture-bound) cannot match.
+  // Check the shape of the result instead.
+  if (process.env.LIVE === "1") {
+    expectLiveStructure(text);
+    return;
+  }
+
+  const got = withoutDate(text);
   if (process.env.UPDATE_GOLDEN === "1") writeFileSync(GOLDEN, text);
   expect(got).toEqual(withoutDate(readFileSync(GOLDEN, "utf8")));
 });
+
+/** The journey's own edits, plus the validateLineup basics, against a live base. */
+function expectLiveStructure(text: string): void {
+  const lineup = JSON.parse(text) as Lineup;
+  const names = Object.keys(lineup.categories);
+  expect(names.length).toBeGreaterThan(0);
+  expect(names).toContain("NJ Locals");
+  expect(names).not.toContain("Local");
+  expect(lineup.categories.Favorites?.map((c) => c.name)).toEqual(["ESPN", "ACC Network"]);
+  for (const [category, channels] of Object.entries(lineup.categories)) {
+    expect(channels.length, `category "${category}" is empty`).toBeGreaterThan(0);
+    const channelNames = channels.map((c) => c.name);
+    expect(new Set(channelNames).size, `duplicate channel in "${category}"`).toBe(channelNames.length);
+  }
+}

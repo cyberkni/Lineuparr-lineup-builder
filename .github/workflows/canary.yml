@@ -1,0 +1,86 @@
+name: Nightly live canary
+
+# Reports upstream drift (iptv-org, Lineuparr, the journeys against live data). Never a required
+# check: it runs only on schedule and on demand, never on push or pull_request.
+
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Live upstream tests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run --project tools pytest -m live
+      - name: Lineuparr main through the contract checks
+        env:
+          LINEUPARR_REF: main
+        run: uv run --project tools pytest -m contract
+
+  live-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: LIVE=1 npx playwright test e2e/journey-*.spec.ts --trace off
+
+  report:
+    needs: [live-python, live-e2e]
+    if: ${{ always() && (needs.live-python.result == 'failure' || needs.live-e2e.result == 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      contents: read
+    steps:
+      - name: Open or update the canary issue
+        uses: actions/github-script@v7
+        env:
+          LIVE_PYTHON: ${{ needs.live-python.result }}
+          LIVE_E2E: ${{ needs.live-e2e.result }}
+        with:
+          script: |
+            const results = { "live-python": process.env.LIVE_PYTHON, "live-e2e": process.env.LIVE_E2E };
+            const failed = Object.entries(results)
+              .filter(([, result]) => result === "failure")
+              .map(([name]) => name);
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const date = new Date().toISOString().slice(0, 10);
+            const title = `Canary failed: ${date}`;
+            const body = `Failing jobs: ${failed.join(", ")}\n\nRun: ${runUrl}`;
+
+            const { data: open } = await github.rest.issues.listForRepo({
+              ...context.repo,
+              state: "open",
+              labels: "canary",
+              per_page: 100,
+            });
+            const existing = open.find((issue) => !issue.pull_request);
+            if (existing) {
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: existing.number,
+                body: `${title}\n\n${body}`,
+              });
+            } else {
+              await github.rest.issues.create({
+                ...context.repo,
+                title,
+                body,
+                labels: ["canary"],
+              });
+            }
