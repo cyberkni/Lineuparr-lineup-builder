@@ -1,8 +1,17 @@
 import { useState, type ReactNode } from "react";
+import { useDraggable, useDroppable } from "@dnd-kit/core";
+import { CSS } from "@dnd-kit/utilities";
+import type { DragData } from "./dnd/index.ts";
 
 type Props = {
   name: string;
   region: boolean;
+  /** No rows shown (empty, collapsed or filtered out): the section itself is the row drop target. */
+  empty: boolean;
+  /** This category is being dragged. */
+  dragging: boolean;
+  /** Set while a drag is over this category. */
+  drop: "ok" | "refused" | null;
   total: number;
   /** Rows matching the search; `null` while no search is active. */
   matches: number | null;
@@ -39,10 +48,43 @@ export function CategorySection(p: Props) {
         ? "0 matches"
         : `${p.matches} of ${p.total} channels`;
   const open = !p.collapsed;
+  const drag = useDraggable({
+    id: `cat:${p.name}`,
+    data: { kind: "category", name: p.name } satisfies DragData,
+    disabled: p.region,
+  });
+  const drop = useDroppable({
+    id: `sec:${p.name}`,
+    data: { kind: "sec", name: p.name, empty: p.empty } satisfies DragData,
+    disabled: p.region,
+  });
+  const setRef = (el: HTMLElement | null): void => {
+    drag.setNodeRef(el);
+    drop.setNodeRef(el);
+  };
 
   return (
-    <section data-testid={`category-${p.name}`} data-region={p.region ? "true" : "false"}>
+    <section
+      ref={setRef}
+      data-testid={`category-${p.name}`}
+      data-region={p.region ? "true" : "false"}
+      data-dragging={p.dragging ? "true" : "false"}
+      data-drop={p.drop ?? undefined}
+      style={drag.transform ? { transform: CSS.Translate.toString(drag.transform) } : undefined}
+    >
       <header>
+        {!p.region && (
+          <button
+            type="button"
+            ref={drag.setActivatorNodeRef}
+            {...drag.attributes}
+            {...drag.listeners}
+            aria-label={`Drag category ${p.name}`}
+            title="Drag to reorder"
+          >
+            ⠿
+          </button>
+        )}
         <button
           type="button"
           aria-expanded={open}

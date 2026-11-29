@@ -1,11 +1,21 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
+import { useDraggable, useDroppable } from "@dnd-kit/core";
+import { CSS } from "@dnd-kit/utilities";
 import type { Channel } from "../core/types.ts";
+import type { DragData } from "./dnd/index.ts";
+import type { ClickMods } from "./selection.ts";
 
 export type Target = { name: string; names: ReadonlySet<string> };
 
 type Props = {
   cat: string;
+  /** Position in the category's full channel list (not the filtered list). */
+  index: number;
   channel: Channel;
+  selected: boolean;
+  /** Part of the drag in progress (the dragged row, or any selected row dragged with it). */
+  dragging: boolean;
+  onSelect: (mods: ClickMods) => void;
   /** Region rows are read-only: no menu. */
   readOnly: boolean;
   targets: Target[];
@@ -21,6 +31,19 @@ export function ChannelRow(p: Props) {
   const { cat, channel, targets } = p;
   const [open, setOpen] = useState<null | "root" | "move" | "copy">(null);
   const id = `${cat}-${channel.name}`;
+  const dndId = `row:${cat}:${p.index}`;
+  const data: DragData = { kind: "row", cat, index: p.index };
+  const drag = useDraggable({ id: dndId, data, disabled: p.readOnly });
+  const drop = useDroppable({ id: dndId, data, disabled: p.readOnly });
+  const setRef = (el: HTMLLIElement | null): void => {
+    drag.setNodeRef(el);
+    drop.setNodeRef(el);
+  };
+  const onClick = (e: MouseEvent): void => {
+    if (p.readOnly) return;
+    if ((e.target as HTMLElement).closest("button, input, select, a, [role=menu]")) return;
+    p.onSelect({ shift: e.shiftKey, toggle: e.ctrlKey || e.metaKey });
+  };
   const aliases = channel.aliases?.length ?? 0;
   const list = open === "move" || open === "copy" ? targets.filter((t) => t.name !== cat) : [];
   const pick = (to: string): void => {
@@ -30,7 +53,31 @@ export function ChannelRow(p: Props) {
   };
 
   return (
-    <li data-testid={`channel-${id}`} data-highlighted={p.highlighted ? "true" : "false"}>
+    <li
+      ref={setRef}
+      data-testid={`channel-${id}`}
+      data-highlighted={p.highlighted ? "true" : "false"}
+      data-selected={p.selected ? "true" : "false"}
+      data-dragging={p.dragging ? "true" : "false"}
+      style={
+        drag.transform
+          ? { transform: CSS.Translate.toString(drag.transform), position: "relative", zIndex: 1 }
+          : undefined
+      }
+      onClick={onClick}
+      {...(p.readOnly ? {} : drag.listeners)}
+    >
+      {!p.readOnly && (
+        <button
+          type="button"
+          ref={drag.setActivatorNodeRef}
+          {...drag.attributes}
+          aria-label={`Drag ${channel.name}`}
+          title="Drag to move; hold Alt to copy"
+        >
+          ⠿
+        </button>
+      )}{" "}
       <span>{String(channel.number)}</span> <span>{channel.name}</span>
       {aliases > 0 && (
         <span data-testid={`aliases-${id}`} title={`${aliases} aliases`}>

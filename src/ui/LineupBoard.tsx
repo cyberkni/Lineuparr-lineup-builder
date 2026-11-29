@@ -1,14 +1,45 @@
-import { useMemo, useState } from "react";
-import type { Channel, ChannelRef, Op } from "../core/types.ts";
+import { useEffect, useMemo, useState } from "react";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+  type DragOverEvent,
+  type DragStartEvent,
+} from "@dnd-kit/core";
+import type { Channel, Op } from "../core/types.ts";
 import { useStore } from "../state/store.ts";
 import {
   AddCategoryDialog,
   DeleteCategoryDialog,
   RemoveSpanishDialog,
 } from "./CategoryDialogs.tsx";
+import { BulkBar } from "./BulkBar.tsx";
 import { CategorySection } from "./CategorySection.tsx";
 import { ChannelRow, type Target } from "./ChannelRow.tsx";
 import { SearchBox } from "./SearchBox.tsx";
+import {
+  collisionDetection,
+  coordinateGetter,
+  planCategoryDrop,
+  planRowDrop,
+  planTransfer,
+  refOf,
+  useAltKey,
+  type DragData,
+  type DropPlan,
+} from "./dnd/index.ts";
+import {
+  EMPTY_SELECTION,
+  clickRow,
+  isSelected,
+  rowKey,
+  sortedRows,
+  type RowId,
+  type Selection,
+} from "./selection.ts";
 
 const SPANISH = /spanish|español|latino/i;
 
@@ -19,7 +50,9 @@ type Dialog =
   | { kind: "delete"; name: string }
   | { kind: "spanish" };
 
-const refOf = (cat: string, c: Channel): ChannelRef => ({ cat, name: c.name, number: c.number });
+type Drag =
+  | { kind: "row"; keys: ReadonlySet<string>; overCat: string | null; refused: boolean }
+  | { kind: "category"; name: string; overCat: string | null; refused: boolean };
 const apply = (op: Op): void => useStore.getState().applyOp(op);
 
 export function LineupBoard() {
@@ -29,6 +62,13 @@ export function LineupBoard() {
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
   const [highlight, setHighlight] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
+  const [sel, setSel] = useState<Selection>(EMPTY_SELECTION);
+  const [drag, setDrag] = useState<Drag | null>(null);
+  const alt = useAltKey();
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(KeyboardSensor, { coordinateGetter }),
+  );
 
   const base = derived.lineup.categories;
   const placement = recipe?.regionPlacement ?? "end";
@@ -66,10 +106,89 @@ export function LineupBoard() {
   const allNames = entries.map((e) => e.name);
   const spanish = base.filter((c) => SPANISH.test(c.name)).map((c) => c.name);
   const q = query.trim().toLowerCase();
+
+  // Row indexes are positions in the current lineup and search results: any change drops the selection.
+  useEffect(() => setSel(EMPTY_SELECTION), [derived.lineup, q]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === "Escape") setSel(EMPTY_SELECTION);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
   const matchesQuery = (c: Channel): boolean =>
     q === "" ||
     c.name.toLowerCase().includes(q) ||
     (c.aliases ?? []).some((a) => a.toLowerCase().includes(q));
+
+  const baseNames = base.map((c) => c.name);
+  const selRows = sortedRows(sel, baseNames).filter(
+    (r) => base.find((c) => c.name === r.cat)?.channels[r.index] !== undefined,
+  );
+  const visibleIdx = (cat: string): number[] => {
+    const e = entries.find((x) => x.name === cat);
+    return e ? e.channels.flatMap((c, i) => (matchesQuery(c) ? [i] : [])) : [];
+  };
+  const bulk = (kind: "move" | "copy", to: string): ReturnType<typeof planTransfer> =>
+    planTransfer(
+      base,
+      selRows.filter((r) => r.cat !== to),
+      to,
+      kind,
+    );
+
+  /** What dropping `active` on `over` would do, given the current selection and Alt. */
+  const evaluate = (
+    a: DragData | undefined,
+    o: DragData | undefined,
+  ): { cat: string | null; plan: DropPlan } => {
+    const none = { cat: null, plan: { kind: "noop" } as DropPlan };
+    if (!a || !o) return none;
+    if (a.kind === "category") {
+      if (o.kind !== "sec") return none;
+      return { cat: o.name, plan: planCategoryDrop(base, a.name, o.name) };
+    }
+    if (a.kind !== "row" || o.kind === "category") return none;
+    const active: RowId = { cat: a.cat, index: a.index };
+    const dragged = isSelected(sel, active) ? selRows : [active];
+    const over = o.kind === "row" ? o : { kind: "sec" as const, cat: o.name };
+    return { cat: over.cat, plan: planRowDrop(base, dragged, active, over, alt.current) };
+  };
+
+  const onDragStart = (e: DragStartEvent): void => {
+    const a = e.active.data.current as DragData | undefined;
+    if (a?.kind === "category") {
+      setDrag({ kind: "category", name: a.name, overCat: null, refused: false });
+    } else if (a?.kind === "row") {
+      const active: RowId = { cat: a.cat, index: a.index };
+      const rows = isSelected(sel, active) ? selRows : [active];
+      setDrag({ kind: "row", keys: new Set(rows.map(rowKey)), overCat: null, refused: false });
+    }
+  };
+  const onDragOver = (e: DragOverEvent): void => {
+    const r = evaluate(
+      e.active.data.current as DragData | undefined,
+      e.over?.data.current as DragData | undefined,
+    );
+    setDrag((d) =>
+      d === null
+        ? d
+        : {
+            ...d,
+            overCat: r.plan.kind === "noop" && d.kind === "row" ? null : r.cat,
+            refused: d.kind === "row" && r.plan.kind === "refused",
+          },
+    );
+  };
+  const onDragEnd = (e: DragEndEvent): void => {
+    const a = e.active.data.current as DragData | undefined;
+    const { plan } = evaluate(a, e.over?.data.current as DragData | undefined);
+    setDrag(null);
+    if (plan.kind !== "ok") return;
+    if (a?.kind === "row" && plan.ops.length > 1) useStore.getState().applyOps(plan.ops);
+    else if (plan.ops[0]) apply(plan.ops[0]);
+    setSel(EMPTY_SELECTION);
+  };
 
   const toggle = (name: string): void =>
     setCollapsed((prev) => {
@@ -132,43 +251,89 @@ export function LineupBoard() {
     <section data-testid="LineupBoard">
       {toolbar("top")}
       <SearchBox value={query} onChange={setQuery} />
-      {entries.map((e) => {
-        const isRegion = e.regionId !== null;
-        const baseIndex = base.findIndex((c) => c.name === e.name);
-        const shown = e.channels.filter(matchesQuery);
-        return (
-          <CategorySection
-            key={`${isRegion ? "r" : "b"}:${e.regionId ?? e.name}`}
-            name={e.name}
-            region={isRegion}
-            total={e.channels.length}
-            matches={q === "" ? null : shown.length}
-            collapsed={q !== "" ? shown.length === 0 : collapsed.has(e.name)}
-            canMoveUp={baseIndex > 0}
-            canMoveDown={baseIndex >= 0 && baseIndex < base.length - 1}
-            onRename={(to) => rename(e, to)}
-            onMove={(d) => apply({ op: "moveCategory", name: e.name, index: baseIndex + d })}
-            onDelete={() => setDialog({ kind: "delete", name: e.name })}
-            onToggle={() => toggle(e.name)}
-          >
-            {shown.map((c, i) => (
-              <ChannelRow
-                key={`${c.name}:${i}`}
-                cat={e.name}
-                channel={c}
-                readOnly={isRegion}
-                targets={targets}
-                dupCount={counts.get(c.name) ?? 1}
-                highlighted={highlight === c.name}
-                onToggleHighlight={() => setHighlight((h) => (h === c.name ? null : c.name))}
-                onMove={(to) => apply({ op: "moveChannel", ch: refOf(e.name, c), to })}
-                onCopy={(to) => apply({ op: "copyChannel", ch: refOf(e.name, c), to })}
-                onRemove={() => apply({ op: "removeChannel", ch: refOf(e.name, c) })}
-              />
-            ))}
-          </CategorySection>
-        );
-      })}
+      <BulkBar
+        count={selRows.length}
+        targets={baseNames}
+        canTarget={(kind, name) => bulk(kind, name) !== null}
+        onMove={(to) => {
+          const ops = bulk("move", to);
+          if (ops) useStore.getState().applyOps(ops);
+        }}
+        onCopy={(to) => {
+          const ops = bulk("copy", to);
+          if (ops) useStore.getState().applyOps(ops);
+        }}
+        onRemove={() =>
+          useStore.getState().applyOps(
+            selRows.map((r): Op => ({
+              op: "removeChannel",
+              ch: refOf(r.cat, base.find((c) => c.name === r.cat)!.channels[r.index]!),
+            })),
+          )
+        }
+        onClear={() => setSel(EMPTY_SELECTION)}
+      />
+      <DndContext
+        sensors={sensors}
+        collisionDetection={collisionDetection}
+        onDragStart={onDragStart}
+        onDragOver={onDragOver}
+        onDragEnd={onDragEnd}
+        onDragCancel={() => setDrag(null)}
+      >
+        {entries.map((e) => {
+          const isRegion = e.regionId !== null;
+          const baseIndex = base.findIndex((c) => c.name === e.name);
+          const shown = e.channels.filter(matchesQuery);
+          return (
+            <CategorySection
+              key={`${isRegion ? "r" : "b"}:${e.regionId ?? e.name}`}
+              name={e.name}
+              region={isRegion}
+              empty={
+                q !== "" ? shown.length === 0 : e.channels.length === 0 || collapsed.has(e.name)
+              }
+              dragging={drag?.kind === "category" && drag.name === e.name}
+              drop={
+                drag !== null && drag.overCat === e.name ? (drag.refused ? "refused" : "ok") : null
+              }
+              total={e.channels.length}
+              matches={q === "" ? null : shown.length}
+              collapsed={q !== "" ? shown.length === 0 : collapsed.has(e.name)}
+              canMoveUp={baseIndex > 0}
+              canMoveDown={baseIndex >= 0 && baseIndex < base.length - 1}
+              onRename={(to) => rename(e, to)}
+              onMove={(d) => apply({ op: "moveCategory", name: e.name, index: baseIndex + d })}
+              onDelete={() => setDialog({ kind: "delete", name: e.name })}
+              onToggle={() => toggle(e.name)}
+            >
+              {shown.map((c, i) => {
+                const index = e.channels.indexOf(c);
+                const id: RowId = { cat: e.name, index };
+                return (
+                  <ChannelRow
+                    key={`${c.name}:${i}`}
+                    cat={e.name}
+                    index={index}
+                    channel={c}
+                    selected={isSelected(sel, id)}
+                    dragging={drag?.kind === "row" && drag.keys.has(rowKey(id))}
+                    onSelect={(mods) => setSel((s) => clickRow(s, id, mods, visibleIdx))}
+                    readOnly={isRegion}
+                    targets={targets}
+                    dupCount={counts.get(c.name) ?? 1}
+                    highlighted={highlight === c.name}
+                    onToggleHighlight={() => setHighlight((h) => (h === c.name ? null : c.name))}
+                    onMove={(to) => apply({ op: "moveChannel", ch: refOf(e.name, c), to })}
+                    onCopy={(to) => apply({ op: "copyChannel", ch: refOf(e.name, c), to })}
+                    onRemove={() => apply({ op: "removeChannel", ch: refOf(e.name, c) })}
+                  />
+                );
+              })}
+            </CategorySection>
+          );
+        })}
+      </DndContext>
       {toolbar("bottom")}
 
       {dialog?.kind === "add" && (
