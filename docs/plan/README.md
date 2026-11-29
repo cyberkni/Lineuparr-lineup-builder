@@ -810,6 +810,26 @@ asks for it under "Blocked / contract change needed".
   (with `gate`) and Docker are green for `ea80b41`, `e28ee5b` and `c491c65`. Pages has deployed since the owner
   enabled it (see *Wave 5 findings*). The canary hasn't run yet; the first scheduled run is 07:41 UTC. The checkpoint after
   Wave 5 passed (see *Wave 5 findings*).
+- **Wave 6 status:** LB-58, LB-59 and LB-60 landed on `main` (2026-11-29), implemented directly by the
+  orchestrator session. The gate is green:
+  - 399 unit and 113 integration tests;
+  - coverage on `src/core` of 99.65 % lines and **97.78 %** branches (up from 90.38 %);
+  - pytest 29 passed, contract 9 passed;
+  - `npm run build` OK and actionlint clean;
+  - e2e 21 passed with 1 skipped.
+
+  Card notes:
+  - **LB-58:** the 12 branches still uncovered are unreachable: `lineup.ts:22`, four fallbacks in
+    `validate.ts`, and `(root)` in `io.ts`. A test pins that `newRegion` keeps a symbol-only DMA short name
+    in the category (`Local – —`), while the id falls back to `zip-<zip>`.
+  - **LB-59:** the new spec failed before the fix: at 375×812 the import card moved from y=192 to y=646.
+    The base-list card is now a fixed `calc(60vh + 4rem)` flex column.
+  - **LB-60:** disabling the dialog's `apply` call makes 8 of its 9 integration tests fail. Cancel, the ninth,
+    expects no change.
+- **Pages source must be "GitHub Actions"** (Settings → Pages → Build and deployment). With "Deploy from a
+  branch", GitHub's `pages build and deployment` races `pages.yml` on every push and can publish the raw
+  repo root: the source `index.html`, which loads `/src/ui/main.tsx` and renders blank. Seen 2026-11-29 on
+  `832fb19` and fixed by rerunning `pages.yml`.
 - **Who merges:** an orchestrator verifies each task branch and merges it; implementing agents stop at a
   green, committed branch (see AGENT_BRIEF).
 - **Checkpoint after Wave 2:** run the 07036 exact-set test (LB-30) and the base-only golden (LB-14)
