@@ -27,8 +27,8 @@ journeys against real upstream).
 
 ## Journeys
 
-1. **Board (Stage 3).** Load `US_Verizon-FIOS_lineup.json` from the picker; rename `Local` → `NJ Locals`
-   (if that file has no `Local` category, use `US_Verizon-FIOS-All-11743_lineup.json` and note it);
+1. **Board (Stage 3).** Load `US_Verizon-FIOS-All-11743_lineup.json` from the picker (*US Verizon FIOS All
+   11743*; `US_Verizon-FIOS_lineup.json` has no `Local` category, checked after Wave 3); rename `Local` → `NJ Locals`;
    add category `Favorites`; copy `ESPN` into it via the row menu; one mouse drag of a channel between
    categories; download. Assert the downloaded JSON equals `tests/goldens/journey-board.json` except
    `date`. That golden is then covered by LB-22's contract test automatically.
@@ -44,6 +44,15 @@ journeys against real upstream).
    WPXN-TV (display names per fixture; WPXN is NYC by owner decision, see plan README *Wave 0 findings*). Add
    80205 and 94040 → three region categories at the end, no overlap warnings, every excluded station
    in the drawer shows a reason.
+
+## Notes from Wave 3 (see plan README *Wave 3 findings*)
+
+- The UI is unstyled (one long column); locate elements by role, label and `data-testid`, not layout.
+- The download dialog always opens. Fixture bases with a duplicate-number warning (US Verizon FIOS has
+  `"1461-1474"` twice) show **Download anyway** instead of **Download**; match either.
+- Region rows use the full channel name in their test id: `channel-<category>-WABC-TV (ABC)`.
+- Drawer controls are labelled by callsign: `Include WTBY`, `Prefer WNET for PBS`, `Subchannels of WPIX`;
+  the preset button is `No Spanish`; the zip input is labelled `Zip code`.
 
 ## Acceptance
 

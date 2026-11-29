@@ -280,6 +280,67 @@ Wave 2 merged to `main` at `958b431`. These override the spec and earlier cards 
   channel. Stale sets compare by op content, since compaction renumbers ops. Coverage now:
   `core/export` 100 % lines / 93.75 % branches, `core/recipe` 97.46 % / 94.71 %.
 
+## Wave 3 findings (2026-11-29)
+
+Wave 3 merged to `main` at `8eda143`. These override the spec and earlier cards where they conflict.
+
+- **Placeholder roots must always render.** The frozen `src/ui/App.itest.tsx` renders `App` with only
+  `recipe` set (`base: null`, empty `derived`, `iptv`/`staticData` null) and expects a root element with
+  `data-testid` equal to the component name for `TopBar`, `StatusChips`, `BaseUpdatedBanner`,
+  `NeedsAttention`, `LineupBoard`, `RegionsDrawer` (and `StartScreen` when `recipe === null`). A component
+  that is "hidden" renders that root empty (LB-43 uses the `hidden` attribute), never `null`. LB-50 and
+  LB-52 must keep this.
+- **Open: region reorder has no store action.** LB-42's card asks for ↑↓ to reorder regions, but the store
+  has none (`updateRegion` patches one region). LB-42 shipped without the buttons. Proposed fix, pending
+  owner decision: add `moveRegion(id: string, toIndex: number)` to the store (one undo step; an additive
+  LB-32 contract change), then the buttons on `RegionCard`.
+- **Open: the UI is unstyled.** `layout.css`, `App.tsx` and `main.tsx` are frozen, so no Wave 3 card could
+  add or import CSS. The app works but renders as one long unstyled column. LB-52 (Wave 5) is the first
+  card allowed to edit `src/ui/**`, so LB-51's Wave 4 journeys run against the unstyled UI. Pending owner
+  decision: leave it to LB-52, or give one Wave 4 card ownership of `layout.css`.
+- **Top bar (LB-40).**
+  - Package and file-name inputs keep a local draft and call `setMeta` on blur or Enter, so typing is
+    one undo step, not one per keystroke. An invalid file name is still saved (with the inline
+    `BAD_FILE_NAME` error), and validation blocks it at download.
+  - **Download lineup** always opens `DownloadDialog`, even with no issues ("No problems found"), so Copy
+    JSON stays reachable. Download and Copy are disabled when there are errors or `exported` is null.
+  - Replay confirm and "From URL…" use `window.confirm` / `window.prompt`; tests spy on them.
+  - Shortcuts are also ignored in a `select`. Exports: `recipeFileName`, `badFileNameMessage`, `readFileText`,
+    `Modal`, `downloadText`, `isTextEntry`.
+- **The real `US_Verizon-FIOS` base has a duplicate-number warning** (`"1461-1474"` on two channels), so
+  its download dialog always reads **Download anyway**. That is upstream data, not a bug.
+- **Board (LB-41).**
+  - `moveCategory.index` is the position in the base list (`derived.lineup.categories`), not the on-screen
+    position with region categories spliced in.
+  - Move/Copy targets are base categories only (ops cannot address region categories). Duplicate-name
+    checks for rename and add include region categories.
+  - An active search overrides manual collapse. Highlight, collapse and query are local board state.
+  - Extra test ids: `count-<cat>`, `aliases-<cat>-<name>`, `dup-<cat>-<name>`, `menu-<cat>-<name>`,
+    `add-category-top`, `add-category-bottom`, `remove-spanish`, `SearchBox`.
+  - To spy on ops, wrap `applyOp` so it calls the original `applyOps([op])` directly (the store's
+    `applyOp` delegates to `applyOps`, so spying on both double-counts).
+- **Regions drawer (LB-42).**
+  - Region channel rows on the board use the full channel name, e.g. `channel-<category>-WABC-TV (ABC)`
+    and `channel-<category>-WPIX Antenna TV`.
+  - The station table shows the callsign with the display name in parentheses (`WWOR (WWOR-TV)`);
+    controls are labelled by callsign (`Include WWOR`, `Prefer WNET for PBS`, `Subchannels of WPIX`).
+  - The include checkbox is enabled only for kept or manually excluded stations; rows excluded by a rule,
+    dedupe or low-power have it disabled with the reason as a tooltip.
+  - Radios write on click, so picking the default winner still records `preferNetwork`.
+  - Adding a region with a market override is two store calls (`addRegion`, then `updateRegion`), so two
+    undo steps.
+  - Network names are shown as iptv-org or corrections give them (`UniMas`, not `UniMás`).
+  - `REPORT_ISSUE_URL` is exported from `RegionCard.tsx`.
+- **Persistence UX (LB-43).**
+  - The cache-age chip computes age from `Date.now()`, not the store's `setClock`; tests fake `Date` only.
+  - Counts are not pluralised ("1 stale ops", "1 edits need attention.").
+  - Retarget for `moveChannel` / `copyChannel` also has a **To** select; positions in descriptions are
+    1-based.
+- **Smoke check (built app, all upstream routed to fixtures, real `public/data`).** Start from US Verizon
+  FIOS, add 07036 → "New York (501)". Before any rules, the drawer matches LB-30: WNJB excluded by dedupe →
+  WNET, eight low-power stations excluded, everything else kept; the board shows `📍 Local – New York`
+  with 13 channels at the end. No page errors.
+
 ---
 
 ## Frozen contracts
@@ -475,6 +536,10 @@ useStore: UseBoundStore<StoreApi<AppState>>
   (360 unit + 2 integration tests, pytest 29 passed, contract 8 passed). Checkpoint after Wave 2 passed
   (07036 exact set 6/6, base-only golden 2/2); LB-32's store tests also pass with the real `resolveRegion`
   (only the mock-specific channel-count assertion differs).
+- **Wave 3 status:** LB-40, LB-41, LB-42, LB-43 merged to `main` at `8eda143` (2026-11-29); wave gate green
+  (360 unit + 77 integration tests, pytest 29 passed, contract 8 passed, `npm run build` OK). LB-42 was
+  returned once to assert the subchannel on the real board after LB-41 merged. Smoke check of the built app
+  passed (see *Wave 3 findings*). Open before Wave 4: region reorder store action, styling ownership.
 - **Who merges:** an orchestrator verifies each task branch and merges it; implementing agents stop at a
   green, committed branch (see AGENT_BRIEF).
 - **Checkpoint after Wave 2:** run the 07036 exact-set test (LB-30) and the base-only golden (LB-14)
