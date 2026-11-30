@@ -7225,11 +7225,12 @@
     ],
     "Local – Denver": [
       {
-        "name": "KBDI-TV",
+        "name": "KBDI-TV (PBS)",
         "number": 2200,
         "aliases": [
           "KBDI",
-          "KBDI-TV"
+          "KBDI-TV",
+          "KBDI PBS"
         ]
       },
       {
@@ -7309,24 +7310,15 @@
         ]
       },
       {
-        "name": "KRMA-TV (PBS)",
-        "number": 2210,
-        "aliases": [
-          "KRMA",
-          "KRMA-TV",
-          "KRMA PBS"
-        ]
-      },
-      {
         "name": "KRMT",
-        "number": 2211,
+        "number": 2210,
         "aliases": [
           "KRMT"
         ]
       },
       {
         "name": "KTVD (MNT)",
-        "number": 2212,
+        "number": 2211,
         "aliases": [
           "KTVD",
           "KTVD MNT"
@@ -7334,7 +7326,7 @@
       },
       {
         "name": "KUSA (NBC)",
-        "number": 2213,
+        "number": 2212,
         "aliases": [
           "KUSA",
           "KUSA NBC"
@@ -7342,7 +7334,7 @@
       },
       {
         "name": "KWGN-TV (The CW)",
-        "number": 2214,
+        "number": 2213,
         "aliases": [
           "KWGN",
           "KWGN-TV",

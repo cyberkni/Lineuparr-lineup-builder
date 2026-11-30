@@ -1,7 +1,6 @@
 {
   "cityDma": {},
   "stations": {
-    "KBDI": { "primaryChannel": null },
     "KCDO": { "dropFeeds": ["ABC.us"], "primaryChannel": null },
     "KDTV": {
       "addFeeds": [{ "channel": "Univision.us", "primary": true }],

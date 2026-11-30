@@ -177,9 +177,15 @@ describe("Denver 80205 corrections", () => {
     expect(row(res, "KMGH").status.kind).toBe("kept");
   });
 
-  it("keeps KRMA as the only PBS station", () => {
-    expect(keptWithNetwork(res, "PBS")).toEqual(["KRMA"]);
-    expect(row(res, "KBDI").station.network).toBeNull();
+  it("leaves the PBS pick to the user: KBDI by default (A→Z), KRMA when picked", () => {
+    expect(row(res, "KBDI").station.network).toBe("PBS");
+    expect(row(res, "KRMA").station.network).toBe("PBS");
+    expect(keptWithNetwork(res, "PBS")).toEqual(["KBDI"]);
+    const region = {
+      ...newRegion("80205", { existing: [], baseNumbers: [], dmaName: "x" }),
+      preferNetwork: { PBS: "KRMA" },
+    };
+    expect(keptWithNetwork(resolveRegion(region, regionData), "PBS")).toEqual(["KRMA"]);
   });
 
   it("labels KWGN The CW, not NBC, so KUSA is the only NBC station", () => {

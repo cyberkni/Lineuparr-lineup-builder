@@ -73,7 +73,6 @@ FCC LMS and the FCC TV query were not consulted; Wikipedia articles were used.
 | WPXN | (none) | ION, New York NY, virtual 31; IONTV.us correct | https://en.wikipedia.org/wiki/WPXN-TV | 2026-11-28 |
 | WTBY | (none) | TBN, Jersey City NJ, virtual 54; TBN.us correct | https://en.wikipedia.org/wiki/WTBY-TV | 2026-11-28 |
 | KCDO | dropFeeds, primaryChannel | ABC.us dropped, primary none (KCDO-TV, Sterling CO, virtual 3, is an independent station, "The Spot"; ABC is KMGH-TV) | https://en.wikipedia.org/wiki/KCDO-TV , https://en.wikipedia.org/wiki/KMGH-TV | 2026-11-30 |
-| KBDI | primaryChannel | null (KBDI-TV, Broomfield CO, is a PBS member but the market's secondary "beta" PBS station; KRMA-TV, Rocky Mountain PBS, is the main one, so KBDI no longer competes in PBS dedupe) | https://en.wikipedia.org/wiki/KBDI-TV , https://en.wikipedia.org/wiki/Rocky_Mountain_PBS | 2026-11-30 |
 | KWGN | addFeeds, dropFeeds, languages | TheCW.us primary, NBC.us dropped, eng (KWGN-TV, Denver, virtual 2, is The CW; NBC is KUSA) | https://en.wikipedia.org/wiki/KWGN-TV | 2026-11-30 |
 | KTVU | addFeeds, dropFeeds, languages | Fox.us primary, TheCW.us dropped, eng (Fox O&O, Oakland CA, virtual 2) | https://en.wikipedia.org/wiki/KTVU | 2026-11-30 |
 | KRON | addFeeds, dropFeeds, languages | TheCW.us primary, ABC.us dropped, eng (KRON-TV, San Francisco, virtual 4, is the CW outlet; ABC is KGO-TV) | https://en.wikipedia.org/wiki/KRON-TV , https://en.wikipedia.org/wiki/KGO-TV | 2026-11-30 |
@@ -91,6 +90,9 @@ Denver (751) and Bay Area (807) rows were checked 2026-11-30 against the pinned 
 - KMHC (Steamboat Springs, now Outside TV) still carries a stale `Telemundo.us` feed from its
   1995-2006 Telemundo days. It loses the Telemundo dedupe to KDEN, so it never reaches a default lineup;
   fixing it would add an unlabelled station.
+- KBDI-TV (Broomfield) and KRMA-TV (Rocky Mountain PBS) are both real PBS members, so both stay labelled
+  PBS. The default dedupe keeps KBDI (A→Z); the user picks KRMA in the region's **Pick** column. Owner
+  decision 2026-11-30, replacing a `primaryChannel: null` entry that hid KBDI's PBS label.
 - KTVD (Denver) and KICU-TV (San Jose) are independents with a secondary MyNetworkTV affiliation, like
   WWOR; `MNT.us` stays.
 - KFCT (satellite of KDVR), KQEH (secondary PBS, loses to KQED) and KSTS's sister KNTV need no change.
