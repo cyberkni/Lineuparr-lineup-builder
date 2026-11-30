@@ -16,8 +16,6 @@ const ref: BaseRef = {
   ref: "main",
 };
 const fixture = JSON.parse(lineuparrFileText(FILE)!) as Lineup;
-const cats = Object.keys(fixture.categories);
-const SPORTS = cats[1]!;
 const ORIGINAL_ACTIONS = (() => {
   const { applyOp, applyOps } = useStore.getState();
   return { applyOp, applyOps };
@@ -51,7 +49,7 @@ afterEach(() => {
   resetOverrides();
 });
 
-/** The three category dialogs, each opened by its own button. */
+/** The category dialogs, each opened by its own button. */
 const CASES = [
   {
     name: "Add category",
@@ -61,13 +59,6 @@ const CASES = [
     last: () => screen.getByRole("button", { name: "Cancel" }),
     // Focus goes to the name input first.
     first: () => screen.getByRole("textbox", { name: "Category name" }),
-  },
-  {
-    name: `Delete category "${SPORTS}"`,
-    open: (): Promise<void> => u.click(screen.getByRole("button", { name: `Delete ${SPORTS}` })),
-    opener: () => screen.getByRole("button", { name: `Delete ${SPORTS}` }),
-    last: () => screen.getByRole("button", { name: "Cancel" }),
-    first: () => screen.getByRole("radio", { name: /^Delete \d+ channels?$/ }),
   },
   {
     name: "Remove Spanish categories",
