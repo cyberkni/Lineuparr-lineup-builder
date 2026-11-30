@@ -1,5 +1,10 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Modal } from "./DownloadDialog.tsx";
 
+/**
+ * The shared Modal (fixed backdrop, focus in and back, Tab trap, Esc closes). Modal owns the
+ * role="dialog" element; the test id sits on a wrapper inside it.
+ */
 function Shell({
   title,
   testId,
@@ -11,18 +16,13 @@ function Shell({
   onCancel: () => void;
   children: ReactNode;
 }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.key === "Escape") onCancel();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onCancel]);
   return (
-    <div role="dialog" aria-modal="true" aria-label={title} data-testid={testId}>
-      <h2>{title}</h2>
-      {children}
-    </div>
+    <Modal label={title} onClose={onCancel}>
+      <div data-testid={testId}>
+        <h2>{title}</h2>
+        {children}
+      </div>
+    </Modal>
   );
 }
 
@@ -49,7 +49,6 @@ export function AddCategoryDialog({
     <Shell title="Add category" testId="add-category-dialog" onCancel={onCancel}>
       <input
         aria-label="Category name"
-        autoFocus
         value={name}
         onChange={(e) => {
           setName(e.target.value);
