@@ -1,3 +1,4 @@
+import { CorrectionsSchema } from "../../core/schemas.ts";
 import type { Corrections, DmaInfo, IptvChannel, IptvFeed } from "../../core/types.ts";
 
 const files = import.meta.glob<string>("../../../tests/fixtures/**/*.json", {
@@ -21,7 +22,15 @@ export const iptvChannels = json<IptvChannel[]>("iptv/channels.json");
 export const iptvFeeds = json<IptvFeed[]>("iptv/feeds.json");
 export const zipDma = json<Record<string, number>>("markets/zip-dma.json");
 export const dmas = json<Record<string, DmaInfo>>("markets/dmas.json");
-export const corrections: Corrections = { cityDma: {}, stations: {} };
+const correctionsFiles = import.meta.glob<string>("../../../public/data/corrections.json", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const realCorrections: unknown = JSON.parse(Object.values(correctionsFiles)[0]!);
+
+/** The corrections the app ships with. Parsed at import time, so a broken file fails every test. */
+export const corrections: Corrections = CorrectionsSchema.parse(realCorrections);
 export const source = json<{ lineuparrSha: string }>("SOURCE.json");
 
 /** Raw text of a Lineuparr fixture file by bare file name, or undefined. */

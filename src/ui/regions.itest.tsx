@@ -1,23 +1,14 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { clear } from "idb-keyval";
-import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AUTOSAVE_KEY, serializeRecipe } from "../core/recipe/io.ts";
-import type { Corrections, Recipe } from "../core/types.ts";
+import type { Recipe } from "../core/types.ts";
 import { source } from "../test/msw/fixtures.ts";
-import { server } from "../test/msw/server.ts";
 import { resetStore, setClock, useStore } from "../state/store.ts";
 import { LineupBoard } from "./LineupBoard.tsx";
 import { RegionsDrawer } from "./RegionsDrawer.tsx";
 import { REPORT_ISSUE_URL } from "./RegionCard.tsx";
-
-const correctionFiles = import.meta.glob<string>("../../public/data/corrections.json", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
-const realCorrections = JSON.parse(Object.values(correctionFiles)[0]!) as Corrections;
 
 const recipe: Recipe = {
   schema: "lineup-builder/recipe@1",
@@ -73,7 +64,6 @@ beforeEach(async () => {
   await clear();
   resetStore();
   setClock(() => "2026-03-04");
-  server.use(http.get("*/data/corrections.json", () => HttpResponse.json(realCorrections)));
 });
 
 afterEach(() => {

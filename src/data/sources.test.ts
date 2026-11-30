@@ -15,6 +15,13 @@ import {
   loadStaticData,
 } from "./sources.ts";
 
+const correctionsFiles = import.meta.glob<string>("../../public/data/corrections.json", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const realCorrections: unknown = JSON.parse(Object.values(correctionsFiles)[0]!);
+
 const FILE = "US_Verizon-FIOS-All-11743_lineup.json";
 const PATH = `Lineuparr/${FILE}`;
 const repoRef = {
@@ -174,6 +181,20 @@ describe("loadStaticData", () => {
     const d = await loadStaticData();
     expect(d.zipDma["07036"]).toBe(501);
     expect(d.dmas["501"]?.name).toBe("New York");
+  });
+
+  it("serves the corrections the app ships with", async () => {
+    const d = await loadStaticData();
+    expect(d.corrections).toEqual(realCorrections);
+  });
+
+  it("passes empty corrections through when a test overrides them", async () => {
+    server.use(
+      http.get("*/data/corrections.json", () =>
+        HttpResponse.json({ cityDma: {}, stations: {} }),
+      ),
+    );
+    const d = await loadStaticData();
     expect(d.corrections).toEqual({ cityDma: {}, stations: {} });
   });
 });
