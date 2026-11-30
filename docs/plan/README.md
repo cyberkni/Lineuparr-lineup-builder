@@ -4,7 +4,7 @@ Source design: [`docs/design/lineup-builder-design-spec.md`](../design/lineup-bu
 (snapshot of the [live design doc](https://claude.ai/artifact/CktYGTGUkRMt8SZeMCoAme), rev 29).
 Plan written 2026-11-28.
 
-This plan turns the design's seven stages into **31 task cards** (Waves 0–5), plus follow-up cards in Waves 6–7. Each card can go to a single
+This plan turns the design's seven stages into **31 task cards** (Waves 0–5), plus follow-up cards in Waves 6–7 and the change-confirmation cards of Wave 8 ([ADR 0002](../decisions/0002-change-confirmation-ux.md)). Each card can go to a single
 Sonnet or Haiku agent with no other context than:
 
 1. [`AGENT_BRIEF.md`](AGENT_BRIEF.md): rules every agent follows (git, file ownership, commands, done-definition)
@@ -101,7 +101,18 @@ flowchart LR
     LB67[LB-67 README rewrite<br/>Sonnet]
     LB66 --> LB67
   end
-  W0 --> W1 --> W2 --> W3 --> W4 --> W5 --> W6 --> W7 --> W7b
+  subgraph W8[Wave 8 · change confirmation, ADR 0002]
+    LB68[LB-68 category dialogs as modals<br/>Haiku]
+    LB69[LB-69 op-addressed store actions<br/>Sonnet]
+    LB70[LB-70 category delete undo row<br/>Sonnet]
+    LB71[LB-71 channel remove undo row<br/>Sonnet]
+    LB72[LB-72 edit history panel<br/>Sonnet]
+    LB68 --> LB70
+    LB69 --> LB70
+    LB70 --> LB71
+    LB70 --> LB72
+  end
+  W0 --> W1 --> W2 --> W3 --> W4 --> W5 --> W6 --> W7 --> W7b --> W8
 ```
 
 Design stages map to tasks like this: Stage 0 = LB-03 · Stage 1 = LB-10, LB-11 · Stage 2 = LB-12–14,
@@ -155,6 +166,11 @@ cross-cutting infrastructure.
 | LB-65 | Lighthouse in the Docker workflow + fresh Pages numbers | 7 | Sonnet | LB-53, LB-59 | [card](tasks/LB-65-lighthouse-docker.md) |
 | LB-66 | Move GitHub Actions off the Node 20 runtime | 7b | Haiku | LB-65 | [card](tasks/LB-66-actions-node24.md) |
 | LB-67 | README: Overview, How to use the site, Contributor Guide | 7b | Sonnet | all Wave 7 | [card](tasks/LB-67-readme.md) |
+| LB-68 | Category dialogs float over the page (shared `Modal`) | 8a | Haiku | LB-40, LB-41 | [card](tasks/LB-68-category-dialogs-modal.md) |
+| LB-69 | Op-addressed store actions: `removeOps`, `replaceOp`, `lastIndexOfOp` | 8a | Sonnet | LB-32, LB-43 | [card](tasks/LB-69-op-addressed-store-actions.md) |
+| LB-70 | Category delete: delete now, undo row in place | 8b | Sonnet | LB-68, LB-69 | [card](tasks/LB-70-category-delete-undo-row.md) |
+| LB-71 | Channel remove: undo row per category | 8c | Sonnet | LB-70 | [card](tasks/LB-71-channel-remove-undo-row.md) |
+| LB-72 | Edit history panel: remove or change any op | 8c | Sonnet | LB-69, LB-70 | [card](tasks/LB-72-history-panel.md) |
 
 **Model choice.** Sonnet gets tasks with judgment calls (algorithms with subtle semantics, research,
 UI interaction design, anything touching several layers). Haiku gets tasks whose card fully
@@ -885,7 +901,12 @@ type AppState = {
   usePinnedBase(): Promise<void>;                                  // go back to the pinned sha
   moveRegion(id: string, toIndex: number): void;                   // added by LB-56 (Wave 4); one undo step
   reloadData(): Promise<void>;                                     // added by LB-52 (Wave 5); retry iptv-org + market data, no-op without a recipe
+  removeOps(indices: number[]): void;                              // added by LB-69 (Wave 8); one undo step; bad/duplicate indices ignored
+  replaceOp(index: number, op: Op): void;                          // added by LB-69 (Wave 8); one undo step; equal op = no-op
 };
+// dropStaleOp(i) ≡ removeOps([i]) and retargetStaleOp(i, op) ≡ replaceOp(i, op) from LB-69 on.
+// src/core/recipe/locate.ts (LB-69): lastIndexOfOp(ops: Op[], op: Op): number   // last deep-equal index, or -1
+// src/core/recipe/preview.ts (LB-72): newlyStale(base: WorkingLineup, ops: Op[], remove: number[]): number[]
 useStore: UseBoundStore<StoreApi<AppState>>
 ```
 
@@ -902,7 +923,17 @@ useStore: UseBoundStore<StoreApi<AppState>>
 | `dnd/*`, `selection.ts`, `BulkBar.tsx` (+ edits to `LineupBoard.tsx`, `CategorySection.tsx`, `ChannelRow.tsx`) | LB-50 |
 
 `src/state/store.ts` and `store.test.ts` (LB-32) are edited by **LB-56** in Wave 4, for `moveRegion` only,
-and by **LB-52** in Wave 5, for `reloadData` only (owner decision).
+by **LB-52** in Wave 5, for `reloadData` only (owner decision), and by **LB-69** in Wave 8, for `removeOps` and
+`replaceOp` only.
+
+Wave 8 ([ADR 0002](../decisions/0002-change-confirmation-ux.md)) hands these on, one card per wave step:
+
+| Wave | Card | UI files it edits |
+| --- | --- | --- |
+| 8a | LB-68 | `CategoryDialogs.tsx` |
+| 8b | LB-70 | `LineupBoard.tsx`, `CategoryDialogs.tsx`, `layout.css`, `board.itest.tsx`, `delete-category.itest.tsx`; new `UndoRow.tsx` |
+| 8c | LB-71 | `LineupBoard.tsx`, `CategorySection.tsx`, `UndoRow.tsx` |
+| 8c | LB-72 | `NeedsAttention.tsx` (import only), `App.tsx` (mount), `layout.css`; new `HistoryPanel.tsx`, `describeOp.ts` |
 
 ### UI styling hooks (Wave 4; LB-57 styles them, every UI card keeps them)
 
@@ -914,7 +945,7 @@ and by **LB-52** in Wave 5, for `reloadData` only (owner decision).
 - Test ids: the component roots (`TopBar`, `BasePicker`, `StatusChips`, `BaseUpdatedBanner`,
   `NeedsAttention`, `LineupBoard`, `SearchBox`, `RegionsDrawer`, `RegionCard`, `RuleEditor`, `RuleRow`,
   `StationTable`, `ZipResult`, `StartScreen`, `BulkBar`), the shared states `Loading`, `EmptyState`,
-  `ErrorState` (Wave 5), and the board prefixes `category-`, `channel-`, `count-`, `aliases-`, `dup-`,
+  `ErrorState` (Wave 5), `UndoRow` (LB-70) and `HistoryPanel` (LB-72) (Wave 8), and the board prefixes `category-`, `channel-`, `count-`, `aliases-`, `dup-`,
   `menu-`, `add-category-`.
 - State attributes: `data-region` (category section), `data-highlighted`, `data-selected`,
   `data-dragging` (channel row; `data-dragging` also on a dragged category), `data-drop="ok" | "refused"`
@@ -1039,6 +1070,11 @@ asks for it under "Blocked / contract change needed".
 
   LB-62, LB-63, LB-64, LB-65 and LB-67 passed first time. LB-64 and LB-65 reported their e2e or actionlint
   as not run, and the orchestrator ran them. See *Wave 7 findings*.
+- **Wave 8 merge order** ([ADR 0002](../decisions/0002-change-confirmation-ux.md)): **8a** LB-68 and LB-69
+  in either order (no shared files). **8b** LB-70 alone, after the 8a gate: it removes the Delete dialog
+  LB-68 just made modal and rewrites the delete tests. **8c** LB-71, then LB-72. They share no files, but
+  LB-72's e2e checks the board after LB-71's rows land, so it rebases last. Each rebase reruns the full
+  command set, with e2e under `CI=1`.
 - **Pages source must be "GitHub Actions"** (Settings → Pages → Build and deployment). With "Deploy from a
   branch", GitHub's `pages build and deployment` races `pages.yml` on every push and can publish the raw
   repo root: the source `index.html`, which loads `/src/ui/main.tsx` and renders blank. Seen 2026-11-29 on
