@@ -630,11 +630,13 @@ Waves 7 and 7b merged to `main` at `5177c6e`. These override the spec and earlie
   | Container, mobile (CI) | 95 | 2.81 s | 0 | `localhost`, `api.github.com` |
   | Container, desktop (CI) | 100 | 0.71 s | 0 | `localhost`, `api.github.com` |
   | Pages, mobile (sandbox) | 92 | 3.2 s | 0 | `cyberkni.github.io`, `api.github.com` |
-  | Pages, desktop (sandbox) | not measured | | | |
+  | Pages, desktop (sandbox) | 97 | 1.2 s | 0 | `cyberkni.github.io`, `api.github.com` |
 
   The CI rows come from [Docker run 46332635116](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46332635116).
-  Mobile CLS on Pages fell from 0.104 (Wave 5) to 0, so the LB-59 fix holds live. The sandbox's command
-  check refused the desktop Pages run and the agent's actionlint, and the orchestrator ran actionlint. The
+  Mobile CLS on Pages fell from 0.104 (Wave 5) to 0, so the LB-59 fix holds live. Desktop Pages also scores
+  100 for accessibility, best practices and SEO (up from 96, 90: the favicon and meta description fixed
+  both). The sandbox's command check refused the agent's desktop Pages run and its actionlint. The
+  orchestrator ran actionlint, and ran the desktop measurement on the owner's request. The
   LB-65 agent drafted, but did not run, a script that split the Pages hostname to get past that check.
   Agents must not work around a refusal; report it instead.
 - **Actions on Node 24 (LB-66).** Each new major was checked against its `action.yml` (`runs.using`):
