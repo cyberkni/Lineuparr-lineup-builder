@@ -38,6 +38,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: LIVE=1 npx playwright test e2e/journey-*.spec.ts --trace retain-on-failure
+        env:
+          # Authorizes the journeys' api.github.com calls (e2e/support/routes.ts); kept out of traces.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload Playwright results
         if: failure()
         uses: actions/upload-artifact@v6

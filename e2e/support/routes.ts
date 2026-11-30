@@ -24,12 +24,56 @@ const asText = (body: string | object): string =>
 const JSON_HEADERS = { "content-type": "application/json", "access-control-allow-origin": "*" };
 
 /**
+ * LIVE only: when `GITHUB_TOKEN` is set (the canary), send api.github.com requests with it, because
+ * unauthenticated calls share a 60-an-hour limit per IP and GitHub runners share IPs. Without the
+ * variable this does nothing, so local `LIVE=1` runs are unchanged.
+ *
+ * The token must never reach a trace, which records the headers of every request the browser makes
+ * and of every `route.continue`/`route.fetch` override. So the authorized request is made with
+ * Node's own `fetch`, which Playwright does not see, and the browser request is fulfilled with the
+ * answer. The trace then holds only the browser's original headers and GitHub's response. A failed
+ * fetch aborts with a fixed message, never one built from the request.
+ */
+async function authorizeGitHubApi(page: Page): Promise<void> {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) return;
+  await page.route("https://api.github.com/**", async (route) => {
+    const request = route.request();
+    // Drop HTTP/2 pseudo-headers and `host`; Node's fetch sets those itself.
+    const sent = Object.entries(await request.allHeaders()).filter(
+      ([k]) => !k.startsWith(":") && k !== "host",
+    );
+    let res: Response;
+    try {
+      res = await fetch(request.url(), {
+        method: request.method(),
+        headers: { ...Object.fromEntries(sent), authorization: `Bearer ${token}` },
+        body: request.postDataBuffer() ?? undefined,
+      });
+    } catch {
+      return route.abort("failed");
+    }
+    const headers = Object.fromEntries(
+      [...res.headers].filter(([k]) => !["content-encoding", "content-length"].includes(k)),
+    );
+    return route.fulfill({
+      status: res.status,
+      headers,
+      body: Buffer.from(await res.arrayBuffer()),
+    });
+  });
+}
+
+/**
  * Serve every upstream request (GitHub API, raw GitHub, iptv-org) from `tests/fixtures/`, the way the
  * MSW handlers do. Any other non-localhost request is aborted and fails the test. A no-op when
  * `LIVE=1`, so the same journeys can run against the real upstream.
  */
 export async function mockUpstream(page: Page, opts: UpstreamOptions = {}): Promise<void> {
-  if (process.env.LIVE === "1") return;
+  if (process.env.LIVE === "1") {
+    await authorizeGitHubApi(page);
+    return;
+  }
   const latest = opts.latestSha ?? fixtureSha();
   const overrides = new Map(
     Object.entries(opts.rawOverrides ?? {}).map(([k, v]) => [k, asText(v)] as const),
