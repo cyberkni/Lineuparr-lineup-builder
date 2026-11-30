@@ -65,10 +65,8 @@ let u: ReturnType<typeof userEvent.setup>;
 async function deleteCategory(cat: string, moveTo?: string): Promise<void> {
   await u.click(screen.getByRole("button", { name: `Delete ${cat}` }));
   if (moveTo !== undefined) {
-    await u.click(screen.getByLabelText("Move them to"));
-    await u.selectOptions(screen.getByLabelText("Move channels to"), moveTo);
+    await u.selectOptions(screen.getByLabelText(`Move channels of ${cat} to`), moveTo);
   }
-  await u.click(screen.getByRole("button", { name: "Delete category" }));
 }
 
 beforeEach(async () => {
@@ -88,7 +86,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("Delete (🗑) a base category: 'Delete N channels'", () => {
+describe("Delete (🗑) a base category: delete", () => {
   it("removes the section, its count and its rows from the board", async () => {
     expect(rowsOf(SPORTS).length).toBe(fixture.categories[SPORTS]!.length);
     await deleteCategory(SPORTS);
@@ -110,7 +108,7 @@ describe("Delete (🗑) a base category: 'Delete N channels'", () => {
   });
 });
 
-describe("Delete (🗑) a base category: 'Move them to'", () => {
+describe("Delete (🗑) a base category, then move its channels from the row", () => {
   it("removes the category and appends its channels to the target, skipping names it already has", async () => {
     await deleteCategory(SPORTS, MOVIES);
     expect(screen.queryByTestId(`category-${SPORTS}`)).not.toBeInTheDocument();
@@ -130,7 +128,7 @@ describe("Delete (🗑) a base category: 'Move them to'", () => {
   });
 });
 
-describe("Delete (🗑): recipe replay, cancel, undo", () => {
+describe("Delete (🗑): recipe replay, undo from the row, global undo", () => {
   it("replaying the exported recipe in a fresh store rebuilds the same lineup without the category", async () => {
     await deleteCategory(NEWS);
     const before = JSON.stringify(exported());
@@ -147,13 +145,16 @@ describe("Delete (🗑): recipe replay, cancel, undo", () => {
     expect(JSON.stringify(exported())).toBe(before);
   });
 
-  it("Cancel leaves the board, the lineup and the recipe unchanged", async () => {
+  it("Undo from the row puts the board, the lineup and the recipe back", async () => {
     const before = JSON.stringify(exported());
-    await u.click(screen.getByRole("button", { name: `Delete ${SPORTS}` }));
-    await u.click(screen.getByRole("button", { name: "Cancel" }));
+    await deleteCategory(SPORTS);
+    expect(headings()).not.toContain(SPORTS);
+    await u.click(screen.getByRole("button", { name: `Undo delete ${SPORTS}` }));
     expect(headings()).toEqual(cats);
     expect(JSON.stringify(exported())).toBe(before);
     expect(recipeOps()).toEqual([]);
+    expect(useStore.getState().recipe?.ops).toEqual([]);
+    expect(screen.queryByTestId("UndoRow")).not.toBeInTheDocument();
   });
 
   it("undo restores the category in place and empties the recipe; redo removes it again", async () => {

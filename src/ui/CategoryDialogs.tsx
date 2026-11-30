@@ -69,67 +69,6 @@ export function AddCategoryDialog({
   );
 }
 
-export function DeleteCategoryDialog({
-  name,
-  count,
-  targets,
-  onConfirm,
-  onCancel,
-}: {
-  name: string;
-  count: number;
-  targets: string[];
-  onConfirm: (channels: "delete" | { moveTo: string }) => void;
-  onCancel: () => void;
-}) {
-  const [mode, setMode] = useState<"delete" | "move">("delete");
-  const [dest, setDest] = useState(targets[0] ?? "");
-  return (
-    <Shell title={`Delete category "${name}"`} testId="delete-category-dialog" onCancel={onCancel}>
-      <label>
-        <input
-          type="radio"
-          name="delete-mode"
-          checked={mode === "delete"}
-          onChange={() => setMode("delete")}
-        />
-        {`Delete ${count === 1 ? "1 channel" : `${count} channels`}`}
-      </label>
-      <label>
-        <input
-          type="radio"
-          name="delete-mode"
-          checked={mode === "move"}
-          disabled={targets.length === 0}
-          onChange={() => setMode("move")}
-        />
-        Move them to
-      </label>
-      <select
-        aria-label="Move channels to"
-        value={dest}
-        disabled={mode !== "move"}
-        onChange={(e) => setDest(e.target.value)}
-      >
-        {targets.map((t) => (
-          <option key={t} value={t}>
-            {t}
-          </option>
-        ))}
-      </select>
-      <button
-        type="button"
-        onClick={() => onConfirm(mode === "delete" ? "delete" : { moveTo: dest })}
-      >
-        Delete category
-      </button>
-      <button type="button" onClick={onCancel}>
-        Cancel
-      </button>
-    </Shell>
-  );
-}
-
 export function RemoveSpanishDialog({
   names,
   onConfirm,

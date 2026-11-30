@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import {
   DndContext,
   KeyboardSensor,
@@ -10,16 +10,15 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import type { Channel, Op } from "../core/types.ts";
+import { lastIndexOfOp } from "../core/recipe/locate.ts";
 import { useStore } from "../state/store.ts";
-import {
-  AddCategoryDialog,
-  DeleteCategoryDialog,
-  RemoveSpanishDialog,
-} from "./CategoryDialogs.tsx";
+import { AddCategoryDialog, RemoveSpanishDialog } from "./CategoryDialogs.tsx";
 import { BulkBar } from "./BulkBar.tsx";
 import { CategorySection } from "./CategorySection.tsx";
 import { ChannelRow, type Target } from "./ChannelRow.tsx";
 import { SearchBox } from "./SearchBox.tsx";
+import { plural } from "./states/format.ts";
+import { UndoRow } from "./UndoRow.tsx";
 import { EmptyState, markBoardReady } from "./states/index.tsx";
 import { VIRTUAL_THRESHOLD, VirtualRows } from "./VirtualRows.tsx";
 import {
@@ -46,16 +45,17 @@ import {
 const SPANISH = /spanish|español|latino/i;
 
 type Entry = { name: string; channels: Channel[]; regionId: string | null };
-type Dialog =
-  | null
-  | { kind: "add"; position: "top" | "bottom" }
-  | { kind: "delete"; name: string }
-  | { kind: "spanish" };
+type Dialog = null | { kind: "add"; position: "top" | "bottom" } | { kind: "spanish" };
+
+type RemoveCategory = Extract<Op, { op: "removeCategory" }>;
+/** An undo row for a deleted base category. `after` is the base category just before it (null: first). */
+type Deleted = { id: number; op: RemoveCategory; after: string | null; count: number };
 
 type Drag =
   | { kind: "row"; keys: ReadonlySet<string>; overCat: string | null; refused: boolean }
   | { kind: "category"; name: string; overCat: string | null; refused: boolean };
 const apply = (op: Op): void => useStore.getState().applyOp(op);
+let nextRowId = 0;
 
 export function LineupBoard() {
   const recipe = useStore((s) => s.recipe);
@@ -64,6 +64,8 @@ export function LineupBoard() {
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
   const [highlight, setHighlight] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
+  const [rows, setRows] = useState<Deleted[]>([]);
+  const baseRef = useStore((s) => s.base);
   const [sel, setSel] = useState<Selection>(EMPTY_SELECTION);
   const [drag, setDrag] = useState<Drag | null>(null);
   const alt = useAltKey();
@@ -105,9 +107,84 @@ export function LineupBoard() {
     () => base.map((c) => ({ name: c.name, names: new Set(c.channels.map((ch) => ch.name)) })),
     [base],
   );
+  const baseNames = base.map((c) => c.name);
   const allNames = entries.map((e) => e.name);
   const spanish = base.filter((c) => SPANISH.test(c.name)).map((c) => c.name);
   const q = query.trim().toLowerCase();
+
+  // Undo rows: a new base or recipe clears them; a row whose op left recipe.ops (global undo, import)
+  // disappears. They are never persisted and never time out.
+  const ops = recipe?.ops;
+  const liveRows = useMemo(
+    () => rows.filter((r) => lastIndexOfOp(ops ?? [], r.op) >= 0),
+    [rows, ops],
+  );
+  useEffect(() => setRows([]), [baseRef]);
+  useEffect(() => {
+    if (liveRows.length !== rows.length) setRows(liveRows);
+  }, [liveRows, rows]);
+
+  const nextId = (): number => (nextRowId += 1);
+  /** The base category just before `name`, skipping any in `gone`. */
+  const afterOf = (name: string, gone: ReadonlySet<string> = new Set()): string | null => {
+    const i = baseNames.indexOf(name);
+    for (let j = i - 1; j >= 0; j--) if (!gone.has(baseNames[j]!)) return baseNames[j]!;
+    return null;
+  };
+  const deleteCategory = (name: string): void => {
+    const op: RemoveCategory = { op: "removeCategory", name, channels: "delete" };
+    const count = base.find((c) => c.name === name)?.channels.length ?? 0;
+    const row: Deleted = { id: nextId(), op, after: afterOf(name), count };
+    apply(op);
+    setRows((r) => [...r, row]);
+  };
+  const undoDelete = (row: Deleted): void => {
+    const i = lastIndexOfOp(useStore.getState().recipe?.ops ?? [], row.op);
+    if (i >= 0) useStore.getState().removeOps([i]);
+    setRows((r) => r.filter((x) => x.id !== row.id));
+  };
+  const moveDeleted = (row: Deleted, value: string): void => {
+    const i = lastIndexOfOp(useStore.getState().recipe?.ops ?? [], row.op);
+    if (i < 0) return;
+    const op: RemoveCategory = {
+      ...row.op,
+      channels: value === "" ? "delete" : { moveTo: value },
+    };
+    useStore.getState().replaceOp(i, op);
+    setRows((r) => r.map((x) => (x.id === row.id ? { ...x, op } : x)));
+  };
+  const rowFor = (row: Deleted): ReactNode => {
+    const to = row.op.channels === "delete" ? "" : row.op.channels.moveTo;
+    const name = row.op.name;
+    const options = baseNames.includes(to) || to === "" ? baseNames : [...baseNames, to];
+    return (
+      <UndoRow
+        key={`u:${row.id}`}
+        message={`${name} deleted · ${plural(row.count, "channel")}${to === "" ? "" : ` moved to ${to}`}`}
+        undoLabel={`Undo delete ${name}`}
+        onUndo={() => undoDelete(row)}
+        onDismiss={() => setRows((r) => r.filter((x) => x.id !== row.id))}
+      >
+        <select
+          aria-label={`Move channels of ${name} to`}
+          value={to}
+          onChange={(e) => moveDeleted(row, e.target.value)}
+        >
+          <option value="">Delete channels</option>
+          {options.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+      </UndoRow>
+    );
+  };
+  // Rows render after the base category they followed, or first when it is gone (or was first).
+  const anchored = (after: string | null): Deleted[] =>
+    liveRows.filter(
+      (r) => (r.after !== null && baseNames.includes(r.after) ? r.after : null) === after,
+    );
 
   // Close the `board` performance measure once the board has committed with new base data.
   useLayoutEffect(() => {
@@ -128,7 +205,6 @@ export function LineupBoard() {
     c.name.toLowerCase().includes(q) ||
     (c.aliases ?? []).some((a) => a.toLowerCase().includes(q));
 
-  const baseNames = base.map((c) => c.name);
   const selRows = sortedRows(sel, baseNames).filter(
     (r) => base.find((c) => c.name === r.cat)?.channels[r.index] !== undefined,
   );
@@ -237,23 +313,6 @@ export function LineupBoard() {
     </div>
   );
 
-  let deleteDialog = null;
-  if (dialog?.kind === "delete") {
-    const name = dialog.name;
-    deleteDialog = (
-      <DeleteCategoryDialog
-        name={name}
-        count={base.find((c) => c.name === name)?.channels.length ?? 0}
-        targets={base.filter((c) => c.name !== name).map((c) => c.name)}
-        onCancel={() => setDialog(null)}
-        onConfirm={(channels) => {
-          setDialog(null);
-          apply({ op: "removeCategory", name, channels });
-        }}
-      />
-    );
-  }
-
   return (
     <section data-testid="LineupBoard">
       {toolbar("top")}
@@ -294,6 +353,7 @@ export function LineupBoard() {
             hint="Use + Add category to start one, or pick a different base lineup."
           />
         )}
+        {anchored(null).map(rowFor)}
         {entries.map((e) => {
           const isRegion = e.regionId !== null;
           const baseIndex = base.findIndex((c) => c.name === e.name);
@@ -323,42 +383,50 @@ export function LineupBoard() {
             );
           };
           return (
-            <CategorySection
-              key={`${isRegion ? "r" : "b"}:${e.regionId ?? e.name}`}
-              name={e.name}
-              region={isRegion}
-              empty={
-                q !== "" ? shown.length === 0 : e.channels.length === 0 || collapsed.has(e.name)
-              }
-              dragging={drag?.kind === "category" && drag.name === e.name}
-              drop={
-                drag !== null && drag.overCat === e.name ? (drag.refused ? "refused" : "ok") : null
-              }
-              total={e.channels.length}
-              virtual={virtual}
-              matches={q === "" ? null : shown.length}
-              collapsed={q !== "" ? shown.length === 0 : collapsed.has(e.name)}
-              canMoveUp={baseIndex > 0}
-              canMoveDown={baseIndex >= 0 && baseIndex < base.length - 1}
-              onRename={(to) => rename(e, to)}
-              onMove={(d) => apply({ op: "moveCategory", name: e.name, index: baseIndex + d })}
-              onDelete={() => setDialog({ kind: "delete", name: e.name })}
-              onToggle={() => toggle(e.name)}
-            >
-              {virtual ? (
-                <VirtualRows
-                  count={shown.length}
-                  pinned={
-                    drag?.kind === "row"
-                      ? shown.flatMap((r, i) => (drag.keys.has(rowKey({ cat: e.name, index: r.index })) ? [i] : []))
-                      : []
-                  }
-                  render={(i, top) => renderRow(shown[i]!.c, shown[i]!.index, top)}
-                />
-              ) : (
-                shown.map((r) => renderRow(r.c, r.index))
-              )}
-            </CategorySection>
+            <Fragment key={`${isRegion ? "r" : "b"}:${e.regionId ?? e.name}`}>
+              <CategorySection
+                name={e.name}
+                region={isRegion}
+                empty={
+                  q !== "" ? shown.length === 0 : e.channels.length === 0 || collapsed.has(e.name)
+                }
+                dragging={drag?.kind === "category" && drag.name === e.name}
+                drop={
+                  drag !== null && drag.overCat === e.name
+                    ? drag.refused
+                      ? "refused"
+                      : "ok"
+                    : null
+                }
+                total={e.channels.length}
+                virtual={virtual}
+                matches={q === "" ? null : shown.length}
+                collapsed={q !== "" ? shown.length === 0 : collapsed.has(e.name)}
+                canMoveUp={baseIndex > 0}
+                canMoveDown={baseIndex >= 0 && baseIndex < base.length - 1}
+                onRename={(to) => rename(e, to)}
+                onMove={(d) => apply({ op: "moveCategory", name: e.name, index: baseIndex + d })}
+                onDelete={() => deleteCategory(e.name)}
+                onToggle={() => toggle(e.name)}
+              >
+                {virtual ? (
+                  <VirtualRows
+                    count={shown.length}
+                    pinned={
+                      drag?.kind === "row"
+                        ? shown.flatMap((r, i) =>
+                            drag.keys.has(rowKey({ cat: e.name, index: r.index })) ? [i] : [],
+                          )
+                        : []
+                    }
+                    render={(i, top) => renderRow(shown[i]!.c, shown[i]!.index, top)}
+                  />
+                ) : (
+                  shown.map((r) => renderRow(r.c, r.index))
+                )}
+              </CategorySection>
+              {!isRegion && anchored(e.name).map(rowFor)}
+            </Fragment>
           );
         })}
       </DndContext>
@@ -379,18 +447,21 @@ export function LineupBoard() {
           }}
         />
       )}
-      {deleteDialog}
       {dialog?.kind === "spanish" && (
         <RemoveSpanishDialog
           names={spanish}
           onCancel={() => setDialog(null)}
           onConfirm={() => {
             setDialog(null);
-            useStore
-              .getState()
-              .applyOps(
-                spanish.map((name): Op => ({ op: "removeCategory", name, channels: "delete" })),
-              );
+            const gone = new Set(spanish);
+            const made = spanish.map((name): Deleted => ({
+              id: nextId(),
+              op: { op: "removeCategory", name, channels: "delete" },
+              after: afterOf(name, gone),
+              count: base.find((c) => c.name === name)?.channels.length ?? 0,
+            }));
+            useStore.getState().applyOps(made.map((r) => r.op));
+            setRows((r) => [...r, ...made]);
           }}
         />
       )}

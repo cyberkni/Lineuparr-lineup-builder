@@ -195,36 +195,43 @@ describe("category actions", () => {
     ]);
   });
 
-  it("delete with 'Delete N channels'", async () => {
+  it("🗑 emits one removeCategory delete op, and an undo row shows", async () => {
     const { applyOp } = spy();
     const n = fixture.categories[SPORTS]!.length;
     await u.click(screen.getByRole("button", { name: `Delete ${SPORTS}` }));
-    expect(screen.getByLabelText(`Delete ${n} channels`)).toBeChecked();
-    await u.click(screen.getByRole("button", { name: "Delete category" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(applyOp.mock.calls).toEqual([
       [{ op: "removeCategory", name: SPORTS, channels: "delete" }],
     ]);
     expect(names()).not.toContain(SPORTS);
+    expect(screen.getByTestId("UndoRow")).toHaveTextContent(`${SPORTS} deleted · ${n} channels`);
   });
 
-  it("delete with 'Move them to'", async () => {
+  it("pick a target in the row's select emits replaceOp with moveTo", async () => {
     const { applyOp } = spy();
+    const replaceOp = vi.fn(useStore.getState().replaceOp);
+    useStore.setState({ replaceOp });
     await u.click(screen.getByRole("button", { name: `Delete ${SPORTS}` }));
-    await u.click(screen.getByLabelText("Move them to"));
-    await u.selectOptions(screen.getByLabelText("Move channels to"), MOVIES);
-    await u.click(screen.getByRole("button", { name: "Delete category" }));
-    expect(applyOp.mock.calls).toEqual([
-      [{ op: "removeCategory", name: SPORTS, channels: { moveTo: MOVIES } }],
+    await u.selectOptions(screen.getByLabelText(`Move channels of ${SPORTS} to`), MOVIES);
+    expect(replaceOp.mock.calls).toEqual([
+      [0, { op: "removeCategory", name: SPORTS, channels: { moveTo: MOVIES } }],
     ]);
+    expect(applyOp).toHaveBeenCalledTimes(1);
     expect(names()).not.toContain(SPORTS);
+    expect(screen.getByTestId("UndoRow")).toHaveTextContent(`moved to ${MOVIES}`);
   });
 
-  it("delete dialog Cancel emits nothing", async () => {
-    const { applyOp } = spy();
+  it("Dismiss changes nothing", async () => {
+    const { applyOp, applyOps } = spy();
     await u.click(screen.getByRole("button", { name: `Delete ${SPORTS}` }));
-    await u.click(screen.getByRole("button", { name: "Cancel" }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    const ops = JSON.stringify(useStore.getState().recipe?.ops);
+    applyOp.mockClear();
+    await u.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(screen.queryByTestId("UndoRow")).not.toBeInTheDocument();
     expect(applyOp).not.toHaveBeenCalled();
+    expect(applyOps).not.toHaveBeenCalled();
+    expect(JSON.stringify(useStore.getState().recipe?.ops)).toBe(ops);
+    expect(names()).not.toContain(SPORTS);
   });
 
   it("Remove Spanish: confirm lists the matches, one applyOps batch", async () => {
@@ -248,6 +255,7 @@ describe("category actions", () => {
     expect(applyOp).not.toHaveBeenCalled();
     expect(names()).not.toContain(SPANISH);
     expect(screen.getByTestId("remove-spanish")).toBeDisabled();
+    expect(screen.getAllByTestId("UndoRow")).toHaveLength(2);
   });
 });
 

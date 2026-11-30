@@ -861,6 +861,33 @@ button[aria-label^="Drag "] {
   }
 }
 
+/* ---------- Undo row (category delete) ---------- */
+[data-testid="UndoRow"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 8px 0;
+  padding: 6px 12px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+
+[data-testid="UndoRow"] > span {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-testid="UndoRow"] button,
+[data-testid="UndoRow"] select {
+  min-height: 32px;
+  max-width: 100%;
+}
+
 @media (min-width: 1024px) {
   .app-body {
     grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
