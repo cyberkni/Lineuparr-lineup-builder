@@ -583,14 +583,25 @@ Waves 7 and 7b merged to `main` at `5177c6e`. These override the spec and earlie
     independent station (CBS alternate) on virtual 55, licensed to Riverhead NY. iptv-org's data for it is
     not wrong, so it gets no correction. Live, the default PBS pick favours **WEDW** over WNET (A→Z,
     decision 12); the journey picks WNET explicitly.
-  - **Board drag: root cause unknown.** The drag couldn't be reproduced:
-    - offline, with the live `US_Verizon-FIOS-All-11743` base served through `rawOverrides`;
-    - under local `LIVE=1`, with 2 workers and with 4× CPU throttling.
-
-    The live base matches the fixture's shape. It has no category over 150 rows (Sports has 67), and ACC
-    Network appears once, in Sports. No app path that drops the row was found, and no app code changed.
-    The journey now fails with `rows found: [...]` and a full-page screenshot, and `live-e2e` runs with
-    `--trace retain-on-failure` and uploads `live-e2e-results` when it fails.
+  - **Board drag: a test timing race, not an app bug** (found 2026-11-30, after the wrap-up). LB-61's
+    first pass couldn't reproduce it: neither with the live base served offline nor under local `LIVE=1`
+    with 4× CPU throttling. The live base has the fixture's shape, with no category over 150 rows and one
+    ACC Network.
+    - It then failed on GitHub CI **with fixtures**, on docs-only `e72d697` (CI run 46334891208, first
+      attempt and retry). The new diagnostic said `rows found: ["channel-Favorites-ACC Network"]`: the
+      move had worked, but Favorites was still collapsed after the journey clicked **Expand Favorites**.
+    - Cause: after a drag, dnd-kit's `AbstractPointerSensor` keeps a capture-phase document `click`
+      listener that calls `stopPropagation`, and removes it only after `setTimeout(…, 50)`. On a fast
+      runner, the journey's click right after `mouse.up` lands inside that window and is swallowed. A
+      person can't click within 50 ms of a drop, so the app is fine.
+    - Fix (`4070efc`, e2e only): `expandAfterDrop` clicks **Expand** inside `toPass()` until
+      **Collapse** shows. It clicks only while an **Expand** button exists, so it can't toggle the section
+      shut again.
+    - Before the fix, a variant that clicks with no delay failed 4 of 10 times; after it, 30 of 30
+      passed. The orchestrator also saw 30 of 30 board journeys pass with no retries.
+    - Rule for e2e: after a pointer drag, never assume the next click registers; assert its effect.
+    - The diagnostics stay: `rows found: [...]` and a screenshot in the journey, and
+      `--trace retain-on-failure` with the `live-e2e-results` artifact in the canary.
   - The canary is **green** on `9d93cc1`
     ([run 46332647994](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46332647994)) and
     on `45f0707` ([run 46333625137](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46333625137)).
@@ -998,7 +1009,10 @@ asks for it under "Blocked / contract change needed".
   green on `45f0707`, with no Node 20 warning. With LB-67, e2e is 21 passed with 2 skipped.
 
   Returns:
-  - **LB-61, once:** its WLNY comment cited Wikipedia without checking it.
+  - **LB-61, twice:**
+    - its WLNY comment cited Wikipedia without checking it;
+    - after the wrap-up, the board drag reproduced on CI with fixtures. Its root cause, dnd-kit's
+      50 ms click guard, was fixed in the journey (`4070efc`).
   - **LB-66, once:** `upload-pages-artifact@v3` still ran `upload-artifact` v4 on node20 inside its
     composite.
 
