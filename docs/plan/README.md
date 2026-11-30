@@ -4,7 +4,7 @@ Source design: [`docs/design/lineup-builder-design-spec.md`](../design/lineup-bu
 (snapshot of the [live design doc](https://claude.ai/artifact/CktYGTGUkRMt8SZeMCoAme), rev 29).
 Plan written 2026-11-28.
 
-This plan turns the design's seven stages into **31 task cards**. Each card can go to a single
+This plan turns the design's seven stages into **31 task cards** (Waves 0–5), plus follow-up cards in Waves 6–7. Each card can go to a single
 Sonnet or Haiku agent with no other context than:
 
 1. [`AGENT_BRIEF.md`](AGENT_BRIEF.md): rules every agent follows (git, file ownership, commands, done-definition)
@@ -83,7 +83,25 @@ flowchart LR
     LB54[LB-54 live canary<br/>Haiku]
     LB55[LB-55 CI gates final<br/>Haiku]
   end
-  W0 --> W1 --> W2 --> W3 --> W4 --> W5
+  subgraph W6[Wave 6 · follow-ups]
+    LB58[LB-58 core branch coverage<br/>Sonnet]
+    LB59[LB-59 start-screen CLS<br/>Haiku]
+    LB60[LB-60 delete-category tests<br/>Sonnet]
+  end
+  subgraph W7[Wave 7 · post-review]
+    LB61[LB-61 live canary failures<br/>Sonnet]
+    LB62[LB-62 MSW real corrections<br/>Haiku]
+    LB63[LB-63 Denver + Bay Area corrections<br/>Sonnet]
+    LB64[LB-64 subchannel naming home<br/>Haiku]
+    LB65[LB-65 Lighthouse in Docker CI<br/>Sonnet]
+    LB62 --> LB63
+  end
+  subgraph W7b[Wave 7b · last]
+    LB66[LB-66 actions to Node 24<br/>Haiku]
+    LB67[LB-67 README rewrite<br/>Sonnet]
+    LB66 --> LB67
+  end
+  W0 --> W1 --> W2 --> W3 --> W4 --> W5 --> W6 --> W7 --> W7b
 ```
 
 Design stages map to tasks like this: Stage 0 = LB-03 · Stage 1 = LB-10, LB-11 · Stage 2 = LB-12–14,
@@ -130,6 +148,13 @@ cross-cutting infrastructure.
 | LB-58 | Core branch coverage: tie-breaks and fallbacks | 6 | Sonnet | LB-55 | [card](tasks/LB-58-core-branch-coverage.md) |
 | LB-59 | Start screen: no layout shift when the base list arrives | 6 | Haiku | LB-52 | [card](tasks/LB-59-start-screen-cls.md) |
 | LB-60 | Tests: Delete (🗑) on a base category | 6 | Sonnet | LB-41, LB-32 | [card](tasks/LB-60-delete-category-tests.md) |
+| LB-61 | Fix the first live canary failures (WLNY drift, live board drag) | 7 | Sonnet | LB-54 | [card](tasks/LB-61-live-canary-failures.md) |
+| LB-62 | MSW serves the real `corrections.json` | 7 | Haiku | LB-19, LB-42 | [card](tasks/LB-62-msw-real-corrections.md) |
+| LB-63 | Corrections for Denver (751) and the Bay Area (807) | 7 | Sonnet | LB-21, LB-30, LB-62 | [card](tasks/LB-63-denver-bay-area-corrections.md) |
+| LB-64 | Move subchannel naming next to `regionChannels` | 7 | Haiku | LB-18, LB-30 | [card](tasks/LB-64-subchannel-naming-home.md) |
+| LB-65 | Lighthouse in the Docker workflow + fresh Pages numbers | 7 | Sonnet | LB-53, LB-59 | [card](tasks/LB-65-lighthouse-docker.md) |
+| LB-66 | Move GitHub Actions off the Node 20 runtime | 7b | Haiku | LB-65 | [card](tasks/LB-66-actions-node24.md) |
+| LB-67 | README: Overview, How to use the site, Contributor Guide | 7b | Sonnet | all Wave 7 | [card](tasks/LB-67-readme.md) |
 
 **Model choice.** Sonnet gets tasks with judgment calls (algorithms with subtle semantics, research,
 UI interaction design, anything touching several layers). Haiku gets tasks whose card fully
@@ -826,6 +851,25 @@ asks for it under "Blocked / contract change needed".
     The base-list card is now a fixed `calc(60vh + 4rem)` flex column.
   - **LB-60:** disabling the dialog's `apply` call makes 8 of its 9 integration tests fail. Cancel, the ninth,
     expects no change.
+- **Post-Wave 6 review (2026-11-30).** Everything in the spec is implemented, and CI is green on
+  `ba756e1`. Both scheduled workflows were triggered by hand for the first time:
+  - **Refresh markets** ([run 46330280477](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46330280477))
+    passed. The rebuilt tables are byte-identical to `main` (unresolved 4 / 1,464), so it opened no PR.
+    It is still **unverified** whether the repo lets Actions create PRs (Settings → Actions → General →
+    "Allow GitHub Actions to create and approve pull requests"). Owner check; no card.
+  - **Nightly live canary** ([run 46330277181](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46330277181)):
+    `live-python` passed (live sources, and the contract against Lineuparr `main`). `live-e2e` failed in the
+    regions journey (9 stations: WLNY-TV) and in the board journey (the dragged ACC Network row is missing
+    from Favorites). The `report` job opened issue `Canary failed: 2026-11-30`. → **LB-61**.
+  - The open follow-ups from earlier waves are now cards: the MSW corrections fixture (**LB-62**), Denver
+    and Bay Area corrections (**LB-63**), subchannel naming in `resolve.ts` (**LB-64**), Lighthouse on the
+    container (**LB-65**), and the Node 20 action deprecation (**LB-66**). The README rewrite is **LB-67**.
+- **Wave 7 merge order:** LB-64, LB-62, LB-63 (rebases on LB-62, because the MSW handler then serves its
+  corrections), LB-65, then LB-61. No two Wave 7 cards share a file; LB-63 and LB-64 both rely on the
+  region goldens, but only LB-63 may change them. **Wave 7b**, after the Wave 7 gate: LB-66 (it edits every
+  workflow, including the `docker.yml` from LB-65 and the `canary.yml` from LB-61), then **LB-67 last**, so
+  the README describes the final state. Each rebase reruns the full command set, with e2e under `CI=1`.
+  The orchestrator triggers `canary.yml` after LB-61 and after LB-66.
 - **Pages source must be "GitHub Actions"** (Settings → Pages → Build and deployment). With "Deploy from a
   branch", GitHub's `pages build and deployment` races `pages.yml` on every push and can publish the raw
   repo root: the source `index.html`, which loads `/src/ui/main.tsx` and renders blank. Seen 2026-11-29 on
