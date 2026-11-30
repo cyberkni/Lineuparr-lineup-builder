@@ -412,6 +412,114 @@ describe("regions and stale ops", () => {
   });
 });
 
+describe("op-addressed actions", () => {
+  const cats = (): string[] => useStore.getState().derived.lineup.categories.map((cat) => cat.name);
+  const opsOf = (): Op[] => useStore.getState().recipe!.ops;
+  const second = Object.keys(fixture.categories)[1]!;
+  const third = Object.keys(fixture.categories)[2]!;
+  const a: Op = { op: "moveCategory", name: firstCat, index: 1 };
+  const b: Op = { op: "moveCategory", name: second, index: 0 };
+  const c: Op = { op: "moveCategory", name: third, index: 0 };
+
+  beforeEach(async () => {
+    await useStore.getState().startFromBase(repo());
+  });
+
+  it("removeOps removes several ops as one undo step", () => {
+    useStore.getState().applyOps([a, b, c]);
+    useStore.getState().removeOps([0, 2]);
+    expect(opsOf()).toEqual([b]);
+    useStore.getState().undo();
+    expect(opsOf()).toEqual([a, b, c]);
+    useStore.getState().undo();
+    expect(opsOf()).toEqual([]);
+    expect(useStore.getState().canUndo).toBe(false);
+  });
+
+  it("removeOps ignores bad indices without an undo step", () => {
+    useStore.getState().removeOps([0]);
+    expect(useStore.getState().canUndo).toBe(false);
+    useStore.getState().applyOp(a);
+    useStore.getState().undo();
+    const before = data();
+    for (const bad of [[], [9], [-1], [1.5], [Number.NaN]]) useStore.getState().removeOps(bad);
+    expect(data()).toEqual(before);
+    expect(useStore.getState().canRedo).toBe(true);
+  });
+
+  it("removeOps([1, 1]) removes one op", () => {
+    useStore.getState().applyOps([a, b, c]);
+    useStore.getState().removeOps([1, 1]);
+    expect(opsOf()).toEqual([a, c]);
+  });
+
+  it("removing a removeCategory op brings the category back in place", () => {
+    const original = Object.keys(fixture.categories);
+    useStore.getState().applyOp({ op: "removeCategory", name: second, channels: "delete" });
+    expect(cats()).not.toContain(second);
+    useStore.getState().removeOps([0]);
+    expect(cats()).toEqual(original);
+  });
+
+  it("removing an op a later op depends on makes the later op stale", () => {
+    useStore.getState().applyOps([
+      rename(firstCat, "Renamed"),
+      { op: "moveChannel", ch: { cat: second, name: fixture.categories[second]![0]!.name }, to: "Renamed" },
+    ]);
+    expect(useStore.getState().derived.stale).toEqual([]);
+    useStore.getState().removeOps([0]);
+    expect(useStore.getState().derived.stale.map((s) => s.index)).toEqual([0]);
+  });
+
+  it("replaceOp switches a category delete to a move", () => {
+    const moved = fixture.categories[second]!.length;
+    const original: Op = { op: "removeCategory", name: second, channels: "delete" };
+    useStore.getState().applyOp(original);
+    const size = (): number => useStore.getState().derived.exported!.categories[firstCat]!.length;
+    const before = size();
+    useStore.getState().replaceOp(0, { op: "removeCategory", name: second, channels: { moveTo: firstCat } });
+    expect(size()).toBe(before + moved);
+    expect(cats()).not.toContain(second);
+    useStore.getState().undo();
+    expect(opsOf()).toEqual([original]);
+  });
+
+  it("replaceOp is a no-op for an equal op or a bad index", () => {
+    useStore.getState().applyOp(a);
+    useStore.getState().undo();
+    useStore.getState().redo();
+    useStore.getState().replaceOp(0, { ...a });
+    useStore.getState().replaceOp(1, b);
+    useStore.getState().replaceOp(-1, b);
+    expect(opsOf()).toEqual([a]);
+    useStore.getState().undo();
+    expect(useStore.getState().canUndo).toBe(false);
+  });
+
+  it("clears redo after either action", () => {
+    useStore.getState().applyOp(a);
+    useStore.getState().applyOp(b);
+    useStore.getState().undo();
+    expect(useStore.getState().canRedo).toBe(true);
+    useStore.getState().removeOps([0]);
+    expect(useStore.getState().canRedo).toBe(false);
+
+    useStore.getState().applyOp(c);
+    useStore.getState().applyOp(a);
+    useStore.getState().undo();
+    expect(useStore.getState().canRedo).toBe(true);
+    useStore.getState().replaceOp(0, b);
+    expect(useStore.getState().canRedo).toBe(false);
+  });
+
+  it("does nothing without a recipe", () => {
+    resetStore();
+    useStore.getState().removeOps([0]);
+    useStore.getState().replaceOp(0, a);
+    expect(useStore.getState().recipe).toBeNull();
+  });
+});
+
 describe("autosave", () => {
   it("writes a compacted recipe after the debounce", async () => {
     await useStore.getState().startFromBase(repo());

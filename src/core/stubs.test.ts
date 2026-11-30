@@ -73,6 +73,8 @@ describe("frozen contract functions exist", () => {
       "exportRecipeText",
       "dropStaleOp",
       "retargetStaleOp",
+      "removeOps",
+      "replaceOp",
       "acceptBaseUpdate",
       "usePinnedBase",
     ] as const) {

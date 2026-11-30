@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { toWorking } from "../core/lineup.ts";
 import { compactOps } from "../core/recipe/compact.ts";
+import { sameOp } from "../core/recipe/locate.ts";
 import {
   AUTOSAVE_KEY,
   loadAutosave,
@@ -71,8 +72,14 @@ export type AppState = {
   setRegionPlacement(p: Recipe["regionPlacement"]): void;
   importRecipe(text: string): Promise<{ ok: true } | { ok: false; error: string }>;
   exportRecipeText(): string;
+  /** same as removeOps([index]) */
   dropStaleOp(index: number): void;
+  /** same as replaceOp(index, op) */
   retargetStaleOp(index: number, op: Op): void;
+  /** remove ops by index as one undo step; out-of-range and duplicate indices are ignored (LB-69) */
+  removeOps(indices: number[]): void;
+  /** replace recipe.ops[index] as one undo step; no-op when out of range or equal (LB-69) */
+  replaceOp(index: number, op: Op): void;
   /** re-pin base.sha to latest */
   acceptBaseUpdate(): Promise<void>;
   /** go back to the pinned sha */
@@ -446,16 +453,27 @@ export const useStore = create<AppState>()((set, get) => {
       return recipe ? serializeRecipe(compacted(recipe, base)) : "";
     },
 
-    dropStaleOp(index) {
+    removeOps(indices) {
       const cur = get().recipe;
-      if (!cur || index < 0 || index >= cur.ops.length) return;
-      change({ ...cur, ops: cur.ops.filter((_, i) => i !== index) });
+      if (!cur) return;
+      const drop = new Set(indices.filter((i) => Number.isInteger(i) && i >= 0 && i < cur.ops.length));
+      if (drop.size === 0) return;
+      change({ ...cur, ops: cur.ops.filter((_, i) => !drop.has(i)) });
+    },
+
+    replaceOp(index, op) {
+      const cur = get().recipe;
+      if (!cur || !Number.isInteger(index) || index < 0 || index >= cur.ops.length) return;
+      if (sameOp(cur.ops[index]!, op)) return;
+      change({ ...cur, ops: cur.ops.map((o, i) => (i === index ? op : o)) });
+    },
+
+    dropStaleOp(index) {
+      get().removeOps([index]);
     },
 
     retargetStaleOp(index, op) {
-      const cur = get().recipe;
-      if (!cur || index < 0 || index >= cur.ops.length) return;
-      change({ ...cur, ops: cur.ops.map((o, i) => (i === index ? op : o)) });
+      get().replaceOp(index, op);
     },
 
     async acceptBaseUpdate() {
