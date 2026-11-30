@@ -7225,21 +7225,19 @@
     ],
     "Local – Denver": [
       {
-        "name": "KBDI-TV (PBS)",
+        "name": "KBDI-TV",
         "number": 2200,
         "aliases": [
           "KBDI",
-          "KBDI-TV",
-          "KBDI PBS"
+          "KBDI-TV"
         ]
       },
       {
-        "name": "KCDO-TV (ABC)",
+        "name": "KCDO-TV",
         "number": 2201,
         "aliases": [
           "KCDO",
-          "KCDO-TV",
-          "KCDO ABC"
+          "KCDO-TV"
         ]
       },
       {
@@ -7285,8 +7283,17 @@
         ]
       },
       {
-        "name": "KPJR-TV",
+        "name": "KMGH-TV (ABC)",
         "number": 2207,
+        "aliases": [
+          "KMGH",
+          "KMGH-TV",
+          "KMGH ABC"
+        ]
+      },
+      {
+        "name": "KPJR-TV",
+        "number": 2208,
         "aliases": [
           "KPJR",
           "KPJR-TV"
@@ -7294,7 +7301,7 @@
       },
       {
         "name": "KPXC-TV (ION TV)",
-        "number": 2208,
+        "number": 2209,
         "aliases": [
           "KPXC",
           "KPXC-TV",
@@ -7302,15 +7309,24 @@
         ]
       },
       {
+        "name": "KRMA-TV (PBS)",
+        "number": 2210,
+        "aliases": [
+          "KRMA",
+          "KRMA-TV",
+          "KRMA PBS"
+        ]
+      },
+      {
         "name": "KRMT",
-        "number": 2209,
+        "number": 2211,
         "aliases": [
           "KRMT"
         ]
       },
       {
         "name": "KTVD (MNT)",
-        "number": 2210,
+        "number": 2212,
         "aliases": [
           "KTVD",
           "KTVD MNT"
@@ -7318,10 +7334,19 @@
       },
       {
         "name": "KUSA (NBC)",
-        "number": 2211,
+        "number": 2213,
         "aliases": [
           "KUSA",
           "KUSA NBC"
+        ]
+      },
+      {
+        "name": "KWGN-TV (The CW)",
+        "number": 2214,
+        "aliases": [
+          "KWGN",
+          "KWGN-TV",
+          "KWGN The CW"
         ]
       }
     ],
@@ -7334,11 +7359,12 @@
         ]
       },
       {
-        "name": "KDTV-DT",
+        "name": "KDTV-DT (Univision)",
         "number": 2301,
         "aliases": [
           "KDTV",
-          "KDTV-DT"
+          "KDTV-DT",
+          "KDTV Univision"
         ]
       },
       {
@@ -7385,12 +7411,12 @@
         ]
       },
       {
-        "name": "KOFY-TV (LATV)",
+        "name": "KOFY-TV (Estrella TV)",
         "number": 2307,
         "aliases": [
           "KOFY",
           "KOFY-TV",
-          "KOFY LATV"
+          "KOFY Estrella TV"
         ]
       },
       {
@@ -7418,8 +7444,25 @@
         ]
       },
       {
-        "name": "KTLN-TV",
+        "name": "KRON-TV (The CW)",
         "number": 2311,
+        "aliases": [
+          "KRON",
+          "KRON-TV",
+          "KRON The CW"
+        ]
+      },
+      {
+        "name": "KSTS (Telemundo)",
+        "number": 2312,
+        "aliases": [
+          "KSTS",
+          "KSTS Telemundo"
+        ]
+      },
+      {
+        "name": "KTLN-TV",
+        "number": 2313,
         "aliases": [
           "KTLN",
           "KTLN-TV"
@@ -7427,17 +7470,17 @@
       },
       {
         "name": "KTSF",
-        "number": 2312,
+        "number": 2314,
         "aliases": [
           "KTSF"
         ]
       },
       {
-        "name": "KTVU (The CW)",
-        "number": 2313,
+        "name": "KTVU (Fox)",
+        "number": 2315,
         "aliases": [
           "KTVU",
-          "KTVU The CW"
+          "KTVU Fox"
         ]
       }
     ]

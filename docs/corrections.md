@@ -72,7 +72,28 @@ FCC LMS and the FCC TV query were not consulted; Wikipedia articles were used.
 | WWOR | (none) | network resolves to "MNT" (name of MNT.us); left as is. Independent with MyNetworkTV secondary, Secaucus NJ, virtual 9 | https://en.wikipedia.org/wiki/WWOR-TV | 2026-11-28 |
 | WPXN | (none) | ION, New York NY, virtual 31; IONTV.us correct | https://en.wikipedia.org/wiki/WPXN-TV | 2026-11-28 |
 | WTBY | (none) | TBN, Jersey City NJ, virtual 54; TBN.us correct | https://en.wikipedia.org/wiki/WTBY-TV | 2026-11-28 |
+| KCDO | dropFeeds, primaryChannel | ABC.us dropped, primary none (KCDO-TV, Sterling CO, virtual 3, is an independent station, "The Spot"; ABC is KMGH-TV) | https://en.wikipedia.org/wiki/KCDO-TV , https://en.wikipedia.org/wiki/KMGH-TV | 2026-11-30 |
+| KBDI | primaryChannel | null (KBDI-TV, Broomfield CO, is a PBS member but the market's secondary "beta" PBS station; KRMA-TV, Rocky Mountain PBS, is the main one, so KBDI no longer competes in PBS dedupe) | https://en.wikipedia.org/wiki/KBDI-TV , https://en.wikipedia.org/wiki/Rocky_Mountain_PBS | 2026-11-30 |
+| KWGN | addFeeds, dropFeeds, languages | TheCW.us primary, NBC.us dropped, eng (KWGN-TV, Denver, virtual 2, is The CW; NBC is KUSA) | https://en.wikipedia.org/wiki/KWGN-TV | 2026-11-30 |
+| KTVU | addFeeds, dropFeeds, languages | Fox.us primary, TheCW.us dropped, eng (Fox O&O, Oakland CA, virtual 2) | https://en.wikipedia.org/wiki/KTVU | 2026-11-30 |
+| KRON | addFeeds, dropFeeds, languages | TheCW.us primary, ABC.us dropped, eng (KRON-TV, San Francisco, virtual 4, is the CW outlet; ABC is KGO-TV) | https://en.wikipedia.org/wiki/KRON-TV , https://en.wikipedia.org/wiki/KGO-TV | 2026-11-30 |
+| KDTV | addFeeds, languages | Univision.us primary, spa (KDTV-DT, San Francisco, virtual 14, Univision O&O) | https://en.wikipedia.org/wiki/KDTV-DT | 2026-11-30 |
+| KSTS | primaryChannel, languages | Telemundo.us, spa (KSTS, San Jose, virtual 48, Telemundo O&O; iptv-org lists NBC.us first, copied from sister KNTV) | https://en.wikipedia.org/wiki/KSTS | 2026-11-30 |
+| KOFY | addFeeds, languages | EstrellaTV.us primary, spa (KOFY-TV, San Francisco, virtual 20, is an Estrella TV affiliate; iptv-org says LATV) | https://en.wikipedia.org/wiki/KOFY-TV | 2026-11-30 |
 | (cityDma) | none | all NYC city codes resolved by the build | docs/decisions/0001-zip-dma-source.md | 2026-11-28 |
 
 Not corrected: WNBC's `TeleXitos.us` feed (TeleXitos is carried by WNJU, 47.2) and the three non-primary
 feeds WXTV copies from WFUT. They are non-major subchannels and affect no dedupe.
+
+Denver (751) and Bay Area (807) rows were checked 2026-11-30 against the pinned fixtures and Wikipedia
+(FCC LMS was not consulted). Left alone after reviewing every kept station for both markets:
+
+- KMHC (Steamboat Springs, now Outside TV) still carries a stale `Telemundo.us` feed from its
+  1995-2006 Telemundo days. It loses the Telemundo dedupe to KDEN, so it never reaches a default lineup;
+  fixing it would add an unlabelled station.
+- KTVD (Denver) and KICU-TV (San Jose) are independents with a secondary MyNetworkTV affiliation, like
+  WWOR; `MNT.us` stays.
+- KFCT (satellite of KDVR), KQEH (secondary PBS, loses to KQED) and KSTS's sister KNTV need no change.
+- KCNS, KMTP-TV, KPYX, KTSF, KTLN-TV, KPJR-TV and KRMT are independents or religious stations with no
+  major-network feed; KCEC, KDEN, KETD, KPXC-TV, KUSA, KCNC-TV, KDVR, KGO-TV, KPIX-TV, KNTV, KKPX-TV
+  and KQED match their networks.

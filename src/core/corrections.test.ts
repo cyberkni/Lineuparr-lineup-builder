@@ -2,8 +2,15 @@ import { describe, expect, it } from "vitest";
 import correctionsRaw from "../../public/data/corrections.json?raw";
 import channelsRaw from "../../tests/fixtures/iptv/channels.json?raw";
 import feedsRaw from "../../tests/fixtures/iptv/feeds.json?raw";
+import dmasRaw from "../../tests/fixtures/markets/dmas.json?raw";
+import zipDmaRaw from "../../tests/fixtures/markets/zip-dma.json?raw";
 import sourceRaw from "../../tests/fixtures/SOURCE.json?raw";
+import { newRegion } from "./regions/channels.ts";
+import { expandPresets } from "./regions/filter.ts";
+import { resolveRegion } from "./regions/resolve.ts";
+import type { RegionData, RegionResult, StationRow } from "./regions/types.ts";
 import { CorrectionsSchema } from "./schemas.ts";
+import type { DmaInfo, IptvChannel, IptvFeed } from "./types.ts";
 
 // Raw imports keep the JSON files out of the tsconfig project file list.
 type FixtureFeed = { channel: string; name: string; broadcast_area: string[] };
@@ -131,5 +138,92 @@ describe("shipped corrections.json", () => {
     expect(owners.get("UniMas.us")).toEqual(["WFUT"]);
     expect(owners.get("NBC.us")).toEqual(["WNBC"]);
     expect(owners.get("ABC.us")).toEqual(["WABC"]);
+  });
+});
+
+const regionData: RegionData = {
+  zipDma: JSON.parse(zipDmaRaw) as Record<string, number>,
+  dmas: JSON.parse(dmasRaw) as Record<string, DmaInfo>,
+  feeds: allFeeds as unknown as IptvFeed[],
+  channels: JSON.parse(channelsRaw) as IptvChannel[],
+  corrections: parsed,
+};
+
+function resolveZip(zip: string, noSpanish = false): RegionResult {
+  const region = {
+    ...newRegion(zip, { existing: [], baseNumbers: [], dmaName: "x" }),
+    ...(noSpanish ? { rules: expandPresets("no-spanish") } : {}),
+  };
+  return resolveRegion(region, regionData);
+}
+
+const row = (res: RegionResult, cs: string): StationRow => {
+  const r = res.rows.find((x) => x.station.callsign === cs);
+  if (!r) throw new Error(`no row for ${cs}`);
+  return r;
+};
+const isKept = (res: RegionResult, cs: string) => row(res, cs).status.kind === "kept";
+const keptWithNetwork = (res: RegionResult, network: string) =>
+  res.rows
+    .filter((r) => r.status.kind === "kept" && r.station.network === network)
+    .map((r) => r.station.callsign);
+
+describe("Denver 80205 corrections", () => {
+  const res = resolveZip("80205");
+
+  it("keeps KMGH as the only ABC station; KCDO is independent", () => {
+    expect(keptWithNetwork(res, "ABC")).toEqual(["KMGH"]);
+    expect(row(res, "KCDO").station.network).toBeNull();
+    expect(row(res, "KMGH").status.kind).toBe("kept");
+  });
+
+  it("keeps KRMA as the only PBS station", () => {
+    expect(keptWithNetwork(res, "PBS")).toEqual(["KRMA"]);
+    expect(row(res, "KBDI").station.network).toBeNull();
+  });
+
+  it("labels KWGN The CW, not NBC, so KUSA is the only NBC station", () => {
+    expect(row(res, "KWGN").station.network).toBe("The CW");
+    expect(keptWithNetwork(res, "The CW")).toEqual(["KWGN"]);
+    expect(keptWithNetwork(res, "NBC")).toEqual(["KUSA"]);
+  });
+
+  it("keeps at most one station per major network", () => {
+    for (const net of ["ABC", "CBS", "NBC", "Fox", "PBS", "The CW", "Telemundo", "Univision"]) {
+      expect(keptWithNetwork(res, net).length, net).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+describe("Bay Area 94040 corrections", () => {
+  const res = resolveZip("94040");
+
+  it("labels KTVU Fox", () => {
+    expect(row(res, "KTVU").station.network).toBe("Fox");
+    expect(keptWithNetwork(res, "Fox")).toEqual(["KTVU"]);
+  });
+
+  it("labels KRON The CW and keeps KGO as the only ABC station", () => {
+    expect(row(res, "KRON").station.network).toBe("The CW");
+    expect(keptWithNetwork(res, "The CW")).toEqual(["KRON"]);
+    expect(keptWithNetwork(res, "ABC")).toEqual(["KGO"]);
+  });
+
+  it("labels KDTV Univision with Spanish, and KSTS Telemundo", () => {
+    expect(row(res, "KDTV").station.network).toBe("Univision");
+    expect(row(res, "KDTV").station.languages).toEqual(["spa"]);
+    expect(row(res, "KSTS").station.network).toBe("Telemundo");
+    expect(keptWithNetwork(res, "NBC")).toEqual(["KNTV"]);
+  });
+
+  it("keeps KOFY as Estrella TV, not LATV", () => {
+    expect(row(res, "KOFY").station.network).toBe("Estrella TV");
+  });
+
+  it("excludes KDTV under the No Spanish preset", () => {
+    const noEs = resolveZip("94040", true);
+    expect(isKept(noEs, "KDTV")).toBe(false);
+    expect(isKept(noEs, "KSTS")).toBe(false);
+    expect(row(noEs, "KDTV").status).toMatchObject({ kind: "excluded", reason: { by: "rule" } });
   });
 });

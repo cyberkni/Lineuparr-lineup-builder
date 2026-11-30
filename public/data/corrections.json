@@ -1,6 +1,32 @@
 {
   "cityDma": {},
   "stations": {
+    "KBDI": { "primaryChannel": null },
+    "KCDO": { "dropFeeds": ["ABC.us"], "primaryChannel": null },
+    "KDTV": {
+      "addFeeds": [{ "channel": "Univision.us", "primary": true }],
+      "languages": ["spa"]
+    },
+    "KOFY": {
+      "addFeeds": [{ "channel": "EstrellaTV.us", "primary": true }],
+      "languages": ["spa"]
+    },
+    "KRON": {
+      "addFeeds": [{ "channel": "TheCW.us", "primary": true }],
+      "dropFeeds": ["ABC.us"],
+      "languages": ["eng"]
+    },
+    "KSTS": { "primaryChannel": "Telemundo.us", "languages": ["spa"] },
+    "KTVU": {
+      "addFeeds": [{ "channel": "Fox.us", "primary": true }],
+      "dropFeeds": ["TheCW.us"],
+      "languages": ["eng"]
+    },
+    "KWGN": {
+      "addFeeds": [{ "channel": "TheCW.us", "primary": true }],
+      "dropFeeds": ["NBC.us"],
+      "languages": ["eng"]
+    },
     "WFUT": { "languages": ["spa"] },
     "WNBC": {
       "addFeeds": [{ "channel": "NBC.us", "primary": true }],

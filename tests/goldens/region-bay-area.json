@@ -7162,11 +7162,12 @@
         ]
       },
       {
-        "name": "KDTV-DT",
+        "name": "KDTV-DT (Univision)",
         "number": 2301,
         "aliases": [
           "KDTV",
-          "KDTV-DT"
+          "KDTV-DT",
+          "KDTV Univision"
         ]
       },
       {
@@ -7213,12 +7214,12 @@
         ]
       },
       {
-        "name": "KOFY-TV (LATV)",
+        "name": "KOFY-TV (Estrella TV)",
         "number": 2307,
         "aliases": [
           "KOFY",
           "KOFY-TV",
-          "KOFY LATV"
+          "KOFY Estrella TV"
         ]
       },
       {
@@ -7246,8 +7247,25 @@
         ]
       },
       {
-        "name": "KTLN-TV",
+        "name": "KRON-TV (The CW)",
         "number": 2311,
+        "aliases": [
+          "KRON",
+          "KRON-TV",
+          "KRON The CW"
+        ]
+      },
+      {
+        "name": "KSTS (Telemundo)",
+        "number": 2312,
+        "aliases": [
+          "KSTS",
+          "KSTS Telemundo"
+        ]
+      },
+      {
+        "name": "KTLN-TV",
+        "number": 2313,
         "aliases": [
           "KTLN",
           "KTLN-TV"
@@ -7255,17 +7273,17 @@
       },
       {
         "name": "KTSF",
-        "number": 2312,
+        "number": 2314,
         "aliases": [
           "KTSF"
         ]
       },
       {
-        "name": "KTVU (The CW)",
-        "number": 2313,
+        "name": "KTVU (Fox)",
+        "number": 2315,
         "aliases": [
           "KTVU",
-          "KTVU The CW"
+          "KTVU Fox"
         ]
       }
     ]
