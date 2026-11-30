@@ -1,0 +1,28 @@
+# Lighthouse results
+
+Lighthouse 12.8.2, performance category, run from the agent sandbox with the pre-installed Chromium
+(`/opt/pw-browsers/chromium`, `--headless=new --no-sandbox`).
+
+## GitHub Pages (`https://cyberkni.github.io/Lineuparr-lineup-builder/`), 2026-11-30
+
+| | Performance | LCP | CLS | FCP | TBT |
+| --- | --- | --- | --- | --- | --- |
+| Mobile (after LB-59) | 92 | 3.2 s | 0 | 1.9 s | 20 ms |
+| Desktop (after LB-59) | not measured | | | | |
+| Mobile (Wave 5) | 91 | 3.1 s | 0.104 | | |
+| Desktop (Wave 5) | 98 | 1.2 s | 0 | | |
+
+- Mobile CLS fell from 0.104 to 0, so the LB-59 layout-shift fix works on the live site (acceptance: < 0.1).
+- Request hosts seen on mobile: `cyberkni.github.io`, `api.github.com`.
+- The desktop run was refused by the sandbox's command permission check, so it is still to do:
+  `CHROME_PATH=/opt/pw-browsers/chromium npx --yes lighthouse@12.8.2 <pages url> --preset=desktop
+  --output=json --chrome-flags="--headless=new --no-sandbox"`.
+
+## Docker image (CI)
+
+The `image` job in `.github/workflows/docker.yml` runs Lighthouse 12.8.2 against `http://localhost:8080/`
+in mobile and desktop presets, fails below 0.90 or on any request host outside `localhost`,
+`api.github.com`, `raw.githubusercontent.com` and `iptv-org.github.io`, and uploads the `lighthouse`
+artifact (`mobile.json`, `desktop.json`, `summary.json` with scores, LCP, CLS and hosts).
+
+CI scores: to be filled in from the first green run on `main` (run URL pending; the branch is not pushed).

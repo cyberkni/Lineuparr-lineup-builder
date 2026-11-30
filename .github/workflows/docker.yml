@@ -37,6 +37,52 @@ jobs:
         env:
           BASE_URL: http://localhost:8080
         run: npx playwright test e2e/docker-smoke.spec.ts --trace off
+      - name: Lighthouse (mobile and desktop)
+        run: |
+          mkdir -p lighthouse
+          CHROME_PATH="$(node -e "console.log(require('@playwright/test').chromium.executablePath())")"
+          export CHROME_PATH
+          flags="--headless=new --no-sandbox"
+          npx --yes lighthouse@12.8.2 http://localhost:8080/ --quiet \
+            --output=json --output-path=lighthouse/mobile.json \
+            --only-categories=performance --chrome-flags="$flags"
+          npx --yes lighthouse@12.8.2 http://localhost:8080/ --quiet \
+            --preset=desktop \
+            --output=json --output-path=lighthouse/desktop.json \
+            --only-categories=performance --chrome-flags="$flags"
+      - name: Check Lighthouse scores and request hosts
+        run: |
+          node -e '
+            const fs = require("fs");
+            const allowed = new Set(["localhost", "api.github.com", "raw.githubusercontent.com", "iptv-org.github.io"]);
+            let failed = false;
+            const summary = {};
+            for (const preset of ["mobile", "desktop"]) {
+              const lhr = JSON.parse(fs.readFileSync(`lighthouse/${preset}.json`, "utf8"));
+              const score = lhr.categories.performance.score;
+              const items = lhr.audits["network-requests"].details.items;
+              const hosts = [...new Set(items.map((i) => new URL(i.url).hostname).filter(Boolean))].sort();
+              const bad = hosts.filter((h) => !allowed.has(h));
+              summary[preset] = {
+                performance: score,
+                lcpMs: lhr.audits["largest-contentful-paint"].numericValue,
+                cls: lhr.audits["cumulative-layout-shift"].numericValue,
+                hosts,
+              };
+              console.log(preset, JSON.stringify(summary[preset]));
+              if (score === null || score < 0.9) { console.error(`${preset}: performance ${score} is below 0.90`); failed = true; }
+              if (bad.length) { console.error(`${preset}: unexpected hosts ${bad.join(", ")}`); failed = true; }
+            }
+            fs.writeFileSync("lighthouse/summary.json", JSON.stringify(summary, null, 2));
+            process.exit(failed ? 1 : 0);
+          '
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse/
+          if-no-files-found: warn
       - name: Container logs
         if: failure()
         run: docker logs lineup-builder
