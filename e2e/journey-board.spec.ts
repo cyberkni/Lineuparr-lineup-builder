@@ -56,7 +56,7 @@ test("board journey: rename, add, copy, drag, download matches the golden", asyn
   await expect(target).toHaveAttribute("data-drop", "ok");
   await page.mouse.up();
   await expect(page.getByTestId("channel-Sports-ACC Network")).toHaveCount(0);
-  await page.getByRole("button", { name: "Expand Favorites", exact: true }).click();
+  await expandAfterDrop(page, "Favorites");
   await expectDropped(page);
 
   const text = await downloadLineup(page);
@@ -72,6 +72,21 @@ test("board journey: rename, add, copy, drag, download matches the golden", asyn
   if (process.env.UPDATE_GOLDEN === "1") writeFileSync(GOLDEN, text);
   expect(got).toEqual(withoutDate(readFileSync(GOLDEN, "utf8")));
 });
+
+/**
+ * Expand a category right after a drag. dnd-kit swallows every click for 50 ms after a drop (its
+ * capture-phase click guard), so on a fast runner the first click can be eaten without toggling
+ * anything. Click again until the toggle reads "Collapse", which also proves the click took effect.
+ */
+async function expandAfterDrop(page: Page, name: string): Promise<void> {
+  await expect(async () => {
+    const expand = page.getByRole("button", { name: `Expand ${name}`, exact: true });
+    if ((await expand.count()) > 0) await expand.click();
+    await expect(page.getByRole("button", { name: `Collapse ${name}`, exact: true })).toBeVisible({
+      timeout: 500,
+    });
+  }).toPass();
+}
 
 /**
  * The dragged row must now be in Favorites. If it is not, report where it went (expanding every
