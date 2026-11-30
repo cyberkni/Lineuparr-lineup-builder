@@ -603,19 +603,21 @@ Waves 7 and 7b merged to `main` at `5177c6e`. These override the spec and earlie
   on uncorrected data.
 - **Denver and Bay Area corrections (LB-63).**
   - It added eight stations, each with a Wikipedia source dated 2026-11-30 in `docs/corrections.md`. FCC
-    LMS was not consulted.
-    - **Denver:** KCDO (ABC dropped, no primary: independent), KBDI (no primary: secondary PBS), KWGN
-      (The CW, NBC dropped).
+    LMS was not consulted. Seven remain after the owner's KBDI decision (below).
+    - **Denver:** KCDO (ABC dropped, no primary: independent), KWGN (The CW, NBC dropped). KBDI (no
+      primary) was removed in `ff10789`.
     - **Bay Area:** KTVU (Fox, The CW dropped), KRON (The CW, ABC dropped), KDTV (Univision, `spa`), KSTS
       (Telemundo, `spa`; iptv-org listed `NBC.us` first, copied from KNTV), KOFY (Estrella TV, `spa`,
       not LATV).
     - KWGN, KSTS and KOFY were beyond the card's table, found in its "review the full kept list" step.
-  - Goldens: `region-denver.json` now keeps KMGH-TV (ABC), KRMA-TV (PBS) and KWGN-TV (The CW), and KBDI-TV
-    and KCDO-TV lose their labels. `region-bay-area.json` and `region-all-three.json` change to match.
+  - Goldens: `region-denver.json` now keeps KMGH-TV (ABC) and KWGN-TV (The CW), and KCDO-TV loses its
+    label. `region-bay-area.json` and `region-all-three.json` change to match.
   - **A correction can't name a dedupe winner.** Dedupe ties break A→Z, and `preferNetwork` is per region.
-    To make KRMA win PBS, KBDI loses its PBS label (`primaryChannel: null`) and stays in the lineup as an
-    unlabelled station. KBDI is a real PBS member. *Owner check:* keep this, or drop the KBDI entry and
-    leave the pick to the user.
+    LB-63 made KRMA win PBS by clearing KBDI's PBS label (`primaryChannel: null`), though KBDI is a real
+    PBS member. **Owner decision (2026-11-30): leave the pick to the user.** `ff10789` removed the KBDI
+    entry. Both stations are PBS again: the default keeps KBDI-TV (PBS), and choosing KRMA in the **Pick**
+    column keeps KRMA-TV. `corrections.test.ts` checks both, and the Denver goldens were updated with
+    `-u`. Don't use a label-clearing correction to steer dedupe.
   - Left alone: KMHC's stale `Telemundo.us` feed (it loses to KDEN), and KTVD and KICU (independents with
     MNT secondary, like WWOR).
 - **Subchannel naming (LB-64).** `nameSubchannels(stations, channels)` is now exported from
