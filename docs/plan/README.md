@@ -611,9 +611,16 @@ Waves 7 and 7b merged to `main` at `5177c6e`. These override the spec and earlie
     - The browser calls `api.github.com` unauthenticated, which allows 60 requests an hour per IP, and
       GitHub-hosted runners share IPs. The fourth canary of the day, plus Docker's Lighthouse and the smoke
       spec, used up the quota.
-    - The nightly cadence may usually stay under it, but a shared runner IP can hit it any night.
-      **Open:** make the canary immune or accept occasional 403 failures. Issue #2 stays open until a green
-      run.
+    - **Owner decision (2026-11-30): the canary sends a token.** In `0a5a383` (LB-61's third return),
+      under `LIVE=1` with `GITHUB_TOKEN` set, `mockUpstream` forwards `api.github.com` calls through
+      Node's `fetch` with the workflow token, then answers the browser with `route.fulfill`.
+      - `route.continue` would have recorded the header in the uploaded trace. A traced run with a dummy
+        token found it nowhere in the trace or `test-results/`.
+      - Without the variable, local `LIVE=1` runs are unchanged. The app still calls GitHub
+        unauthenticated, and its 403 handling stays covered by the fixture tests.
+    - The canary is green on `0a5a383`
+      ([run 46339138994](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46339138994)),
+      and issue #2 is closed.
   - The canary is **green** on `9d93cc1`
     ([run 46332647994](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46332647994)) and
     on `45f0707` ([run 46333625137](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46333625137)).
@@ -1021,10 +1028,12 @@ asks for it under "Blocked / contract change needed".
   green on `45f0707`, with no Node 20 warning. With LB-67, e2e is 21 passed with 2 skipped.
 
   Returns:
-  - **LB-61, twice:**
+  - **LB-61, three times:**
     - its WLNY comment cited Wikipedia without checking it;
     - after the wrap-up, the board drag reproduced on CI with fixtures. Its root cause, dnd-kit's
-      50 ms click guard, was fixed in the journey (`4070efc`).
+      50 ms click guard, was fixed in the journey (`4070efc`);
+    - the next canary hit GitHub's unauthenticated API limit, and the canary now sends the workflow token
+      (`0a5a383`).
   - **LB-66, once:** `upload-pages-artifact@v3` still ran `upload-artifact` v4 on node20 inside its
     composite.
 
