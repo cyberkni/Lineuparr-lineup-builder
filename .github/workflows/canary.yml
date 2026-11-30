@@ -15,8 +15,8 @@ jobs:
   live-python:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
       - name: Live upstream tests
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -29,8 +29,8 @@ jobs:
   live-e2e:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -40,7 +40,7 @@ jobs:
       - run: LIVE=1 npx playwright test e2e/journey-*.spec.ts --trace retain-on-failure
       - name: Upload Playwright results
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: live-e2e-results
           path: |
@@ -57,7 +57,7 @@ jobs:
       contents: read
     steps:
       - name: Open or update the canary issue
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         env:
           LIVE_PYTHON: ${{ needs.live-python.result }}
           LIVE_E2E: ${{ needs.live-e2e.result }}
