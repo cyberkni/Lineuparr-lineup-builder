@@ -602,6 +602,18 @@ Waves 7 and 7b merged to `main` at `5177c6e`. These override the spec and earlie
     - Rule for e2e: after a pointer drag, never assume the next click registers; assert its effect.
     - The diagnostics stay: `rows found: [...]` and a screenshot in the journey, and
       `--trace retain-on-failure` with the `live-e2e-results` artifact in the canary.
+  - **Canary red on `4070efc`: GitHub API rate limit, not code.**
+    [Run 46335822125](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46335822125)
+    opened issue #2.
+    - The board journey (just fixed) passed live.
+    - The regions journey and both recipe journeys timed out in `startBoard`. Their page snapshot shows
+      "Could not list base lineups: … the server answered HTTP 403".
+    - The browser calls `api.github.com` unauthenticated, which allows 60 requests an hour per IP, and
+      GitHub-hosted runners share IPs. The fourth canary of the day, plus Docker's Lighthouse and the smoke
+      spec, used up the quota.
+    - The nightly cadence may usually stay under it, but a shared runner IP can hit it any night.
+      **Open:** make the canary immune or accept occasional 403 failures. Issue #2 stays open until a green
+      run.
   - The canary is **green** on `9d93cc1`
     ([run 46332647994](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46332647994)) and
     on `45f0707` ([run 46333625137](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46333625137)).
@@ -666,7 +678,7 @@ Waves 7 and 7b merged to `main` at `5177c6e`. These override the spec and earlie
 
   `upload-pages-artifact@v5` leaves hidden files out. The only one in `dist` is `data/.gitkeep`, which the
   app never loads. CI, Docker, Pages, canary and markets logs on `45f0707` show no Node 20 warning.
-  `github-script@v8` hasn't run yet, because the canary's `report` job only runs on failure.
+  `github-script@v8` first ran in the canary's `report` job on 2026-11-30 (it opened issue #2) and worked.
 - **README (LB-67).**
   - It has an Overview, How to use the site and a Contributor Guide. The screenshot is
     `docs/screenshot.png` (2880×1800, 203 KB, reduced to a 96-colour palette).
