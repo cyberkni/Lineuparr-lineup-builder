@@ -1,28 +1,11 @@
 import type { Region } from "../types.ts";
 import { groupFeeds } from "./callsign.ts";
-import { regionChannels } from "./channels.ts";
+import { nameSubchannels, regionChannels } from "./channels.ts";
 import { applyCorrections, pickPrimary } from "./correct.ts";
 import { filterStations } from "./filter.ts";
-import type { RegionData, RegionResult, Station } from "./types.ts";
+import type { RegionData, RegionResult } from "./types.ts";
 
 const ZIP_RE = /^\d{5}$/;
-const CALLSIGN_RE = /^[KW][A-Z0-9]{2,5}(-[A-Z]{1,2})?$/i;
-
-/**
- * iptv-org names most subchannel feeds after the parent callsign ("WPIX"), which regionChannels cannot
- * turn into a name. Give those subchannels their iptv-org channel name ("Antenna TV") so the output is
- * "WPIX Antenna TV" (README decision 13).
- */
-function nameSubchannels(stations: Station[], channels: RegionData["channels"]): Station[] {
-  const byId = new Map(channels.map((c) => [c.id, c.name]));
-  return stations.map((st) => ({
-    ...st,
-    subchannels: st.subchannels.map((f) => {
-      const name = byId.get(f.channelId);
-      return CALLSIGN_RE.test(f.name.trim()) && name ? { ...f, name } : f;
-    }),
-  }));
-}
 
 /** Pipeline steps 1-12: zip to DMA, group and correct feeds, filter, name and number. Pure. */
 export function resolveRegion(region: Region, data: RegionData): RegionResult {

@@ -1,4 +1,4 @@
-import type { Channel, Region } from "../types.ts";
+import type { Channel, IptvChannel, Region } from "../types.ts";
 import type { Feed, NumberOverlap, Station, StationRow } from "./types.ts";
 
 const CALLSIGN_RE = /^[KW][A-Z0-9]{2,5}(-[A-Z]{1,2})?$/i;
@@ -49,6 +49,23 @@ function subchannelChannel(st: Station, feed: Feed, number: number): Channel {
   const raw = feed.name.trim();
   const sub = raw && !isCallsignShaped(raw) ? raw : feed.channelId.replace(/\.us$/i, "");
   return { name: `${st.display} ${sub}`, number, aliases: [`${st.callsign} ${sub}`] };
+}
+
+/**
+ * iptv-org names most subchannel feeds after the parent callsign ("WPIX"), which regionChannels cannot
+ * turn into a name. Give those subchannels their iptv-org channel name ("Antenna TV") so the output is
+ * "WPIX Antenna TV" (README decision 13). Feeds with a descriptive name, or whose channel id is unknown,
+ * keep their feed name. Primary feeds are never changed.
+ */
+export function nameSubchannels(stations: Station[], channels: IptvChannel[]): Station[] {
+  const byId = new Map(channels.map((c) => [c.id, c.name]));
+  return stations.map((st) => ({
+    ...st,
+    subchannels: st.subchannels.map((f) => {
+      const name = byId.get(f.channelId);
+      return isCallsignShaped(f.name.trim()) && name ? { ...f, name } : f;
+    }),
+  }));
 }
 
 /** Pipeline steps 11-12: kept stations become channel rows with names, aliases and numbers. */

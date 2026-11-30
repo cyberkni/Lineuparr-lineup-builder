@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Region } from "../types.ts";
-import { findNumberOverlaps, newRegion, regionChannels } from "./channels.ts";
+import type { IptvChannel, Region } from "../types.ts";
+import { findNumberOverlaps, nameSubchannels, newRegion, regionChannels } from "./channels.ts";
 import type { Feed, Station, StationRow } from "./types.ts";
 
 function feed(overrides: Partial<Feed> & { channelId: string; name: string }): Feed {
@@ -346,5 +346,63 @@ describe("LB-58: deterministic tie-breaks and fallbacks", () => {
     const existing = [region({ id: "denver" }), region({ id: "denver-2", numberStart: 2100 })];
     const r = newRegion("80205", { existing, baseNumbers: [], dmaName: "Denver" });
     expect(r.id).toBe("denver-3");
+  });
+});
+
+describe("nameSubchannels", () => {
+  const antennaTv: IptvChannel = {
+    id: "AntennaTV.us",
+    name: "Antenna TV",
+    alt_names: [],
+    network: "Antenna TV",
+    owners: [],
+    country: "US",
+    categories: [],
+  };
+  const wpix = station({
+    callsign: "WPIX",
+    display: "WPIX",
+    network: "CW",
+    primary: feed({ channelId: "WPIX.us", name: "WPIX" }),
+    subchannels: [feed({ channelId: "AntennaTV.us", name: "WPIX" })],
+  });
+
+  it("gives a callsign-shaped subchannel feed its iptv-org channel name", () => {
+    const [st] = nameSubchannels([wpix], [antennaTv]);
+    expect(st!.subchannels[0]!.name).toBe("Antenna TV");
+    const channels = regionChannels(
+      [kept(st!)],
+      region({ includeSubchannels: ["WXXX/AntennaTV.us"] }),
+    );
+    expect(channels.map((c) => c.name)).toEqual(["WPIX (CW)", "WPIX Antenna TV"]);
+  });
+
+  it("keeps a descriptive subchannel feed name", () => {
+    const st = station({
+      callsign: "WPIX",
+      subchannels: [feed({ channelId: "AntennaTV.us", name: "Antenna TV HD" })],
+    });
+    const [out] = nameSubchannels([st], [antennaTv]);
+    expect(out!.subchannels[0]!.name).toBe("Antenna TV HD");
+  });
+
+  it("keeps a subchannel whose channel id is unknown", () => {
+    const st = station({
+      callsign: "WPIX",
+      subchannels: [feed({ channelId: "Missing.us", name: "WPIX" })],
+    });
+    const [out] = nameSubchannels([st], [antennaTv]);
+    expect(out!.subchannels[0]!.name).toBe("WPIX");
+  });
+
+  it("leaves the primary feed untouched", () => {
+    const st = station({
+      callsign: "WPIX",
+      primary: feed({ channelId: "AntennaTV.us", name: "WPIX" }),
+      subchannels: [feed({ channelId: "AntennaTV.us", name: "WPIX" })],
+    });
+    const [out] = nameSubchannels([st], [antennaTv]);
+    expect(out!.primary).toEqual(st.primary);
+    expect(out!.subchannels[0]!.name).toBe("Antenna TV");
   });
 });
