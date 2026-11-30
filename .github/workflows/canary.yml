@@ -37,7 +37,16 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: LIVE=1 npx playwright test e2e/journey-*.spec.ts --trace off
+      - run: LIVE=1 npx playwright test e2e/journey-*.spec.ts --trace retain-on-failure
+      - name: Upload Playwright results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-e2e-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
 
   report:
     needs: [live-python, live-e2e]

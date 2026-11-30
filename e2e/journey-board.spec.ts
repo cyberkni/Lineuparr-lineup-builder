@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import {
   addCategoryTop,
   copyChannelTo,
@@ -57,7 +57,7 @@ test("board journey: rename, add, copy, drag, download matches the golden", asyn
   await page.mouse.up();
   await expect(page.getByTestId("channel-Sports-ACC Network")).toHaveCount(0);
   await page.getByRole("button", { name: "Expand Favorites", exact: true }).click();
-  await expect(page.getByTestId("channel-Favorites-ACC Network")).toBeVisible();
+  await expectDropped(page);
 
   const text = await downloadLineup(page);
 
@@ -72,6 +72,31 @@ test("board journey: rename, add, copy, drag, download matches the golden", asyn
   if (process.env.UPDATE_GOLDEN === "1") writeFileSync(GOLDEN, text);
   expect(got).toEqual(withoutDate(readFileSync(GOLDEN, "utf8")));
 });
+
+/**
+ * The dragged row must now be in Favorites. If it is not, report where it went (expanding every
+ * category first), so a live-only failure says more than "element not found".
+ */
+async function expectDropped(page: Page): Promise<void> {
+  try {
+    await expect(page.getByTestId("channel-Favorites-ACC Network")).toBeVisible();
+  } catch (error) {
+    for (let n = await page.getByRole("button", { name: /^Expand / }).count(); n > 0; n--) {
+      await page.getByRole("button", { name: /^Expand / }).first().click();
+    }
+    const where = await page
+      .locator('li[data-testid$="-ACC Network"]')
+      .evaluateAll((els) => els.map((el) => el.getAttribute("data-testid")));
+    await test.info().attach("page", {
+      body: await page.screenshot({ fullPage: true }),
+      contentType: "image/png",
+    });
+    throw new Error(
+      `ACC Network is not in Favorites after the drop; rows found: ${JSON.stringify(where)}`,
+      { cause: error },
+    );
+  }
+}
 
 /** The journey's own edits, plus the validateLineup basics, against a live base. */
 function expectLiveStructure(text: string): void {

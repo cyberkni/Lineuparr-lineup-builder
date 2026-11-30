@@ -28,6 +28,11 @@ test("regions journey: 07036 with rules and picks, then three regions without ov
   await card.getByRole("radio", { name: "Prefer WNET for PBS" }).click();
   await card.getByRole("checkbox", { name: "Include WTBY" }).uncheck();
   await card.getByRole("checkbox", { name: "Include WRNN" }).uncheck();
+  // Live iptv-org also lists WLNY-TV (independent, virtual 55, Riverhead NY), which the pinned fixtures
+  // lack. It is a real station: https://en.wikipedia.org/wiki/WLNY-TV. Treat it like WTBY and WRNN,
+  // and skip when the row is absent (fixtures).
+  const wlny = card.getByRole("checkbox", { name: "Include WLNY" });
+  if ((await wlny.count()) > 0) await wlny.uncheck();
 
   const [nyc] = await regionCategories(board);
   expect(nyc).toBeTruthy();
