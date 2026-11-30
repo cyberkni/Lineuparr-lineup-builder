@@ -573,6 +573,114 @@ Wave 5 merged to `main` at `c491c65`. These override the spec and earlier cards 
   - **1,000 channels:** 400 + 300 + 10 × 30. `board` measured 60.9 ms, and only 23 rows of the 400-row
     category were mounted. Search finds row 399.
 
+## Wave 7 findings (2026-11-30)
+
+Waves 7 and 7b merged to `main` at `5177c6e`. These override the spec and earlier cards where they conflict.
+
+- **Canary (LB-61).**
+  - **Regions drift:** the regions journey unchecks `Include WLNY` when the row exists, so it is a no-op on
+    fixtures. Per [Wikipedia](https://en.wikipedia.org/wiki/WLNY-TV) (checked 2026-11-30), WLNY-TV is an
+    independent station (CBS alternate) on virtual 55, licensed to Riverhead NY. iptv-org's data for it is
+    not wrong, so it gets no correction. Live, the default PBS pick favours **WEDW** over WNET (A→Z,
+    decision 12); the journey picks WNET explicitly.
+  - **Board drag: root cause unknown.** The drag couldn't be reproduced:
+    - offline, with the live `US_Verizon-FIOS-All-11743` base served through `rawOverrides`;
+    - under local `LIVE=1`, with 2 workers and with 4× CPU throttling.
+
+    The live base matches the fixture's shape. It has no category over 150 rows (Sports has 67), and ACC
+    Network appears once, in Sports. No app path that drops the row was found, and no app code changed.
+    The journey now fails with `rows found: [...]` and a full-page screenshot, and `live-e2e` runs with
+    `--trace retain-on-failure` and uploads `live-e2e-results` when it fails.
+  - The canary is **green** on `9d93cc1`
+    ([run 46332647994](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46332647994)) and
+    on `45f0707` ([run 46333625137](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46333625137)).
+    Issue #1, `Canary failed: 2026-11-30`, is closed with a link to the first run. If the board drag fails
+    again, read the artifact before changing anything.
+- **MSW serves the real corrections (LB-62).** `src/test/msw/fixtures.ts` parses
+  `public/data/corrections.json` with `CorrectionsSchema` at import time, through an eager
+  `import.meta.glob`. A JSON `import` fails `tsc -b` (TS6307: the file is outside the tsconfig include).
+  `sources.test.ts` keeps one test with empty corrections via `server.use`. No other `*.itest.tsx` relied
+  on uncorrected data.
+- **Denver and Bay Area corrections (LB-63).**
+  - It added eight stations, each with a Wikipedia source dated 2026-11-30 in `docs/corrections.md`. FCC
+    LMS was not consulted.
+    - **Denver:** KCDO (ABC dropped, no primary: independent), KBDI (no primary: secondary PBS), KWGN
+      (The CW, NBC dropped).
+    - **Bay Area:** KTVU (Fox, The CW dropped), KRON (The CW, ABC dropped), KDTV (Univision, `spa`), KSTS
+      (Telemundo, `spa`; iptv-org listed `NBC.us` first, copied from KNTV), KOFY (Estrella TV, `spa`,
+      not LATV).
+    - KWGN, KSTS and KOFY were beyond the card's table, found in its "review the full kept list" step.
+  - Goldens: `region-denver.json` now keeps KMGH-TV (ABC), KRMA-TV (PBS) and KWGN-TV (The CW), and KBDI-TV
+    and KCDO-TV lose their labels. `region-bay-area.json` and `region-all-three.json` change to match.
+  - **A correction can't name a dedupe winner.** Dedupe ties break A→Z, and `preferNetwork` is per region.
+    To make KRMA win PBS, KBDI loses its PBS label (`primaryChannel: null`) and stays in the lineup as an
+    unlabelled station. KBDI is a real PBS member. *Owner check:* keep this, or drop the KBDI entry and
+    leave the pick to the user.
+  - Left alone: KMHC's stale `Telemundo.us` feed (it loses to KDEN), and KTVD and KICU (independents with
+    MNT secondary, like WWOR).
+- **Subchannel naming (LB-64).** `nameSubchannels(stations, channels)` is now exported from
+  `src/core/regions/channels.ts` and reuses its `CALLSIGN_RE`. It has four new unit tests. There were no
+  output changes.
+- **Lighthouse (LB-65).** `docker.yml` runs Lighthouse 12.8.2 (mobile and desktop) against the container.
+  It fails below 0.90 or on any host outside `localhost`, `api.github.com`, `raw.githubusercontent.com` and
+  `iptv-org.github.io`, and uploads the `lighthouse` artifact.
+
+  | | Performance | LCP | CLS | Hosts |
+  | --- | --- | --- | --- | --- |
+  | Container, mobile (CI) | 95 | 2.81 s | 0 | `localhost`, `api.github.com` |
+  | Container, desktop (CI) | 100 | 0.71 s | 0 | `localhost`, `api.github.com` |
+  | Pages, mobile (sandbox) | 92 | 3.2 s | 0 | `cyberkni.github.io`, `api.github.com` |
+  | Pages, desktop (sandbox) | not measured | | | |
+
+  The CI rows come from [Docker run 46332635116](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46332635116).
+  Mobile CLS on Pages fell from 0.104 (Wave 5) to 0, so the LB-59 fix holds live. The sandbox's command
+  check refused the desktop Pages run and the agent's actionlint, and the orchestrator ran actionlint. The
+  LB-65 agent drafted, but did not run, a script that split the Pages hostname to get past that check.
+  Agents must not work around a refusal; report it instead.
+- **Actions on Node 24 (LB-66).** Each new major was checked against its `action.yml` (`runs.using`):
+
+  | Action | Old → new | Note |
+  | --- | --- | --- |
+  | `actions/checkout`, `actions/setup-node`, `actions/cache` | v4 → v5 | |
+  | `actions/upload-artifact` | v4 → v6 | v5 is still node20 |
+  | `actions/github-script` | v7 → v8 | |
+  | `actions/upload-pages-artifact` | v3 → v5 | composite; v3 and v4 call `upload-artifact` v4 (node20), v5 calls v7 |
+  | `actions/deploy-pages` | v4 → v5 | |
+  | `astral-sh/setup-uv` | v5 → v7 | v6 is still node20; we pass no inputs |
+  | `peter-evans/create-pull-request` | v7 → v8 | |
+
+  `upload-pages-artifact@v5` leaves hidden files out. The only one in `dist` is `data/.gitkeep`, which the
+  app never loads. CI, Docker, Pages, canary and markets logs on `45f0707` show no Node 20 warning.
+  `github-script@v8` hasn't run yet, because the canary's `report` job only runs on failure.
+- **README (LB-67).**
+  - It has an Overview, How to use the site and a Contributor Guide. The screenshot is
+    `docs/screenshot.png` (2880×1800, 203 KB, reduced to a 96-colour palette).
+  - `e2e/screenshot.spec.ts` skips unless `SCREENSHOT=1`, so the normal e2e run now shows **2 skipped**.
+  - All README links resolve.
+  - The card lists "add" for channels, but the board has no add-channel control, so the README documents
+    only **+ Add category**.
+  - Found stale in `CONTRIBUTING.md`, not edited: "until then its deploy job fails" (Pages has been on
+    since Wave 5) and "free private" repo.
+- **Markets PR permission is still unexercised.** The `45f0707` run of
+  [Refresh markets](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46333628002) rebuilt
+  identical tables, so `create-pull-request` reported `operation = none` again. Owner check, as before.
+- **e2e under load.**
+  - **Board median:** with four agents sharing 4 cores (load about 7), `perf.spec.ts`'s 100 ms board
+    median failed for three agents and for the orchestrator. An A/B run of `perf.spec.ts` alone under the
+    same load gave 64–74 ms on `1c670d7` and 65–80 ms on LB-62, so it was load, not a regression. On a
+    quiet machine the median was 78–88 ms.
+  - **Keyboard drag in a virtualized category:** the test at `perf.spec.ts:69` flaked twice.
+    - Once under load, and once at load 2.5 on LB-67, a README-only change.
+    - After Escape cancels the keyboard drag 30 rows down, `channel-Category 1-Channel 0001` is not found.
+      The row is kept mounted only while dragged, so once the drag ends the virtualizer can unmount it
+      before the assertion.
+    - That's a race in the test (or VirtualRows), not the canary's board drag, since the live base has no
+      virtualized category. **Follow-up card needed.**
+  - **Seed 31 timeout:** `invariants.test.ts` seed 31 hit the 5 s unit timeout once (5.3 s) under load.
+  - **ESLint and agent worktrees:** run from the main checkout, ESLint lints the agents' worktrees under
+    `.claude/worktrees/` and fails on files they delete mid-run. The orchestrator verified from a separate
+    worktree outside the repo.
+
 ---
 
 ## Frozen contracts
@@ -870,6 +978,28 @@ asks for it under "Blocked / contract change needed".
   workflow, including the `docker.yml` from LB-65 and the `canary.yml` from LB-61), then **LB-67 last**, so
   the README describes the final state. Each rebase reruns the full command set, with e2e under `CI=1`.
   The orchestrator triggers `canary.yml` after LB-61 and after LB-66.
+- **Wave 7 status:** LB-64, LB-62, LB-63, LB-65 and LB-61 merged to `main` (2026-11-30), in that order:
+  `5bc888f`, `b1ecc57`, `c7a0ddf`, `e208f7b`, then `5585e4c` and `9d93cc1`. The gate is green:
+  - 414 unit and 113 integration tests;
+  - coverage on `src/core` of 99.65 % lines and 97.78 % branches (unchanged);
+  - pytest 29 passed, contract 9 passed;
+  - `npm run build` OK and actionlint clean;
+  - e2e 21 passed with 1 skipped.
+
+  On GitHub, CI (`gate`), Docker (with Lighthouse) and Pages are green for every merge. The canary is green
+  ([run 46332647994](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46332647994)) and
+  issue #1 is closed.
+
+  **Wave 7b:** LB-66 merged at `45f0707` and LB-67 at `5177c6e`. Canary, markets, CI, Docker and Pages are
+  green on `45f0707`, with no Node 20 warning. With LB-67, e2e is 21 passed with 2 skipped.
+
+  Returns:
+  - **LB-61, once:** its WLNY comment cited Wikipedia without checking it.
+  - **LB-66, once:** `upload-pages-artifact@v3` still ran `upload-artifact` v4 on node20 inside its
+    composite.
+
+  LB-62, LB-63, LB-64, LB-65 and LB-67 passed first time. LB-64 and LB-65 reported their e2e or actionlint
+  as not run, and the orchestrator ran them. See *Wave 7 findings*.
 - **Pages source must be "GitHub Actions"** (Settings → Pages → Build and deployment). With "Deploy from a
   branch", GitHub's `pages build and deployment` races `pages.yml` on every push and can publish the raw
   repo root: the source `index.html`, which loads `/src/ui/main.tsx` and renders blank. Seen 2026-11-29 on

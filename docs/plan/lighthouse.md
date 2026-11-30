@@ -25,4 +25,10 @@ in mobile and desktop presets, fails below 0.90 or on any request host outside `
 `api.github.com`, `raw.githubusercontent.com` and `iptv-org.github.io`, and uploads the `lighthouse`
 artifact (`mobile.json`, `desktop.json`, `summary.json` with scores, LCP, CLS and hosts).
 
-CI scores: to be filled in from the first green run on `main` (run URL pending; the branch is not pushed).
+CI scores from [Docker run 46332635116](https://github.com/cyberkni/Lineuparr-lineup-builder/actions/runs/46332635116)
+(`main` at `9d93cc1`, 2026-11-30):
+
+| | Performance | LCP | CLS | Request hosts |
+| --- | --- | --- | --- | --- |
+| Mobile | 95 | 2.81 s | 0 | `localhost`, `api.github.com` |
+| Desktop | 100 | 0.71 s | 0 | `localhost`, `api.github.com` |
