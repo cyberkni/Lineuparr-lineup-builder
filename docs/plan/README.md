@@ -731,6 +731,40 @@ Waves 7 and 7b merged to `main` at `5177c6e`. These override the spec and earlie
     `.claude/worktrees/` and fails on files they delete mid-run. The orchestrator verified from a separate
     worktree outside the repo.
 
+## Wave 8 findings (2026-12-01)
+
+Wave 8 merged to `main` at `e85c88f` and implements [ADR 0002](../decisions/0002-change-confirmation-ux.md),
+now accepted. These override the cards where they conflict.
+
+- **Card gaps the orchestrator accepted.**
+  - LB-70 removes the Delete dialog, but LB-68's new `category-dialogs.itest.tsx` and
+    `e2e/category-dialogs.spec.ts` tested it, and LB-70's Owns list didn't name them. LB-70 dropped only
+    those Delete cases, in a commit of their own (`c8e7de5`). Rule: a card that removes UI owns every
+    test of that UI, including ones added earlier in the same wave.
+  - LB-72's panel goes from `hidden` to visible on the first op, about 21 px above the board. Chrome's
+    scroll anchoring then moves `scrollY` so nothing visibly jumps, but LB-70's exact `scrollY` assertion
+    failed. By orchestrator grant, `e2e/delete-category.spec.ts` now checks that the undo row's top lands
+    within 30 px of where the deleted section's top was (`e85c88f`). It passes on both sides of LB-72.
+- **Undo rows.** Each row holds op values and finds them with `lastIndexOfOp`. When a row holds several
+  deep-equal ops, each one is resolved below the index the previous equal op took (LB-71's return).
+  - A category-delete row anchors after the nearest earlier base category that isn't being removed in the
+    same action. Without that, the second of two adjacent Spanish categories would jump to the top.
+  - A channel row also goes when its category is renamed, not only when it is deleted, because it renders
+    inside that section. Its ops stay in the recipe, so the global Undo and the history panel still reach
+    them.
+  - Undoing from a row is itself one snapshot step. To get back to before the delete with Ctrl+Z after
+    using a row's Undo takes extra steps. Ctrl+Z itself is unchanged.
+- **Older limit found by LB-71 (no card yet).** Two channels with the same name and number in one
+  category can't be removed: `resolveChannel` finds both, calls the ref ambiguous, and the
+  `removeChannel` op goes stale. That predates Wave 8. Fixing it means a `ChannelRef` that can tell twins
+  apart, which is a schema change.
+- **History panel.** Remove Spanish shows as one step per category, because ops carry no batch id.
+  Grouping would need a recipe schema field (LB-72's report). Its Edit and rename controls are named
+  `Edit step <k>`, `New name for step <k>` and `Channels of <cat>`.
+- **Perf under load.** `e2e/perf.spec.ts` flaked with two or three agents building and testing on the
+  4-core host at once (103 to 148 ms against the 100 ms budget). It passed on retry each time, and alone
+  its median is 50 to 72 ms.
+
 ---
 
 ## Frozen contracts
@@ -1075,6 +1109,25 @@ asks for it under "Blocked / contract change needed".
   LB-68 just made modal and rewrites the delete tests. **8c** LB-71, then LB-72. They share no files, but
   LB-72's e2e checks the board after LB-71's rows land, so it rebases last. Each rebase reruns the full
   command set, with e2e under `CI=1`.
+- **Wave 8 status:** LB-69, LB-68, LB-70, LB-71 and LB-72 merged to `main` (2026-12-01), in that order:
+  `7700641` (8a), `1d36394` (8a), `c8e7de5` (8b), `c21781c` (8c), then `e85c88f` (8c). The gate is green:
+  - 435 unit and 151 integration tests (up from 414 and 113);
+  - coverage on `src/core` of 99.66 % lines and 97.83 % branches;
+  - pytest 29 passed;
+  - `npm run build` OK;
+  - e2e 25 passed with 2 skipped. Perf alone on a quiet host: median 55.9 ms.
+
+  The orchestrator verified every branch from a worktree outside the repo, with e2e under `CI=1`. LB-68's
+  new spec failed 4 of 4 on the pre-change code (Delete dialog bottom at y=14,471 in an 800 px viewport).
+
+  Returns:
+  - **LB-71, once:** a bulk remove of two deep-equal ops resolved both to the same index on Undo, so one
+    op stayed in the recipe. Fixed in `c21781c`, with a test that failed before.
+  - **LB-72, once:** the Edit select offered the raw base's names, not the current ones; and LB-70's exact
+    `scrollY` check broke once the panel appeared (see *Wave 8 findings*).
+
+  LB-68, LB-69 and LB-70 passed first time. LB-70 edited two files outside its Owns list, which the
+  orchestrator accepted (see *Wave 8 findings*).
 - **Pages source must be "GitHub Actions"** (Settings → Pages → Build and deployment). With "Deploy from a
   branch", GitHub's `pages build and deployment` races `pages.yml` on every push and can publish the raw
   repo root: the source `index.html`, which loads `/src/ui/main.tsx` and renders blank. Seen 2026-11-29 on

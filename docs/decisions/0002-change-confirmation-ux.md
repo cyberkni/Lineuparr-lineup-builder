@@ -1,6 +1,6 @@
 # 0002 · Change confirmation: undo in place instead of confirm dialogs
 
-Status: proposed, 2026-11-30. Implemented by Wave 8 (LB-68 to LB-72, see the
+Status: accepted, 2026-12-01 (proposed 2026-11-30). Implemented by Wave 8 (LB-68 to LB-72, see the
 [plan](../plan/README.md#task-index)).
 
 ## Context
