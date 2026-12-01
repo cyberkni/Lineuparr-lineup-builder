@@ -146,6 +146,19 @@ describe("HistoryPanel", () => {
     for (const n of moved) expect(names).toContain(n);
   });
 
+  it("the removeCategory select offers current names: a renamed category, not its old name", async () => {
+    apply(
+      { op: "renameCategory", from: MOVIES, to: "Films" },
+      { op: "removeCategory", name: SPORTS, channels: "delete" },
+    );
+    await open();
+    await u.click(screen.getByRole("button", { name: "Edit step 2" }));
+    const select = screen.getByLabelText(`Channels of ${SPORTS}`);
+    const options = within(select).getAllByRole("option").map((o) => o.textContent);
+    expect(options).toContain("Films");
+    expect(options).not.toContain(MOVIES);
+  });
+
   it("editing a rename to a duplicate name shows the error and changes nothing", async () => {
     apply({ op: "renameCategory", from: NEWS, to: "Headlines" });
     await open();

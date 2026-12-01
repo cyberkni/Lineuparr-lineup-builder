@@ -26,7 +26,7 @@ function EditRemove(p: { index: number; op: RemoveOp; categories: string[]; onDo
         }}
       >
         <option value="">Delete channels</option>
-        {p.categories
+        {(value !== "" && !p.categories.includes(value) ? [...p.categories, value] : p.categories)
           .filter((n) => n !== op.name)
           .map((n) => (
             <option key={n} value={n}>
@@ -143,14 +143,12 @@ function Row({ index, op, staleReason, categories, existing }: RowProps) {
 export function HistoryPanel() {
   const ops = useStore((s) => s.recipe?.ops ?? []);
   const stale = useStore((s) => s.derived.stale);
-  const base = useStore((s) => s.base);
   const current = useStore((s) => s.derived.lineup.categories);
   const [all, setAll] = useState(false);
 
   if (ops.length === 0) return <section data-testid="HistoryPanel" hidden />;
 
   const reasons = new Map(stale.map((s) => [s.index, s.reason]));
-  const baseNames = base ? Object.keys(base.categories) : [];
   const existing = current.map((c) => c.name);
   const order = ops.map((_, i) => i).reverse();
   const shown = all ? order : order.slice(0, PAGE);
@@ -170,7 +168,7 @@ export function HistoryPanel() {
               index={i}
               op={ops[i]!}
               staleReason={reasons.get(i) ?? null}
-              categories={baseNames}
+              categories={existing}
               existing={existing}
             />
           ))}
