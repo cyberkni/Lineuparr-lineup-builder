@@ -182,4 +182,26 @@ describe("channel undo row", () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]).toHaveTextContent(`${NEWS} deleted`);
   });
+
+  it("Undo drops both of two deep-equal ops from one bulk remove", async () => {
+    const dup = { name: "Twin", number: "9001" };
+    const first = newsRows[0]!;
+    await start({
+      ...fixture,
+      categories: { ...fixture.categories, [NEWS]: [first, dup, dup] },
+    } as Lineup);
+    const twins = screen.getAllByTestId(`channel-${NEWS}-Twin`);
+    expect(twins).toHaveLength(2);
+    await u.click(twins[0]!);
+    await u.keyboard("{Control>}");
+    await u.click(twins[1]!);
+    await u.keyboard("{/Control}");
+    await bulkRemove();
+    // Two identical refs are ambiguous to applyOps (stale), but both ops are recorded.
+    expect(useStore.getState().recipe?.ops).toHaveLength(2);
+
+    await u.click(within(section(NEWS)).getByRole("button", { name: `Undo remove in ${NEWS}` }));
+    expect(names(NEWS)).toEqual([first.name, "Twin", "Twin"]);
+    expect(useStore.getState().recipe?.ops).toEqual([]);
+  });
 });

@@ -10,7 +10,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import type { Channel, Op } from "../core/types.ts";
-import { lastIndexOfOp } from "../core/recipe/locate.ts";
+import { lastIndexOfOp, sameOp } from "../core/recipe/locate.ts";
 import { useStore } from "../state/store.ts";
 import { AddCategoryDialog, RemoveSpanishDialog } from "./CategoryDialogs.tsx";
 import { BulkBar } from "./BulkBar.tsx";
@@ -113,7 +113,7 @@ export function LineupBoard() {
     () => base.map((c) => ({ name: c.name, names: new Set(c.channels.map((ch) => ch.name)) })),
     [base],
   );
-  const baseNames = base.map((c) => c.name);
+  const baseNames = useMemo(() => base.map((c) => c.name), [base]);
   const allNames = entries.map((e) => e.name);
   const spanish = base.filter((c) => SPANISH.test(c.name)).map((c) => c.name);
   const q = query.trim().toLowerCase();
@@ -132,8 +132,7 @@ export function LineupBoard() {
         (r) =>
           baseNames.includes(r.cat) && r.ops.some((o) => lastIndexOfOp(ops ?? [], o) >= 0),
       ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [chRows, ops, base],
+    [chRows, ops, baseNames],
   );
   useEffect(() => {
     setRows([]);
@@ -221,12 +220,18 @@ export function LineupBoard() {
   };
   const undoRemove = (row: Removed): void => {
     const cur = useStore.getState().recipe?.ops ?? [];
-    const found = new Set<number>();
+    // Deep-equal ops (identical duplicate channels) must resolve to distinct indices: search each
+    // below the lowest index already taken by an equal op.
+    const found: number[] = [];
+    const taken: { op: RemoveChannel; at: number }[] = [];
     for (const o of row.ops) {
-      const i = lastIndexOfOp(cur, o);
-      if (i >= 0) found.add(i);
+      const limit = Math.min(cur.length, ...taken.filter((t) => sameOp(t.op, o)).map((t) => t.at));
+      const i = lastIndexOfOp(cur.slice(0, limit), o);
+      if (i < 0) continue;
+      found.push(i);
+      taken.push({ op: o, at: i });
     }
-    if (found.size > 0) useStore.getState().removeOps([...found]);
+    if (found.length > 0) useStore.getState().removeOps(found);
     setChRows((r) => r.filter((x) => x.id !== row.id));
   };
   const chRowFor = (cat: string): ReactNode => {
