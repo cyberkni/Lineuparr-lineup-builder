@@ -10,17 +10,22 @@ export function UndoRow({
   undoLabel,
   onUndo,
   onDismiss,
+  focus = true,
   children,
 }: {
   message: string;
   undoLabel: string;
   onUndo: () => void;
   onDismiss: () => void;
+  /** Move focus to Undo on mount (default). Bulk actions pass false so focus stays put. */
+  focus?: boolean;
   children?: ReactNode;
 }) {
   const undoRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    undoRef.current?.focus();
+    if (focus) undoRef.current?.focus();
+    // Focus only on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <div data-testid="UndoRow" role="status" aria-live="polite">

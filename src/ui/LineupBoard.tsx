@@ -51,6 +51,10 @@ type RemoveCategory = Extract<Op, { op: "removeCategory" }>;
 /** An undo row for a deleted base category. `after` is the base category just before it (null: first). */
 type Deleted = { id: number; op: RemoveCategory; after: string | null; count: number };
 
+type RemoveChannel = Extract<Op, { op: "removeChannel" }>;
+/** An undo row for channels just removed from one category. It holds the op values, not indices. */
+type Removed = { id: number; cat: string; ops: RemoveChannel[]; label: string | null };
+
 type Drag =
   | { kind: "row"; keys: ReadonlySet<string>; overCat: string | null; refused: boolean }
   | { kind: "category"; name: string; overCat: string | null; refused: boolean };
@@ -65,6 +69,8 @@ export function LineupBoard() {
   const [highlight, setHighlight] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [rows, setRows] = useState<Deleted[]>([]);
+  const [focusRow, setFocusRow] = useState<number | null>(null);
+  const [chRows, setChRows] = useState<Removed[]>([]);
   const baseRef = useStore((s) => s.base);
   const [sel, setSel] = useState<Selection>(EMPTY_SELECTION);
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -119,10 +125,26 @@ export function LineupBoard() {
     () => rows.filter((r) => lastIndexOfOp(ops ?? [], r.op) >= 0),
     [rows, ops],
   );
-  useEffect(() => setRows([]), [baseRef]);
+  // Channel rows also go when their category is gone (deleted or renamed).
+  const liveChRows = useMemo(
+    () =>
+      chRows.filter(
+        (r) =>
+          baseNames.includes(r.cat) && r.ops.some((o) => lastIndexOfOp(ops ?? [], o) >= 0),
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [chRows, ops, base],
+  );
+  useEffect(() => {
+    setRows([]);
+    setChRows([]);
+  }, [baseRef]);
   useEffect(() => {
     if (liveRows.length !== rows.length) setRows(liveRows);
   }, [liveRows, rows]);
+  useEffect(() => {
+    if (liveChRows.length !== chRows.length) setChRows(liveChRows);
+  }, [liveChRows, chRows]);
 
   const nextId = (): number => (nextRowId += 1);
   /** The base category just before `name`, skipping any in `gone`. */
@@ -178,6 +200,48 @@ export function LineupBoard() {
           ))}
         </select>
       </UndoRow>
+    );
+  };
+  /** Remove channels with one undo step and give each affected category one row (replacing its old one). */
+  const removeChannels = (items: { cat: string; ch: Channel }[], focus: boolean): void => {
+    if (items.length === 0) return;
+    const made: Removed[] = [];
+    for (const it of items) {
+      const op: RemoveChannel = { op: "removeChannel", ch: refOf(it.cat, it.ch) };
+      const row = made.find((m) => m.cat === it.cat);
+      if (row) row.ops.push(op);
+      else made.push({ id: nextId(), cat: it.cat, ops: [op], label: it.ch.name });
+    }
+    if (!focus) for (const m of made) m.label = null;
+    const all = made.flatMap((m) => m.ops);
+    if (focus) apply(all[0]!);
+    else useStore.getState().applyOps(all);
+    setChRows((r) => [...r.filter((x) => !made.some((m) => m.cat === x.cat)), ...made]);
+    setFocusRow(focus ? made[0]!.id : null);
+  };
+  const undoRemove = (row: Removed): void => {
+    const cur = useStore.getState().recipe?.ops ?? [];
+    const found = new Set<number>();
+    for (const o of row.ops) {
+      const i = lastIndexOfOp(cur, o);
+      if (i >= 0) found.add(i);
+    }
+    if (found.size > 0) useStore.getState().removeOps([...found]);
+    setChRows((r) => r.filter((x) => x.id !== row.id));
+  };
+  const chRowFor = (cat: string): ReactNode => {
+    const row = liveChRows.find((r) => r.cat === cat);
+    if (!row) return null;
+    const what = row.label !== null ? `"${row.label}"` : plural(row.ops.length, "channel");
+    return (
+      <UndoRow
+        key={`c:${row.id}`}
+        message={`Removed ${what} from ${cat}`}
+        undoLabel={`Undo remove in ${cat}`}
+        focus={focusRow === row.id}
+        onUndo={() => undoRemove(row)}
+        onDismiss={() => setChRows((r) => r.filter((x) => x.id !== row.id))}
+      />
     );
   };
   // Rows render after the base category they followed, or first when it is gone (or was first).
@@ -330,11 +394,12 @@ export function LineupBoard() {
           if (ops) useStore.getState().applyOps(ops);
         }}
         onRemove={() =>
-          useStore.getState().applyOps(
-            selRows.map((r): Op => ({
-              op: "removeChannel",
-              ch: refOf(r.cat, base.find((c) => c.name === r.cat)!.channels[r.index]!),
+          removeChannels(
+            selRows.map((r) => ({
+              cat: r.cat,
+              ch: base.find((c) => c.name === r.cat)!.channels[r.index]!,
             })),
+            false,
           )
         }
         onClear={() => setSel(EMPTY_SELECTION)}
@@ -378,7 +443,7 @@ export function LineupBoard() {
                 onToggleHighlight={() => setHighlight((h) => (h === c.name ? null : c.name))}
                 onMove={(to) => apply({ op: "moveChannel", ch: refOf(e.name, c), to })}
                 onCopy={(to) => apply({ op: "copyChannel", ch: refOf(e.name, c), to })}
-                onRemove={() => apply({ op: "removeChannel", ch: refOf(e.name, c) })}
+                onRemove={() => removeChannels([{ cat: e.name, ch: c }], true)}
               />
             );
           };
@@ -408,6 +473,7 @@ export function LineupBoard() {
                 onMove={(d) => apply({ op: "moveCategory", name: e.name, index: baseIndex + d })}
                 onDelete={() => deleteCategory(e.name)}
                 onToggle={() => toggle(e.name)}
+                notice={isRegion ? undefined : chRowFor(e.name)}
               >
                 {virtual ? (
                   <VirtualRows

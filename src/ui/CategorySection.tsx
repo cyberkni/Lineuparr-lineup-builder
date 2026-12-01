@@ -26,6 +26,8 @@ type Props = {
   onMove: (delta: -1 | 1) => void;
   onDelete: () => void;
   onToggle: () => void;
+  /** Shown right under the header, outside the list and the scroll wrapper, even when collapsed. */
+  notice?: ReactNode;
   children: ReactNode;
 };
 
@@ -153,6 +155,7 @@ export function CategorySection(p: Props) {
           </>
         )}
       </header>
+      {p.notice}
       {open && (p.virtual === true ? p.children : <ul>{p.children}</ul>)}
     </section>
   );
