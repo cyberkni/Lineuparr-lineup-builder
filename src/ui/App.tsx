@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useStore } from "../state/store.ts";
 import { BaseUpdatedBanner } from "./BaseUpdatedBanner.tsx";
+import { HistoryPanel } from "./HistoryPanel.tsx";
 import { LineupBoard } from "./LineupBoard.tsx";
 import { NeedsAttention } from "./NeedsAttention.tsx";
 import { RegionsDrawer } from "./RegionsDrawer.tsx";
@@ -27,6 +28,7 @@ export function App() {
       <StatusChips />
       <BaseUpdatedBanner />
       <NeedsAttention />
+      <HistoryPanel />
       <div className="app-body">
         <LineupBoard />
         <RegionsDrawer />

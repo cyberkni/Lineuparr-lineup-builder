@@ -915,3 +915,33 @@ button[aria-label^="Drag "] {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Edit history (LB-72) ---------- */
+[data-testid="HistoryPanel"] ol {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+
+[data-testid="HistoryPanel"] li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 3px 0;
+}
+
+[data-testid="HistoryPanel"] .history-step {
+  min-width: 3ch;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  text-align: right;
+}
+
+[data-testid="HistoryPanel"] .history-text {
+  flex: 1 1 16rem;
+}
+
+[data-testid="HistoryPanel"] .chip {
+  color: var(--error);
+}
